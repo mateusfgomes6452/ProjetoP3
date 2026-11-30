@@ -2,28 +2,25 @@ package banco;
 
 import java.util.*;
 import java.util.function.Consumer;
-import java.util.function.Function;
-
 import jakarta.persistence.*;
 import entidades.Item;
 import repositories.IItemRepositorio;
 
-public class JPAItemDAO implements IItemRepositorio{
+public class JPAItemDAO extends JPABaseDAO<Item> implements IItemRepositorio{
 
-	@Override
-    public void adicionar(Item item) {
-		executar(em -> em.persist(item));
-    }
-	
-	@Override
-	public void atualizar(Item item) {
-		executar(em -> em.merge(item));
+	public JPAItemDAO() {
+		super(Item.class);
 	}
 
 	@Override
 	public List<Item> listarTodos() {
-		return consultar(em -> em.createQuery("select i from Item i", Item.class)
-                     .getResultList());
+		EntityManager em = JPAUtil.getEntityManager();
+        try {
+            return em.createQuery("select i from Item i", Item.class)
+                     .getResultList();
+        } finally {
+            em.close();
+        }
 	}
 
 	@Override
@@ -35,11 +32,6 @@ public class JPAItemDAO implements IItemRepositorio{
 			}
 		}
 		);
-	}
-
-	@Override
-	public Item buscarPorId(Long id) {
-		return consultar(em -> em.find(Item.class, id));
 	}
 	
 	private void executar(Consumer<EntityManager> acao) {
@@ -55,13 +47,4 @@ public class JPAItemDAO implements IItemRepositorio{
             em.close();
         }
 	}
-	
-	private <I> I consultar(Function<EntityManager, I> consulta) {
-        EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return consulta.apply(em);
-        } finally {
-            em.close();
-        }
-    }
 }

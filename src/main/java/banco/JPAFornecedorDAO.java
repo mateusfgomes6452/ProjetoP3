@@ -4,19 +4,12 @@ import jakarta.persistence.*;
 import repositories.*;
 import java.util.List;
 import java.util.function.Consumer;
-
 import entidades.Fornecedor;
 
-public class JPAFornecedorDAO implements IFornecedorRepositorio{
+public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornecedorRepositorio{
 	
-	@Override
-    public void adicionar(Fornecedor fornecedor) {
-		executar(em -> em.persist(fornecedor));
-    }
-	
-	@Override
-	public void atualizar(Fornecedor fornecedor) {
-		executar(em -> em.merge(fornecedor));
+	public JPAFornecedorDAO() {
+		super(Fornecedor.class);
 	}
 
 	@Override
@@ -50,16 +43,6 @@ public class JPAFornecedorDAO implements IFornecedorRepositorio{
                      .getResultStream()
                      .findFirst()
                      .orElse(null);
-        } finally {
-            em.close();
-        }
-	}
-
-	@Override
-	public Fornecedor buscarPorId(Long id) {
-		EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return em.find(Fornecedor.class, id);
         } finally {
             em.close();
         }
