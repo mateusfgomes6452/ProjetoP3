@@ -23,7 +23,6 @@ public class MultaRepositorio implements IMultaRepositorio {
         for (String[] campos : manipulaArquivo.carregar()) {
 
             if (campos.length >= 7) {
-                Long id = Long.parseLong(campos[0].trim());
                 Long idContrato = Long.parseLong(campos[1].trim());
                 String tipo = campos[2].trim();
                 String descricao = campos[3].trim();

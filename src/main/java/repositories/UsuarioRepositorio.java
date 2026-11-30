@@ -7,7 +7,7 @@ import entidades.Administrador;
 import entidades.Cliente;
 import entidades.Funcionario;
 import entidades.Usuario;
-import repositories.ManipulaArquivo;
+
 
 public class UsuarioRepositorio implements IUsuarioRepositorio {
 
