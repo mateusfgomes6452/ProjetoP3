@@ -20,4 +20,5 @@ public interface IContratoRepositorio {
     public abstract void remover(ContratoAluguel contrato);
 
     public abstract void atualizar(ContratoAluguel contrato);
+    
 }
