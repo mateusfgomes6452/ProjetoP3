@@ -15,6 +15,4 @@ public interface ICategoriaRepositorio {
     public abstract Categoria buscarPorNome(String nome);
     
     public abstract Categoria atualizar(Categoria categoria);
-    
-    public abstract void salvar();
 }

@@ -2,7 +2,6 @@
 package entidades;
 
 import jakarta.persistence.*;
-import java.util.*;
 
 @Entity
 @Table(name = "contratosAluguel")

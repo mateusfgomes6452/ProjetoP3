@@ -74,10 +74,4 @@ public class JPACategoriaDAO implements ICategoriaRepositorio {
 			em.close();
 		}
 	}
-
-	@Override
-	public void salvar() {
-		// TODO Auto-generated method stub
-		
-	}
 }
