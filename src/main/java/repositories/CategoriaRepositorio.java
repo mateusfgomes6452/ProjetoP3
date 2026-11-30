@@ -11,10 +11,9 @@ public class CategoriaRepositorio implements ICategoriaRepositorio {
     private static final String ARQUIVO = "dados/categorias.csv";
 
     private final List<Categoria> categorias;
-    private final ManipulaArquivo manipulaArquivo;
+    private final ManipulaArquivo manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
     public CategoriaRepositorio() {
-        manipulaArquivo = new ManipulaArquivo(ARQUIVO);
         categorias = carregar();
     }
 
@@ -62,7 +61,7 @@ public class CategoriaRepositorio implements ICategoriaRepositorio {
     @Override
     public Categoria buscarPorId(Long id) {
         for (Categoria categoria : categorias) {
-            if (categoria.getId() == id) {
+            if (Objects.equals(categoria.getId(), id)) {
                 return categoria;
             }
         }

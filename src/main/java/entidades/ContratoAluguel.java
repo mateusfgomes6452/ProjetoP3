@@ -1,17 +1,18 @@
 package entidades;
 
 import jakarta.persistence.*;
+import java.util.*;
 
 @Entity
 @Table(name = "contratosAluguel")
 public class ContratoAluguel {
 
 	@Id 
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id; //não deve ser modificada (final)
 	@Column(nullable = false, unique = true)
 	
     private Cliente cliente; //não deve ser modificada (final, não criar set)
-    private Item item; //não deve ser modificada (final, não criar set)
     private String dataRetirada; //não deve ser modificada (final, não criar set)
     private String dataDevolucaoPrevista;
     private String dataDevolucaoReal;
@@ -20,6 +21,10 @@ public class ContratoAluguel {
     private boolean ativo;
     private double valorMulta;
     private boolean multaPaga;
+    
+    @ManyToOne
+    @JoinColumn(name = "idItem")
+    private Item item;
     
     protected ContratoAluguel() {}
     

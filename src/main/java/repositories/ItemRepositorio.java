@@ -14,14 +14,12 @@ public class ItemRepositorio implements IItemRepositorio {
     private final List<Item> itens;
     private final ICategoriaRepositorio categoriaRepositorio;
     private final IFornecedorRepositorio fornecedorRepositorio;
-    private final ManipulaArquivo manipulaArquivo;
+    private final ManipulaArquivo manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
     public ItemRepositorio(ICategoriaRepositorio categoriaRepositorio, IFornecedorRepositorio fornecedorRepositorio) {
 
         this.categoriaRepositorio = categoriaRepositorio;
         this.fornecedorRepositorio = fornecedorRepositorio;
-
-        manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
         itens = carregar();
 
@@ -117,5 +115,10 @@ public class ItemRepositorio implements IItemRepositorio {
 
         salvar();
 
+    }
+    
+    @Override
+    public void atualizar(Item item) {
+        salvar();
     }
 }

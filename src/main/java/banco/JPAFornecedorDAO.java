@@ -13,6 +13,11 @@ public class JPAFornecedorDAO implements IFornecedorRepositorio{
     public void adicionar(Fornecedor fornecedor) {
 		executar(em -> em.persist(fornecedor));
     }
+	
+	@Override
+	public void atualizar(Fornecedor fornecedor) {
+		executar(em -> em.merge(fornecedor));
+	}
 
 	@Override
 	public List<Fornecedor> listarTodos() {
@@ -73,9 +78,4 @@ public class JPAFornecedorDAO implements IFornecedorRepositorio{
             em.close();
         }
     }
-
-	@Override
-	public void atualizar(Fornecedor fornecedor) {
-		executar(em -> em.merge(fornecedor));
-	}
 }

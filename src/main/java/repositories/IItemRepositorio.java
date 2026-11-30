@@ -14,5 +14,7 @@ public interface IItemRepositorio {
 
     public abstract void remover(Item item);
 
+    public abstract void atualizar(Item item);
+    
     public abstract void salvar();
 }
