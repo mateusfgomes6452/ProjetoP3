@@ -42,7 +42,7 @@ public class GerenciamentoItens implements IGerenciamentoItens {
         for (int i = 0; i < items.size(); i++){
             if (items.get(i).getId() == itemNovo.getId()){
                 items.set(i, itemNovo);
-                repositorio.salvar();
+                repositorio.atualizar(itemNovo);
                 return true;
             }
         }
@@ -59,7 +59,7 @@ public class GerenciamentoItens implements IGerenciamentoItens {
 
         item.desativar();
 
-        repositorio.salvar();
+        repositorio.remover(id);
 
         return true;
     }

@@ -70,7 +70,6 @@ public class ItemRepositorio implements IItemRepositorio {
         return lista;
     }
     
-    @Override
     public void salvar() {
         List<String[]> linhas = new ArrayList<>();
 
@@ -110,11 +109,13 @@ public class ItemRepositorio implements IItemRepositorio {
     }
 
     @Override
-    public void remover(Item item) {
-        itens.remove(item);
+    public void remover(Long id) {
+    	Item item = buscarPorId(id);
 
-        salvar();
-
+        if (item != null) {
+        	itens.remove(item);
+            salvar();
+        }
     }
     
     @Override
