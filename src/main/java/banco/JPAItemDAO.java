@@ -2,6 +2,8 @@ package banco;
 
 import java.util.*;
 import java.util.function.Consumer;
+import java.util.function.Function;
+
 import jakarta.persistence.*;
 import entidades.Item;
 import repositories.IItemRepositorio;
@@ -20,35 +22,24 @@ public class JPAItemDAO implements IItemRepositorio{
 
 	@Override
 	public List<Item> listarTodos() {
-		EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return em.createQuery("select f from Item i", Item.class)
-                     .getResultList();
-        } finally {
-        	fechar();
-        }
+		return consultar(em -> em.createQuery("select i from Item i", Item.class)
+                     .getResultList());
 	}
 
 	@Override
 	public void remover(Long id) {
-		EntityManager em = JPAUtil.getEntityManager();
-		EntityTransaction tx = em.getTransaction();
-		
-		Item item = em.getReference(Item.class, id);
-		
-		tx.begin();
-		em.remove(item);
-		tx.commit();
+		executar(em -> {
+			Item item = em.find(Item.class, id);
+			if(item != null) {
+				em.remove(item);
+			}
+		}
+		);
 	}
 
 	@Override
 	public Item buscarPorId(Long id) {
-		EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return em.find(Item.class, id);
-        } finally {
-        	fechar();
-        }
+		return consultar(em -> em.find(Item.class, id));
 	}
 	
 	private void executar(Consumer<EntityManager> acao) {
@@ -61,12 +52,16 @@ public class JPAItemDAO implements IItemRepositorio{
             em.getTransaction().rollback();
             throw e;
         } finally {
-            fechar();
+            em.close();
         }
 	}
 	
-	private void fechar() {
-		EntityManager em = JPAUtil.getEntityManager();
-		em.close();
-	}
+	private <I> I consultar(Function<EntityManager, I> consulta) {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            return consulta.apply(em);
+        } finally {
+            em.close();
+        }
+    }
 }
