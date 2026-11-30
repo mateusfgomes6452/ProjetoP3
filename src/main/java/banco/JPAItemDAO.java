@@ -25,7 +25,7 @@ public class JPAItemDAO implements IItemRepositorio{
             return em.createQuery("select f from Item i", Item.class)
                      .getResultList();
         } finally {
-            em.close();
+        	fechar();
         }
 	}
 
@@ -47,7 +47,7 @@ public class JPAItemDAO implements IItemRepositorio{
         try {
             return em.find(Item.class, id);
         } finally {
-            em.close();
+        	fechar();
         }
 	}
 	
@@ -61,7 +61,12 @@ public class JPAItemDAO implements IItemRepositorio{
             em.getTransaction().rollback();
             throw e;
         } finally {
-            em.close();
+            fechar();
         }
+	}
+	
+	private void fechar() {
+		EntityManager em = JPAUtil.getEntityManager();
+		em.close();
 	}
 }
