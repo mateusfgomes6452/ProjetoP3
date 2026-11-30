@@ -69,19 +69,8 @@ public class ContratoRepositorio implements IContratoRepositorio {
         return lista;
     }
     
-    public void salvar() {
-        List<String[]> linhas = new ArrayList<>();
-
-        linhas.add(new String[]{"id","idCliente","idItem","dataRetirada","dataDevolucaoPrevista",
-        						"dataDevolucaoReal","valorTotal","valorMulta","status","multaPaga"});
-
-        for (ContratoAluguel contrato : contratos) {
-            linhas.add(new String[]{String.valueOf(contrato.getId()), String.valueOf(contrato.getCliente().getId()), 
-            		   String.valueOf(contrato.getItem().getId()), contrato.getDataRetirada(), contrato.getDataDevolucaoPrevista(),
-            		   contrato.getDataDevolucaoReal() != null ? contrato.getDataDevolucaoReal() : "-", String.valueOf(contrato.getValorTotal()),
-            	       String.valueOf(contrato.getValorMulta()), contrato.getStatus(), String.valueOf(contrato.isMultaPaga())});
-        }
-        manipulaArquivo.salvar(linhas);
+    @Override
+    public void atualizar(ContratoAluguel contrato) {
     }
 
     @Override
