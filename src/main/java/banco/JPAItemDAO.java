@@ -1,7 +1,6 @@
 package banco;
 
 import java.util.*;
-import java.util.function.Consumer;
 import jakarta.persistence.*;
 import entidades.Item;
 import repositories.IItemRepositorio;
@@ -33,18 +32,5 @@ public class JPAItemDAO extends JPABaseDAO<Item> implements IItemRepositorio{
 		}
 		);
 	}
-	
-	private void executar(Consumer<EntityManager> acao) {
-        EntityManager em = JPAUtil.getEntityManager();
-        try {
-            em.getTransaction().begin();
-            acao.accept(em);
-            em.getTransaction().commit();
-        } catch (RuntimeException e) {
-            em.getTransaction().rollback();
-            throw e;
-        } finally {
-            em.close();
-        }
-	}
+
 }

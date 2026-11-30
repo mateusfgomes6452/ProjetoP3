@@ -28,7 +28,7 @@ public abstract class JPABaseDAO<C> {
         }
 	}
 	
-	private void executar(Consumer<EntityManager> acao) {
+	protected void executar(Consumer<EntityManager> acao) {
         EntityManager em = JPAUtil.getEntityManager();
         try {
             em.getTransaction().begin();
