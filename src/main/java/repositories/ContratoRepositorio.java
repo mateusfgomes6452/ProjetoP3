@@ -76,8 +76,6 @@ public class ContratoRepositorio implements IContratoRepositorio {
     @Override
     public void adicionar(ContratoAluguel contrato) {
         contratos.add(contrato);
-
-        salvar();
     }
 
     @Override
@@ -98,8 +96,6 @@ public class ContratoRepositorio implements IContratoRepositorio {
     @Override
     public void remover(ContratoAluguel contrato) {
         contratos.remove(contrato);
-        
-        salvar();
     }
 
     @Override
