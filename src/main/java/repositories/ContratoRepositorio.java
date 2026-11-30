@@ -15,13 +15,11 @@ public class ContratoRepositorio implements IContratoRepositorio {
     private final List<ContratoAluguel> contratos;
     private final IUsuarioRepositorio usuarioRepositorio;
     private final IItemRepositorio itemRepositorio;
-    private final ManipulaArquivo manipulaArquivo;
+    private final ManipulaArquivo manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
     public ContratoRepositorio(IUsuarioRepositorio usuarioRepositorio, IItemRepositorio itemRepositorio) {
         this.usuarioRepositorio = usuarioRepositorio;
         this.itemRepositorio = itemRepositorio;
-
-        manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
         contratos = carregar();
     }

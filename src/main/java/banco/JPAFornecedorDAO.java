@@ -3,16 +3,13 @@ package banco;
 import jakarta.persistence.*;
 import repositories.*;
 import java.util.List;
-import java.util.function.Consumer;
-
 import entidades.Fornecedor;
 
-public class JPAFornecedorDAO implements IFornecedorRepositorio{
+public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornecedorRepositorio{
 	
-	@Override
-    public void adicionar(Fornecedor fornecedor) {
-		executar(em -> em.persist(fornecedor));
-    }
+	public JPAFornecedorDAO() {
+		super(Fornecedor.class);
+	}
 
 	@Override
 	public List<Fornecedor> listarTodos() {
@@ -48,34 +45,5 @@ public class JPAFornecedorDAO implements IFornecedorRepositorio{
         } finally {
             em.close();
         }
-	}
-
-	@Override
-	public Fornecedor buscarPorId(Long id) {
-		EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return em.find(Fornecedor.class, id);
-        } finally {
-            em.close();
-        }
-	}
-	
-	private void executar(Consumer<EntityManager> acao) {
-        EntityManager em = JPAUtil.getEntityManager();
-        try {
-            em.getTransaction().begin();
-            acao.accept(em);
-            em.getTransaction().commit();
-        } catch (RuntimeException e) {
-            em.getTransaction().rollback();
-            throw e;
-        } finally {
-            em.close();
-        }
-    }
-
-	@Override
-	public void atualizar(Fornecedor fornecedor) {
-		executar(em -> em.merge(fornecedor));
 	}
 }

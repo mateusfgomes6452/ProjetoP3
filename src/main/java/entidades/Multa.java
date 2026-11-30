@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 public class Multa {
 
 	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id; //não deve ser modificada (final, não criar set)
 	@Column(nullable = false, unique = true)
 	

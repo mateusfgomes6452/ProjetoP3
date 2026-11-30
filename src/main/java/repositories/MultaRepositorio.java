@@ -11,11 +11,9 @@ public class MultaRepositorio implements IMultaRepositorio {
     private static final String ARQUIVO = "dados/multas.csv";
 
     private final List<Multa> multas;
-    private final ManipulaArquivo manipulaArquivo;
+    private final ManipulaArquivo manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
     public MultaRepositorio() {
-        manipulaArquivo = new ManipulaArquivo(ARQUIVO);
-
         multas = carregar();
     }
     
@@ -25,8 +23,6 @@ public class MultaRepositorio implements IMultaRepositorio {
         for (String[] campos : manipulaArquivo.carregar()) {
 
             if (campos.length >= 7) {
-
-                int id = Integer.parseInt(campos[0].trim());
                 Long idContrato = Long.parseLong(campos[1].trim());
                 String tipo = campos[2].trim();
                 String descricao = campos[3].trim();

@@ -14,14 +14,12 @@ public class ItemRepositorio implements IItemRepositorio {
     private final List<Item> itens;
     private final ICategoriaRepositorio categoriaRepositorio;
     private final IFornecedorRepositorio fornecedorRepositorio;
-    private final ManipulaArquivo manipulaArquivo;
+    private final ManipulaArquivo manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
     public ItemRepositorio(ICategoriaRepositorio categoriaRepositorio, IFornecedorRepositorio fornecedorRepositorio) {
 
         this.categoriaRepositorio = categoriaRepositorio;
         this.fornecedorRepositorio = fornecedorRepositorio;
-
-        manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
         itens = carregar();
 
@@ -72,7 +70,6 @@ public class ItemRepositorio implements IItemRepositorio {
         return lista;
     }
     
-    @Override
     public void salvar() {
         List<String[]> linhas = new ArrayList<>();
 
@@ -112,10 +109,17 @@ public class ItemRepositorio implements IItemRepositorio {
     }
 
     @Override
-    public void remover(Item item) {
-        itens.remove(item);
+    public void remover(Long id) {
+    	Item item = buscarPorId(id);
 
+        if (item != null) {
+        	itens.remove(item);
+            salvar();
+        }
+    }
+    
+    @Override
+    public void atualizar(Item item) {
         salvar();
-
     }
 }

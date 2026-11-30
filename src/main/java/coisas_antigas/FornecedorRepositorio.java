@@ -5,18 +5,16 @@ import java.util.List;
 import java.util.Objects;
 
 import entidades.Fornecedor;
-import repositories.IFornecedorRepositorio;
-import repositories.ManipulaArquivo;
+import repositories.*;
 
 public class FornecedorRepositorio implements IFornecedorRepositorio {
 
     private static final String ARQUIVO = "dados/fornecedores.csv";
 
     private final List<Fornecedor> fornecedores;
-    private final ManipulaArquivo manipulaArquivo;
+    private final ManipulaArquivo manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
     public FornecedorRepositorio() {
-        manipulaArquivo = new ManipulaArquivo(ARQUIVO);
         fornecedores = carregar();
     }
 

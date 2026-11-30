@@ -1,8 +1,6 @@
 package repositories;
 
 import java.util.ArrayList;
-
-
 import java.util.List;
 
 import entidades.Administrador;
@@ -10,15 +8,15 @@ import entidades.Cliente;
 import entidades.Funcionario;
 import entidades.Usuario;
 
+
 public class UsuarioRepositorio implements IUsuarioRepositorio {
 
     private static final String ARQUIVO = "dados/usuarios.csv";
 
     private final List<Usuario> usuarios;
-	private final ManipulaArquivo manipulaArquivo;
+    private final ManipulaArquivo manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
     public UsuarioRepositorio() {
-        manipulaArquivo = new ManipulaArquivo(ARQUIVO);
         usuarios = carregar();
     }
 

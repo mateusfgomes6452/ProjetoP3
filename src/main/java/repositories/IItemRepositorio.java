@@ -12,7 +12,7 @@ public interface IItemRepositorio {
 
     public abstract Item buscarPorId(Long id);
 
-    public abstract void remover(Item item);
+    public abstract void remover(Long id);
 
-    public abstract void salvar();
+    public abstract void atualizar(Item item);
 }
