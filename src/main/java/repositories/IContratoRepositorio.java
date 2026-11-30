@@ -1,4 +1,6 @@
+
 package repositories;
+
 import java.util.List;
 
 import entidades.ContratoAluguel;
@@ -16,6 +18,6 @@ public interface IContratoRepositorio {
     public abstract ContratoAluguel buscarContratoAtivoPorItem(Long idItem);
 
     public abstract void remover(ContratoAluguel contrato);
-    
-    public abstract void salvar();
+
+    public abstract void atualizar(ContratoAluguel contrato);
 }
