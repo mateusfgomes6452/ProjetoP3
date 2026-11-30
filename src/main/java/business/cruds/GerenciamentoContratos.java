@@ -51,7 +51,6 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
 
         contrato.finalizarContrato();
 
-        repositorio.salvar();
 
         return true;
     }
@@ -67,7 +66,6 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
 
         contrato.cancelarContrato();
 
-        repositorio.salvar();
 
         return true;
     }
@@ -87,7 +85,6 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
     
         contrato.setMultaPaga(true);
     
-        repositorio.salvar();
     
         return true;
     }
