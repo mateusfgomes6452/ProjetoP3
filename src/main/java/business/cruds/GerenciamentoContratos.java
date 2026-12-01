@@ -1,6 +1,8 @@
+
 package business.cruds;
 
 import java.util.List;
+import java.util.Objects;
 
 import business.interfaces.IGerenciamentoContratos;
 import entidades.ContratoAluguel;
@@ -17,11 +19,13 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
     @Override
     public boolean cadastrarContrato(ContratoAluguel contrato) {
 
-        if (repositorio.buscarPorId(contrato.getId()) != null) {
+        if (contrato.getId() != null
+                && repositorio.buscarPorId(contrato.getId()) != null) {
             return false;
         }
 
-        if (repositorio.buscarContratoAtivoPorItem(contrato.getItem().getId()) != null) {
+        if (repositorio.buscarContratoAtivoPorItem(
+                contrato.getItem().getId()) != null) {
             return false;
         }
 
@@ -51,6 +55,7 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
 
         contrato.finalizarContrato();
 
+        repositorio.atualizar(contrato);
 
         return true;
     }
@@ -66,26 +71,28 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
 
         contrato.cancelarContrato();
 
+        repositorio.atualizar(contrato);
 
         return true;
     }
 
     @Override
     public boolean quitarMultaContrato(Long idContrato) {
-    
+
         ContratoAluguel contrato = repositorio.buscarPorId(idContrato);
-    
+
         if (contrato == null) {
             return false;
         }
-    
+
         if (contrato.getValorMulta() <= 0 || contrato.isMultaPaga()) {
             return false;
         }
-    
+
         contrato.setMultaPaga(true);
-    
-    
+
+        repositorio.atualizar(contrato);
+
         return true;
     }
 
@@ -94,7 +101,7 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
 
         for (ContratoAluguel contrato : repositorio.listarTodos()) {
 
-            if (contrato.getCliente().getId() == idCliente
+            if (Objects.equals(contrato.getCliente().getId(), idCliente)
                     && contrato.getValorMulta() > 0
                     && !contrato.isMultaPaga()) {
                 return true;
@@ -109,7 +116,7 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
 
         for (ContratoAluguel contrato : repositorio.listarTodos()) {
 
-            if (contrato.getCliente().getId() == idCliente) {
+            if (Objects.equals(contrato.getCliente().getId(), idCliente)) {
                 return true;
             }
         }
@@ -119,9 +126,11 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
 
     @Override
     public double calcularMulta(long diasAtraso, double taxaDiaria) {
+
         if (diasAtraso <= 0) {
             return 0.0;
         }
+
         return 10 + (0.05 * taxaDiaria * diasAtraso);
     }
 }
