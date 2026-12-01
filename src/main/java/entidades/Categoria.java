@@ -1,6 +1,7 @@
 package entidades;
 
 import jakarta.persistence.*;
+import java.util.*;
 
 @Entity
 @Table(name = "categorias")
@@ -10,11 +11,15 @@ public class Categoria {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 	@Column(nullable = false, unique = true)
+	
     private String nome;
     private String descricao;
     private boolean ativa;
     
-    protected Categoria() {
+    @OneToMany (mappedBy = "categoria")
+    private List<Item> itens = new ArrayList<>();
+    
+    protected Categoria() { 
     	//JPA quer. 
     }
  

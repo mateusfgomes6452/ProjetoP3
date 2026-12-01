@@ -33,11 +33,10 @@ public class FakeItemRepositorio implements IItemRepositorio {
     }
 
     @Override
-    public void remover(Item item) {
-        itens.remove(item);
+    public void remover(Long id) {
+        itens.remove(id);
     }
 
-    @Override
     public void salvar() {
         chamadasSalvar++;
     }
@@ -45,4 +44,10 @@ public class FakeItemRepositorio implements IItemRepositorio {
     public int getChamadasSalvar() {
         return chamadasSalvar;
     }
+
+	@Override
+	public void atualizar(Item item) {
+		// TODO Auto-generated method stub
+		
+	}
 }

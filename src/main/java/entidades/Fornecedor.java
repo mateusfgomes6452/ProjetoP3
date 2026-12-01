@@ -1,5 +1,7 @@
 package entidades;
 
+import java.util.*;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -11,10 +13,14 @@ public class Fornecedor {
     private Long id;
     private String razaoSocial;
     @Column(nullable = false, unique = true)
+    
     private String cnpj; //não deve ser modificada (final, não criar set)
     private String email;
     private String telefone;
     private boolean ativo;
+    
+    @OneToMany (mappedBy = "fornecedor")
+    private List<Item> itens = new ArrayList<>();
     
     protected Fornecedor() {}
  
@@ -72,6 +78,7 @@ public class Fornecedor {
     public void setAtivo(boolean ativo) {
         this.ativo = ativo;
     }
+    
     public void desativar() {
         this.ativo = false;
     }

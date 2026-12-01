@@ -58,9 +58,14 @@ public class FakeContratoRepositorio implements IContratoRepositorio {
         contratos.remove(contrato);
     }
 
-    @Override
+
     public void salvar() {
         chamadasSalvar++;
+    }
+
+    @Override
+    public void atualizar(ContratoAluguel contrato) {
+        
     }
 
     public int getChamadasSalvar() {

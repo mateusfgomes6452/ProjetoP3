@@ -15,13 +15,11 @@ public class ContratoRepositorio implements IContratoRepositorio {
     private final List<ContratoAluguel> contratos;
     private final IUsuarioRepositorio usuarioRepositorio;
     private final IItemRepositorio itemRepositorio;
-    private final ManipulaArquivo manipulaArquivo;
+    private final ManipulaArquivo manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
     public ContratoRepositorio(IUsuarioRepositorio usuarioRepositorio, IItemRepositorio itemRepositorio) {
         this.usuarioRepositorio = usuarioRepositorio;
         this.itemRepositorio = itemRepositorio;
-
-        manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
         contratos = carregar();
     }
@@ -70,26 +68,12 @@ public class ContratoRepositorio implements IContratoRepositorio {
     }
     
     @Override
-    public void salvar() {
-        List<String[]> linhas = new ArrayList<>();
-
-        linhas.add(new String[]{"id","idCliente","idItem","dataRetirada","dataDevolucaoPrevista",
-        						"dataDevolucaoReal","valorTotal","valorMulta","status","multaPaga"});
-
-        for (ContratoAluguel contrato : contratos) {
-            linhas.add(new String[]{String.valueOf(contrato.getId()), String.valueOf(contrato.getCliente().getId()), 
-            		   String.valueOf(contrato.getItem().getId()), contrato.getDataRetirada(), contrato.getDataDevolucaoPrevista(),
-            		   contrato.getDataDevolucaoReal() != null ? contrato.getDataDevolucaoReal() : "-", String.valueOf(contrato.getValorTotal()),
-            	       String.valueOf(contrato.getValorMulta()), contrato.getStatus(), String.valueOf(contrato.isMultaPaga())});
-        }
-        manipulaArquivo.salvar(linhas);
+    public void atualizar(ContratoAluguel contrato) {
     }
 
     @Override
     public void adicionar(ContratoAluguel contrato) {
         contratos.add(contrato);
-
-        salvar();
     }
 
     @Override
@@ -110,8 +94,6 @@ public class ContratoRepositorio implements IContratoRepositorio {
     @Override
     public void remover(ContratoAluguel contrato) {
         contratos.remove(contrato);
-        
-        salvar();
     }
 
     @Override

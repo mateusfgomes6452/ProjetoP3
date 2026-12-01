@@ -1,10 +1,8 @@
 package banco;
 
 import java.util.List;
-
 import entidades.Categoria;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.*;
 import repositories.ICategoriaRepositorio;
 
 public class JPACategoriaDAO implements ICategoriaRepositorio {
@@ -26,6 +24,7 @@ public class JPACategoriaDAO implements ICategoriaRepositorio {
 			em.close();
 		}
 	}
+	
 	@Override
 	public Categoria atualizar(Categoria categoria) {
 		EntityManager em = JPAUtil.getEntityManager();
@@ -44,6 +43,7 @@ public class JPACategoriaDAO implements ICategoriaRepositorio {
 			em.close();
 		}
 	}
+	
 	@Override
 	public List<Categoria> listarTodos(){
 		EntityManager em = JPAUtil.getEntityManager();
@@ -53,6 +53,7 @@ public class JPACategoriaDAO implements ICategoriaRepositorio {
 			em.close();
 		}
 	}
+	
 	@Override
 	public Categoria buscarPorId(Long id) {
 		EntityManager em = JPAUtil.getEntityManager();
@@ -62,6 +63,7 @@ public class JPACategoriaDAO implements ICategoriaRepositorio {
 			em.close();
 		}
 	}
+	
 	@Override 
 	public Categoria buscarPorNome(String nome) {
 		EntityManager em = JPAUtil.getEntityManager();

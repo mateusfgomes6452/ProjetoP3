@@ -1,3 +1,4 @@
+
 package entidades;
 
 import jakarta.persistence.*;
@@ -6,26 +7,40 @@ import jakarta.persistence.*;
 @Table(name = "contratosAluguel")
 public class ContratoAluguel {
 
-	@Id 
-    private Long id; //não deve ser modificada (final)
-	@Column(nullable = false, unique = true)
-	
-    private Cliente cliente; //não deve ser modificada (final, não criar set)
-    private Item item; //não deve ser modificada (final, não criar set)
-    private String dataRetirada; //não deve ser modificada (final, não criar set)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "cliente_id", nullable = false)
+    private Cliente cliente;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "item_id", nullable = false)
+    private Item item;
+
+    private String dataRetirada;
     private String dataDevolucaoPrevista;
     private String dataDevolucaoReal;
-    private double valorTotal; //não deve ser modificada (final, não criar set)
+    private double valorTotal;
     private String status;
     private boolean ativo;
     private double valorMulta;
     private boolean multaPaga;
-    
-    protected ContratoAluguel() {}
-    
-    public record Datas(String dataRetirada, String dataDevolucaoPrevista) {}
 
-    public ContratoAluguel(Cliente cliente, Item item, Datas datas, double valorTotal) {
+    protected ContratoAluguel() {}
+
+    public record Datas(
+        String dataRetirada,
+        String dataDevolucaoPrevista
+    ) {}
+
+    public ContratoAluguel(
+            Cliente cliente,
+            Item item,
+            Datas datas,
+            double valorTotal) {
+
         this.cliente = cliente;
         this.item = item;
         this.dataRetirada = datas.dataRetirada();
@@ -61,10 +76,12 @@ public class ContratoAluguel {
     public void setDataDevolucaoPrevista(String dataDevolucaoPrevista) {
         this.dataDevolucaoPrevista = dataDevolucaoPrevista;
     }
-    public String getDataDevolucaoReal(){
+
+    public String getDataDevolucaoReal() {
         return dataDevolucaoReal;
     }
-    public void setDataDevolucaoReal(String dataDevolucaoReal){
+
+    public void setDataDevolucaoReal(String dataDevolucaoReal) {
         this.dataDevolucaoReal = dataDevolucaoReal;
     }
 
@@ -76,7 +93,7 @@ public class ContratoAluguel {
         return status;
     }
 
-    public void setStatus(String status){
+    public void setStatus(String status) {
         this.status = status;
     }
 
@@ -91,15 +108,16 @@ public class ContratoAluguel {
     public void setValorMulta(double valorMulta) {
         this.valorMulta = valorMulta;
     }
+
     public boolean isMultaPaga() {
-    return multaPaga;
+        return multaPaga;
     }
 
     public void setMultaPaga(boolean multaPaga) {
         this.multaPaga = multaPaga;
     }
 
-     public boolean estaAtivo() {
+    public boolean estaAtivo() {
         return status.equals("ATIVO");
     }
 
@@ -112,16 +130,16 @@ public class ContratoAluguel {
     }
 
     public boolean possuiMulta() {
-    return valorMulta > 0;
+        return valorMulta > 0;
     }
-    
+
     public void finalizarContrato() {
         this.status = "FINALIZADO";
         this.ativo = false;
     }
+
     public void cancelarContrato() {
         this.ativo = false;
         this.status = "CANCELADO";
     }
-
 }
