@@ -79,14 +79,12 @@ public class CategoriaRepositorio implements ICategoriaRepositorio {
     }
 
 	@Override
-	public Categoria atualizar(Categoria categoria) {
+	public void atualizar(Categoria categoria) {
 		for (int i = 0; i<categorias.size(); i++) {
 			if (Objects.equals(categorias.get(i).getId(), categoria.getId())) {
 				categorias.set(i, categoria);
 				salvar();
-				return categoria;
 			}
 		}	
-		return null;
 	}
 }

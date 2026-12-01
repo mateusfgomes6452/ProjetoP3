@@ -3,46 +3,14 @@ package banco;
 
 import jakarta.persistence.*;
 import repositories.IContratoRepositorio;
-
 import java.util.List;
-import java.util.function.Consumer;
-
 import entidades.ContratoAluguel;
 
-public class JPAContratoDAO implements IContratoRepositorio {
+public class JPAContratoDAO extends JPABaseDAO<ContratoAluguel> implements IContratoRepositorio {
 
-    @Override
-    public void adicionar(ContratoAluguel contrato) {
-        executar(em -> em.persist(contrato));
-    }
-
-    @Override
-    public List<ContratoAluguel> listarTodos() {
-        EntityManager em = JPAUtil.getEntityManager();
-
-        try {
-            return em.createQuery(
-                    "SELECT c FROM ContratoAluguel c ORDER BY c.id",
-                    ContratoAluguel.class).getResultList();
-        } finally {
-            em.close();
-        }
-    }
-
-    @Override
-    public ContratoAluguel buscarPorId(Long id) {
-        if (id == null) {
-            return null;
-        }
-
-        EntityManager em = JPAUtil.getEntityManager();
-
-        try {
-            return em.find(ContratoAluguel.class, id);
-        } finally {
-            em.close();
-        }
-    }
+    public JPAContratoDAO() {
+		super(ContratoAluguel.class);
+	}
 
     @Override
     public List<ContratoAluguel> buscarPorCliente(Long idCliente) {
@@ -86,28 +54,5 @@ public class JPAContratoDAO implements IContratoRepositorio {
                 em.remove(existente);
             }
         });
-    }
-
-    @Override
-    public void atualizar(ContratoAluguel contrato) {
-        executar(em -> em.merge(contrato));
-    }
-
-    private void executar(Consumer<EntityManager> acao) {
-        EntityManager em = JPAUtil.getEntityManager();
-        EntityTransaction tx = em.getTransaction();
-
-        try {
-            tx.begin();
-            acao.accept(em);
-            tx.commit();
-        } catch (RuntimeException e) {
-            if (tx.isActive()) {
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            em.close();
-        }
     }
 }

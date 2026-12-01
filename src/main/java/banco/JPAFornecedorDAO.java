@@ -1,25 +1,13 @@
 package banco;
 
 import jakarta.persistence.*;
-import repositories.*;
-import java.util.List;
+import repositories.IFornecedorRepositorio;
 import entidades.Fornecedor;
 
 public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornecedorRepositorio{
 	
 	public JPAFornecedorDAO() {
 		super(Fornecedor.class);
-	}
-
-	@Override
-	public List<Fornecedor> listarTodos() {
-		EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return em.createQuery("select f from Fornecedor f", Fornecedor.class)
-                     .getResultList();
-        } finally {
-            em.close();
-        }
 	}
 
 	@Override

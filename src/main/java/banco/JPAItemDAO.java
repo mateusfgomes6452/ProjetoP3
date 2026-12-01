@@ -1,7 +1,5 @@
 package banco;
 
-import java.util.*;
-import jakarta.persistence.*;
 import entidades.Item;
 import repositories.IItemRepositorio;
 
@@ -9,17 +7,6 @@ public class JPAItemDAO extends JPABaseDAO<Item> implements IItemRepositorio{
 
 	public JPAItemDAO() {
 		super(Item.class);
-	}
-
-	@Override
-	public List<Item> listarTodos() {
-		EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return em.createQuery("select i from Item i", Item.class)
-                     .getResultList();
-        } finally {
-            em.close();
-        }
 	}
 
 	@Override
