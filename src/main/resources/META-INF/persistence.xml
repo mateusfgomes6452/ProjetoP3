@@ -4,9 +4,15 @@
     <persistence-unit name="default" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
-       
         <class>entidades.Categoria</class>
         <class>entidades.Fornecedor</class>
+        <class>entidades.Item</class>
+        <class>entidades.ContratoAluguel</class>
+        <class>entidades.Multa</class>
+        <class>entidades.Usuario</class>
+        <class>entidades.Administrador</class>
+        <class>entidades.Funcionario</class>
+        <class>entidades.Cliente</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 
         <properties>

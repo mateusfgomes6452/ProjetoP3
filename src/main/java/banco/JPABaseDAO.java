@@ -25,7 +25,7 @@ public abstract class JPABaseDAO<C> {
         EntityManager em = JPAUtil.getEntityManager();
         try {
             return em.createQuery("SELECT c FROM " + classe.getSimpleName() + " c ORDER BY c.id", classe).getResultList();
-        } finally {
+        } finally { 
             em.close();
         }
     }
