@@ -1,32 +1,27 @@
 package banco;
 
-import jakarta.persistence.*;
-import repositories.*;
 import java.util.List;
-import entidades.Fornecedor;
 
-public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornecedorRepositorio{
-	
+import entidades.Fornecedor;
+import repositories.IFornecedorRepositorio;
+
+public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornecedorRepositorio {
+
 	public JPAFornecedorDAO() {
 		super(Fornecedor.class);
 	}
 
 	@Override
 	public List<Fornecedor> listarTodos() {
-		EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return em.createQuery("select f from Fornecedor f", Fornecedor.class)
-                     .getResultList();
-        } finally {
-            em.close();
-        }
+		return consultar(em -> em.createQuery("SELECT f FROM Fornecedor f", Fornecedor.class)
+				.getResultList());
 	}
 
 	@Override
 	public void desativar(Long id) {
-		executar(em ->{
+		executar(em -> {
 			Fornecedor f = em.find(Fornecedor.class, id);
-			if (f!=null) {
+			if (f != null) {
 				f.desativar();
 			}
 		});
@@ -34,16 +29,12 @@ public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornece
 
 	@Override
 	public Fornecedor buscarPorCnpj(String cnpj) {
-		EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return em.createQuery(
-                        "select f from Fornecedor f where f.cnpj = :cnpj", Fornecedor.class)
-                     .setParameter("cnpj", cnpj)
-                     .getResultStream()
-                     .findFirst()
-                     .orElse(null);
-        } finally {
-            em.close();
-        }
+		return consultar(em -> em
+				.createQuery("SELECT f FROM Fornecedor f WHERE f.cnpj = :cnpj", Fornecedor.class)
+				.setParameter("cnpj", cnpj)
+				.setMaxResults(1)
+				.getResultStream()
+				.findFirst()
+				.orElse(null));
 	}
 }
