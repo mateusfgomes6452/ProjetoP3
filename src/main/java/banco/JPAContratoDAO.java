@@ -2,51 +2,30 @@ package banco;
 
 import java.util.List;
 
-import entidades.ContratoAluguel;
-import repositories.IContratoRepositorio;
+import entidades.Categoria;
+import repositories.ICategoriaRepositorio;
 
-public class JPAContratoDAO extends JPABaseDAO<ContratoAluguel> implements IContratoRepositorio {
+public class JPACategoriaDAO extends JPABaseDAO<Categoria> implements ICategoriaRepositorio {
 
-	public JPAContratoDAO() {
-		super(ContratoAluguel.class);
+	public JPACategoriaDAO() {
+		super(Categoria.class);
 	}
 
 	@Override
-	public List<ContratoAluguel> listarTodos() {
+	public List<Categoria> listarTodos() {
 		return consultar(em -> em
-				.createQuery("SELECT c FROM ContratoAluguel c ORDER BY c.id", ContratoAluguel.class)
+				.createQuery("SELECT c FROM Categoria c ORDER BY c.id", Categoria.class)
 				.getResultList());
 	}
 
 	@Override
-	public List<ContratoAluguel> buscarPorCliente(Long idCliente) {
+	public Categoria buscarPorNome(String nome) {
 		return consultar(em -> em
-				.createQuery("SELECT c FROM ContratoAluguel c WHERE c.cliente.id = :idCliente",
-						ContratoAluguel.class)
-				.setParameter("idCliente", idCliente)
-				.getResultList());
-	}
-
-	@Override
-	public ContratoAluguel buscarContratoAtivoPorItem(Long idItem) {
-		return consultar(em -> em
-				.createQuery("SELECT c FROM ContratoAluguel c WHERE c.item.id = :idItem AND c.status = :status",
-						ContratoAluguel.class)
-				.setParameter("idItem", idItem)
-				.setParameter("status", "ATIVO")
+				.createQuery("SELECT c FROM Categoria c WHERE LOWER(c.nome) = LOWER(:nome)", Categoria.class)
+				.setParameter("nome", nome)
 				.setMaxResults(1)
 				.getResultStream()
 				.findFirst()
 				.orElse(null));
-	}
-
-	@Override
-	public void remover(ContratoAluguel contrato) {
-		executar(em -> {
-			ContratoAluguel existente = em.find(ContratoAluguel.class, contrato.getId());
-			if (existente != null) {
-				em.remove(existente);
-			}
-		});
 	}
 }
