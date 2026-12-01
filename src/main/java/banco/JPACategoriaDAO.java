@@ -1,7 +1,5 @@
 package banco;
 
-import java.util.List;
-
 import entidades.Categoria;
 import repositories.ICategoriaRepositorio;
 
@@ -9,13 +7,6 @@ public class JPACategoriaDAO extends JPABaseDAO<Categoria> implements ICategoria
 
 	public JPACategoriaDAO() {
 		super(Categoria.class);
-	}
-
-	@Override
-	public List<Categoria> listarTodos() {
-		return consultar(em -> em
-				.createQuery("SELECT c FROM Categoria c ORDER BY c.id", Categoria.class)
-				.getResultList());
 	}
 
 	@Override
