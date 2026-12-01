@@ -1,7 +1,5 @@
 package banco;
 
-import java.util.List;
-
 import entidades.Fornecedor;
 import repositories.IFornecedorRepositorio;
 
@@ -9,12 +7,6 @@ public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornece
 
 	public JPAFornecedorDAO() {
 		super(Fornecedor.class);
-	}
-
-	@Override
-	public List<Fornecedor> listarTodos() {
-		return consultar(em -> em.createQuery("SELECT f FROM Fornecedor f", Fornecedor.class)
-				.getResultList());
 	}
 
 	@Override

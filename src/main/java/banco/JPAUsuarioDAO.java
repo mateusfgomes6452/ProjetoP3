@@ -22,13 +22,6 @@ public class JPAUsuarioDAO extends JPABaseDAO<Usuario> implements IUsuarioReposi
 	}
 
 	@Override
-	public List<Usuario> listarTodos() {
-		return consultar(em -> em
-				.createQuery("SELECT u FROM Usuario u ORDER BY u.id", Usuario.class)
-				.getResultList());
-	}
-
-	@Override
 	public Usuario buscarPorCpf(String cpf) {
 		return buscarUnico("SELECT u FROM Usuario u WHERE u.cpf = :valor", cpf);
 	}

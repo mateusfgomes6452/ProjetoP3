@@ -1,9 +1,9 @@
 package banco;
 
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
-
-import jakarta.persistence.EntityManager;
+import jakarta.persistence.*;
 
 public abstract class JPABaseDAO<C> {
 
@@ -20,6 +20,13 @@ public abstract class JPABaseDAO<C> {
 	public void atualizar(C entidade) {
 		executar(em -> em.merge(entidade));
 	}
+	
+	@SuppressWarnings("java:S2077")
+	public List<C> listarTodos() {
+		return consultar(em -> em.createQuery("SELECT c FROM " + classe.getSimpleName() + 
+											  " c ORDER BY c.id", classe).getResultList());
+	}
+	
 
 	public C buscarPorId(Long id) {
 		if (id == null) {
@@ -28,7 +35,7 @@ public abstract class JPABaseDAO<C> {
 		return consultar(em -> em.find(classe, id));
 	}
 
-	protected <T> T consultar(Function<EntityManager, T> consulta) {
+	protected <C> C consultar(Function<EntityManager, C> consulta) {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
 			return consulta.apply(em);

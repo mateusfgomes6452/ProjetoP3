@@ -1,7 +1,6 @@
 package banco;
 
 import java.util.List;
-
 import entidades.ContratoAluguel;
 import repositories.IContratoRepositorio;
 
@@ -9,13 +8,6 @@ public class JPAContratoDAO extends JPABaseDAO<ContratoAluguel> implements ICont
 
 	public JPAContratoDAO() {
 		super(ContratoAluguel.class);
-	}
-
-	@Override
-	public List<ContratoAluguel> listarTodos() {
-		return consultar(em -> em
-				.createQuery("SELECT c FROM ContratoAluguel c ORDER BY c.id", ContratoAluguel.class)
-				.getResultList());
 	}
 
 	@Override
