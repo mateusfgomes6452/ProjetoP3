@@ -1,11 +1,11 @@
 package banco;
 
-import java.util.*;
-import jakarta.persistence.*;
+import java.util.List;
+
 import entidades.Item;
 import repositories.IItemRepositorio;
 
-public class JPAItemDAO extends JPABaseDAO<Item> implements IItemRepositorio{
+public class JPAItemDAO extends JPABaseDAO<Item> implements IItemRepositorio {
 
 	public JPAItemDAO() {
 		super(Item.class);
@@ -13,24 +13,17 @@ public class JPAItemDAO extends JPABaseDAO<Item> implements IItemRepositorio{
 
 	@Override
 	public List<Item> listarTodos() {
-		EntityManager em = JPAUtil.getEntityManager();
-        try {
-            return em.createQuery("select i from Item i", Item.class)
-                     .getResultList();
-        } finally {
-            em.close();
-        }
+		return consultar(em -> em.createQuery("SELECT i FROM Item i", Item.class)
+				.getResultList());
 	}
 
 	@Override
 	public void remover(Long id) {
 		executar(em -> {
 			Item item = em.find(Item.class, id);
-			if(item != null) {
+			if (item != null) {
 				em.remove(item);
 			}
-		}
-		);
+		});
 	}
-
 }

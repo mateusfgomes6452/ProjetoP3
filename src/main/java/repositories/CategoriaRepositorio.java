@@ -35,7 +35,7 @@ public class CategoriaRepositorio implements ICategoriaRepositorio {
         }
         return lista;
     }
-    
+
     public void salvar() {
         List<String[]> linhas = new ArrayList<>();
 
@@ -78,15 +78,14 @@ public class CategoriaRepositorio implements ICategoriaRepositorio {
         return null;
     }
 
-	@Override
-	public Categoria atualizar(Categoria categoria) {
-		for (int i = 0; i<categorias.size(); i++) {
-			if (Objects.equals(categorias.get(i).getId(), categoria.getId())) {
-				categorias.set(i, categoria);
-				salvar();
-				return categoria;
-			}
-		}	
-		return null;
-	}
+    @Override
+    public void atualizar(Categoria categoria) {
+        for (int i = 0; i < categorias.size(); i++) {
+            if (Objects.equals(categorias.get(i).getId(), categoria.getId())) {
+                categorias.set(i, categoria);
+                salvar();
+                return;
+            }
+        }
+    }
 }
