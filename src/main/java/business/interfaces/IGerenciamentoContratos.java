@@ -1,4 +1,6 @@
+
 package business.interfaces;
+
 import java.util.List;
 
 import entidades.ContratoAluguel;
@@ -12,6 +14,8 @@ public interface IGerenciamentoContratos {
     public abstract List<ContratoAluguel> listarContratos();
 
     public abstract boolean finalizarContrato(Long id);
+
+    public abstract boolean finalizarContrato(ContratoAluguel contrato);
 
     public abstract boolean cancelarContrato(Long id);
 
