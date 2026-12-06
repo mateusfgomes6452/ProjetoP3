@@ -25,13 +25,13 @@ public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornece
 		EntityManager em = JPAUtil.getEntityManager();
 		
 		try {
-		return em
-				.createQuery("SELECT f FROM Fornecedor f WHERE f.cnpj = :cnpj", Fornecedor.class)
-				.setParameter("cnpj", cnpj)
-				.setMaxResults(1)
-				.getResultStream()
-				.findFirst()
-				.orElse(null);
+			return em
+					.createQuery("SELECT f FROM Fornecedor f WHERE f.cnpj = :cnpj", Fornecedor.class)
+					.setParameter("cnpj", cnpj)
+					.setMaxResults(1)
+					.getResultStream()
+					.findFirst()
+					.orElse(null);
 		} finally {
 			em.close();
 		}
