@@ -2,6 +2,7 @@ package repositories;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import entidades.Categoria;
 import entidades.Fornecedor;
@@ -101,7 +102,7 @@ public class ItemRepositorio implements IItemRepositorio {
     public Item buscarPorId(Long id) {
         for (Item item : itens) {
 
-            if (item.getId() == id) {
+            if (Objects.equals(item.getId(), id)) {
                 return item;
             }
         }

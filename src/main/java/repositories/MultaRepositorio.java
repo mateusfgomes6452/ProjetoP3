@@ -2,7 +2,7 @@ package repositories;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.Objects;
 import entidades.Multa;
 
 
@@ -69,7 +69,7 @@ public class MultaRepositorio implements IMultaRepositorio {
     @Override
     public Multa buscarPorId(Long id) {
         for (Multa multa : multas) {
-            if (multa.getId() == id) {
+            if (Objects.equals(multa.getId(), id)) {
                 return multa;
             }
         }
@@ -81,7 +81,7 @@ public class MultaRepositorio implements IMultaRepositorio {
         List<Multa> resultado = new ArrayList<>();
 
         for (Multa multa : multas) {
-            if (multa.getIdContrato() == idContrato) {
+            if (Objects.equals(multa.getIdContrato(), idContrato)) {
                 resultado.add(multa);
             }
         }

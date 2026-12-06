@@ -2,6 +2,7 @@ package repositories;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import entidades.Administrador;
 import entidades.Cliente;
@@ -122,7 +123,7 @@ public class UsuarioRepositorio implements IUsuarioRepositorio {
     public Usuario buscarPorId(Long id) {
         for (Usuario usuario : usuarios) {
 
-            if (usuario.getId() == id) {
+            if (Objects.equals(usuario.getId(), id)) {
                 return usuario;
             }
         }

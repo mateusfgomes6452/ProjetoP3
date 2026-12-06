@@ -2,6 +2,9 @@ package repositories;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Objects;
+import java.util.Objects;
 
 import entidades.Cliente;
 import entidades.ContratoAluguel;
@@ -84,7 +87,7 @@ public class ContratoRepositorio implements IContratoRepositorio {
     @Override
     public ContratoAluguel buscarPorId(Long id) {
         for (ContratoAluguel contrato : contratos) {
-            if (contrato.getId() == id) {
+            if (Objects.equals(contrato.getId(), id)) {
                 return contrato;
             }
         }
@@ -101,7 +104,7 @@ public class ContratoRepositorio implements IContratoRepositorio {
         List<ContratoAluguel> resultado = new ArrayList<>();
 
         for (ContratoAluguel contrato : contratos) {
-            if (contrato.getCliente().getId() == idCliente) {
+            if (Objects.equals(contrato.getCliente().getId(), idCliente)) {
                 resultado.add(contrato);
             }
         }
@@ -111,7 +114,7 @@ public class ContratoRepositorio implements IContratoRepositorio {
     @Override
     public ContratoAluguel buscarContratoAtivoPorItem(Long idItem) {
         for (ContratoAluguel contrato : contratos) {
-            if (contrato.getItem().getId() == idItem && contrato.estaAtivo()) {
+            if (Objects.equals(contrato.getItem().getId(), idItem) && contrato.estaAtivo()) {
                 return contrato;
             }
         }
