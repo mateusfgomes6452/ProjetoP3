@@ -53,7 +53,6 @@ class GerenciamentoUsuariosTest {
         assertFalse(resultado);
     }
     
-    @Test
     @ParameterizedTest(name = "rejeita usuário com {0}")
     @CsvSource({
         "mesmo CPF,    maria@email.com, 111.111.111-11, outra@email.com, 111.111.111-11",
