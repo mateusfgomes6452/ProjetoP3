@@ -68,9 +68,21 @@
             <artifactId>junit-jupiter-engine</artifactId>
             <scope>test</scope>
         </dependency>
-		
-    </dependencies>
+        
+        <!-- JPA (banco de dados): Hibernate 6 + PostgreSQL -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>6.6.3.Final</version>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.4</version>
+        </dependency>
 
+    </dependencies>
+    
     <build>
         <pluginManagement>
             <plugins>

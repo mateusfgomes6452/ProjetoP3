@@ -2,6 +2,7 @@ package repositories;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import entidades.Categoria;
 
@@ -10,10 +11,9 @@ public class CategoriaRepositorio implements ICategoriaRepositorio {
     private static final String ARQUIVO = "dados/categorias.csv";
 
     private final List<Categoria> categorias;
-    private final ManipulaArquivo manipulaArquivo;
+    private final ManipulaArquivo manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
     public CategoriaRepositorio() {
-        manipulaArquivo = new ManipulaArquivo(ARQUIVO);
         categorias = carregar();
     }
 
@@ -22,12 +22,11 @@ public class CategoriaRepositorio implements ICategoriaRepositorio {
 
         for (String[] campos : manipulaArquivo.carregar()) {
             if (campos.length >= 4) {
-                int id = Integer.parseInt(campos[0].trim());
                 String nome = campos[1].trim();
                 String descricao = campos[2].trim();
                 boolean ativa = Boolean.parseBoolean(campos[3].trim());
 
-                Categoria categoria = new Categoria(id, new Categoria.Infos(nome, descricao));
+                Categoria categoria = new Categoria(new Categoria.Infos(nome, descricao));
 
                 categoria.setAtiva(ativa);
 
@@ -36,8 +35,7 @@ public class CategoriaRepositorio implements ICategoriaRepositorio {
         }
         return lista;
     }
-    
-    @Override
+
     public void salvar() {
         List<String[]> linhas = new ArrayList<>();
 
@@ -61,9 +59,9 @@ public class CategoriaRepositorio implements ICategoriaRepositorio {
     }
 
     @Override
-    public Categoria buscarPorId(int id) {
+    public Categoria buscarPorId(Long id) {
         for (Categoria categoria : categorias) {
-            if (categoria.getId() == id) {
+            if (Objects.equals(categoria.getId(), id)) {
                 return categoria;
             }
         }
@@ -81,14 +79,13 @@ public class CategoriaRepositorio implements ICategoriaRepositorio {
     }
 
     @Override
-    public int gerarProximoId() {
-        int maiorId = 0;
-
-        for (Categoria categoria : categorias) {
-            if (categoria.getId() > maiorId) {
-                maiorId = categoria.getId();
+    public void atualizar(Categoria categoria) {
+        for (int i = 0; i < categorias.size(); i++) {
+            if (Objects.equals(categorias.get(i).getId(), categoria.getId())) {
+                categorias.set(i, categoria);
+                salvar();
+                return;
             }
         }
-        return maiorId + 1;
     }
 }

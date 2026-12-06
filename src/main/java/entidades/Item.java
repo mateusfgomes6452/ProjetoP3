@@ -1,28 +1,53 @@
 package entidades;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "item")
 public class Item {
 	
 	private static final String STATUS_DISPONIVEL = "DISPONIVEL";
 	private static final String STATUS_ALUGADO = "ALUGADO";
 	private static final String STATUS_MANUTENCAO = "MANUTENCAO";
 	
-    private final int id;
+	@Id 
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id; //não deve ser modificada (final, não criar set)
+	
+	@Column(nullable = false)
     private String nome;
+	
+	@Column(nullable = false)
     private String descricao;
+	
+	@Column(nullable = false)
     private double taxaDiaria;
+	
+	@Column(nullable = false)
     private String estadoConservacao;
+	
+	@Column(nullable = false)
     private double valorReposicao;
-    private Categoria categoria;
-    private Fornecedor fornecedor;
+	
+	@Column(nullable = false)
     private String status;
+	
     private boolean ativo;
+    
+    @ManyToOne
+    @JoinColumn(name = "idCategoria")
+    private Categoria categoria;
+    
+    @ManyToOne
+    @JoinColumn(name = "idFornecedor")
+    private Fornecedor fornecedor;
+    
+    protected Item() {}
 
     public record Infos(String nome, String descricao, String estadoConservacao) {}
     public record ValoresItem(double taxaDiaria, double valorReposicao) {}
     
-    public Item(int id, Infos infos, ValoresItem valores, Categoria categoria, Fornecedor fornecedor) {
-
-        this.id = id;
+    public Item(Infos infos, ValoresItem valores, Categoria categoria, Fornecedor fornecedor) {
         this.nome = infos.nome();
         this.descricao = infos.descricao();
         this.taxaDiaria = valores.taxaDiaria();
@@ -34,7 +59,7 @@ public class Item {
         this.ativo = true;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 

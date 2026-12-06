@@ -16,8 +16,7 @@ public class GerenciamentoFornecedor implements IGerenciamentoFornecedor {
 
     @Override
     public boolean cadastrarFornecedor(Fornecedor fornecedor) {
-
-        if (repositorio.buscarPorId(fornecedor.getId()) != null) {
+        if (fornecedor.getId() != null && repositorio.buscarPorId(fornecedor.getId()) != null) {
             return false;
         }
 
@@ -31,7 +30,7 @@ public class GerenciamentoFornecedor implements IGerenciamentoFornecedor {
     }
 
     @Override
-    public Fornecedor buscarFornecedor(int id) {
+    public Fornecedor buscarFornecedor(Long id) {
         return repositorio.buscarPorId(id);
     }
 
@@ -42,22 +41,15 @@ public class GerenciamentoFornecedor implements IGerenciamentoFornecedor {
 
     @Override
     public boolean atualizarFornecedor(Fornecedor fornecedorNovo) {
-
-        List<Fornecedor> fornecedores = repositorio.listarTodos();
-
-        for (int i = 0; i < fornecedores.size(); i++){
-            if (fornecedores.get(i).getId() == fornecedorNovo.getId()){
-                fornecedores.set(i, fornecedorNovo);
-                repositorio.salvar();
-                return true;
-            }
+    	if (fornecedorNovo.getId() == null || repositorio.buscarPorId(fornecedorNovo.getId()) == null) {
+            return false;
         }
-        return false;
+    	repositorio.atualizar(fornecedorNovo);
+    	return true;
     }
 
     @Override
-    public boolean desativarFornecedor(int id) {
-
+    public boolean desativarFornecedor(Long id) {
         Fornecedor fornecedor = repositorio.buscarPorId(id);
 
         if (fornecedor == null) {
@@ -67,10 +59,5 @@ public class GerenciamentoFornecedor implements IGerenciamentoFornecedor {
         repositorio.desativar(id); 
 
         return true;
-    }
-
-    @Override
-    public int gerarProximoId() {
-        return repositorio.gerarProximoId();
     }
 }

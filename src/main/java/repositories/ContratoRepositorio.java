@@ -2,7 +2,7 @@ package repositories;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.Objects;
 import entidades.Cliente;
 import entidades.ContratoAluguel;
 import entidades.Item;
@@ -15,13 +15,11 @@ public class ContratoRepositorio implements IContratoRepositorio {
     private final List<ContratoAluguel> contratos;
     private final IUsuarioRepositorio usuarioRepositorio;
     private final IItemRepositorio itemRepositorio;
-    private final ManipulaArquivo manipulaArquivo;
+    private final ManipulaArquivo manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
     public ContratoRepositorio(IUsuarioRepositorio usuarioRepositorio, IItemRepositorio itemRepositorio) {
         this.usuarioRepositorio = usuarioRepositorio;
         this.itemRepositorio = itemRepositorio;
-
-        manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
         contratos = carregar();
     }
@@ -31,9 +29,8 @@ public class ContratoRepositorio implements IContratoRepositorio {
 
         for (String[] campos : manipulaArquivo.carregar()) {
             if (campos.length >= 9) {
-                int id = Integer.parseInt(campos[0].trim());
-                int idCliente = Integer.parseInt(campos[1].trim());
-                int idItem = Integer.parseInt(campos[2].trim());
+                Long idCliente = Long.parseLong(campos[1].trim());
+                Long idItem = Long.parseLong(campos[2].trim());
                 String dataRetirada = campos[3].trim();
                 String dataPrevista = campos[4].trim();
                 String dataReal = campos[5].trim();
@@ -51,7 +48,7 @@ public class ContratoRepositorio implements IContratoRepositorio {
                 Item item = itemRepositorio.buscarPorId(idItem);
 
                 if (usuario instanceof Cliente cliente&& item != null) {
-                    ContratoAluguel contrato = new ContratoAluguel(id, cliente, item, new ContratoAluguel.Datas(dataRetirada, dataPrevista), valorTotal);
+                    ContratoAluguel contrato = new ContratoAluguel(cliente, item, new ContratoAluguel.Datas(dataRetirada, dataPrevista), valorTotal);
 
                     if (dataReal.equals("-")) {
                         contrato.setDataDevolucaoReal(null);
@@ -71,26 +68,13 @@ public class ContratoRepositorio implements IContratoRepositorio {
     }
     
     @Override
-    public void salvar() {
-        List<String[]> linhas = new ArrayList<>();
-
-        linhas.add(new String[]{"id","idCliente","idItem","dataRetirada","dataDevolucaoPrevista",
-        						"dataDevolucaoReal","valorTotal","valorMulta","status","multaPaga"});
-
-        for (ContratoAluguel contrato : contratos) {
-            linhas.add(new String[]{String.valueOf(contrato.getId()), String.valueOf(contrato.getCliente().getId()), 
-            		   String.valueOf(contrato.getItem().getId()), contrato.getDataRetirada(), contrato.getDataDevolucaoPrevista(),
-            		   contrato.getDataDevolucaoReal() != null ? contrato.getDataDevolucaoReal() : "-", String.valueOf(contrato.getValorTotal()),
-            	       String.valueOf(contrato.getValorMulta()), contrato.getStatus(), String.valueOf(contrato.isMultaPaga())});
-        }
-        manipulaArquivo.salvar(linhas);
+    public void atualizar(ContratoAluguel contrato) {
+      //implementar?
     }
 
     @Override
     public void adicionar(ContratoAluguel contrato) {
         contratos.add(contrato);
-
-        salvar();
     }
 
     @Override
@@ -99,9 +83,9 @@ public class ContratoRepositorio implements IContratoRepositorio {
     }
 
     @Override
-    public ContratoAluguel buscarPorId(int id) {
+    public ContratoAluguel buscarPorId(Long id) {
         for (ContratoAluguel contrato : contratos) {
-            if (contrato.getId() == id) {
+            if (Objects.equals(contrato.getId(), id)) {
                 return contrato;
             }
         }
@@ -111,16 +95,14 @@ public class ContratoRepositorio implements IContratoRepositorio {
     @Override
     public void remover(ContratoAluguel contrato) {
         contratos.remove(contrato);
-        
-        salvar();
     }
 
     @Override
-    public List<ContratoAluguel> buscarPorCliente(int idCliente) {
+    public List<ContratoAluguel> buscarPorCliente(Long idCliente) {
         List<ContratoAluguel> resultado = new ArrayList<>();
 
         for (ContratoAluguel contrato : contratos) {
-            if (contrato.getCliente().getId() == idCliente) {
+            if (Objects.equals(contrato.getCliente().getId(), idCliente)) {
                 resultado.add(contrato);
             }
         }
@@ -128,24 +110,12 @@ public class ContratoRepositorio implements IContratoRepositorio {
     }
 
     @Override
-    public ContratoAluguel buscarContratoAtivoPorItem(int idItem) {
+    public ContratoAluguel buscarContratoAtivoPorItem(Long idItem) {
         for (ContratoAluguel contrato : contratos) {
-            if (contrato.getItem().getId() == idItem && contrato.estaAtivo()) {
+            if (Objects.equals(contrato.getItem().getId(), idItem) && contrato.estaAtivo()) {
                 return contrato;
             }
         }
         return null;
-    }
-
-    @Override
-    public int gerarProximoId() {
-        int maiorId = 0;
-
-        for (ContratoAluguel contrato : contratos) {
-            if (contrato.getId() > maiorId) {
-                maiorId = contrato.getId();
-            }
-        }
-        return maiorId + 1;
     }
 }

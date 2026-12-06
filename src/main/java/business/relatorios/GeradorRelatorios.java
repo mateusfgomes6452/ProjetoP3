@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import business.interfaces.IGerenciamentoContratos;
 import business.interfaces.IGerenciamentoItens;
@@ -51,7 +52,7 @@ public class GeradorRelatorios implements IRelatorios {
     }
 
     @Override
-    public void gerarHistoricoCliente(int idCliente) {
+    public void gerarHistoricoCliente(Long idCliente) {
 
         Usuario usuario = gerenciamentoUsuarios.buscarUsuario(idCliente);
 
@@ -81,9 +82,7 @@ public class GeradorRelatorios implements IRelatorios {
 
                 System.out.println("\nArquivo CSV gerado na pasta relatorios");
                 exportarHistoricoCliente(historico);
-
             }
-
         }
     }
 
@@ -206,13 +205,13 @@ public class GeradorRelatorios implements IRelatorios {
     }
 
     @Override
-    public List<ContratoAluguel> listarHistoricoCliente(int idCliente) {
+    public List<ContratoAluguel> listarHistoricoCliente(Long idCliente) {
 
         List<ContratoAluguel> historico = new ArrayList<>();
 
         for (ContratoAluguel contrato : gerenciamentoContratos.listarContratos()) {
 
-            if (contrato.getCliente().getId() == idCliente) {
+            if (Objects.equals(contrato.getCliente().getId(), idCliente)) {
                 historico.add(contrato);
             }
         }

@@ -1,7 +1,6 @@
 package main;
 
 import java.io.IOException;
-
 import business.cruds.GerenciamentoCategoria;
 import business.cruds.GerenciamentoContratos;
 import business.cruds.GerenciamentoFornecedor;
@@ -19,12 +18,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import repositories.CategoriaRepositorio;
+import banco.JPACategoriaDAO;
+import banco.JPAFornecedorDAO;
+import banco.JPAUsuarioDAO;
 import repositories.ContratoRepositorio;
-import repositories.FornecedorRepositorio;
 import repositories.ItemRepositorio;
 import repositories.MultaRepositorio;
-import repositories.UsuarioRepositorio;
 
 public class Main extends Application {
 
@@ -41,9 +40,9 @@ public class Main extends Application {
     }
 
     static SistemaFacade criarSistema() {
-        UsuarioRepositorio usuarios = new UsuarioRepositorio();
-        CategoriaRepositorio categorias = new CategoriaRepositorio();
-        FornecedorRepositorio fornecedores = new FornecedorRepositorio();
+        JPAUsuarioDAO usuarios = new JPAUsuarioDAO();
+        JPACategoriaDAO categorias = new JPACategoriaDAO();
+        JPAFornecedorDAO fornecedores = new JPAFornecedorDAO();
         ItemRepositorio itens = new ItemRepositorio(categorias, fornecedores);
         ContratoRepositorio contratos = new ContratoRepositorio(usuarios, itens);
         MultaRepositorio multas = new MultaRepositorio();
@@ -60,8 +59,7 @@ public class Main extends Application {
         SistemaFacade.registrar(sistema);
 
         if (sistema.buscarUsuarioPorEmail(EMAIL_PADRAO) == null) {
-            sistema.cadastrarUsuario(new Administrador(sistema.gerarProximoIdUsuario(),
-                    "Jackson-Raniel", EMAIL_PADRAO, "000.000.000-00", "obrigadojackson"));
+            sistema.cadastrarUsuario(new Administrador(new Administrador.Infos("Jackson-Raniel", EMAIL_PADRAO, "000.000.000-00", "obrigadojackson")));
         }
         return sistema;
     }

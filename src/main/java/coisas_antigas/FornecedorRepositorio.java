@@ -1,19 +1,20 @@
-package repositories;
+package coisas_antigas;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import entidades.Fornecedor;
+import repositories.*;
 
 public class FornecedorRepositorio implements IFornecedorRepositorio {
 
     private static final String ARQUIVO = "dados/fornecedores.csv";
 
     private final List<Fornecedor> fornecedores;
-    private final ManipulaArquivo manipulaArquivo;
+    private final ManipulaArquivo manipulaArquivo = new ManipulaArquivo(ARQUIVO);
 
     public FornecedorRepositorio() {
-        manipulaArquivo = new ManipulaArquivo(ARQUIVO);
         fornecedores = carregar();
     }
 
@@ -23,14 +24,13 @@ public class FornecedorRepositorio implements IFornecedorRepositorio {
         for (String[] campos : manipulaArquivo.carregar()) {
 
             if (campos.length >= 6) {
-                int id = Integer.parseInt(campos[0].trim());
                 String razaoSocial = campos[1].trim();
                 String cnpj = campos[2].trim();
                 String email = campos[3].trim();
                 String telefone = campos[4].trim();
                 boolean ativo = Boolean.parseBoolean(campos[5].trim());
 
-                Fornecedor fornecedor = new Fornecedor(id, new Fornecedor.Infos(razaoSocial, cnpj, email, telefone));
+                Fornecedor fornecedor = new Fornecedor(new Fornecedor.Infos(razaoSocial, cnpj, email, telefone));
 
                 fornecedor.setAtivo(ativo);
 
@@ -41,7 +41,6 @@ public class FornecedorRepositorio implements IFornecedorRepositorio {
         return lista;
     }
     
-    @Override
     public void salvar() {
         List<String[]> linhas = new ArrayList<>();
 
@@ -66,7 +65,7 @@ public class FornecedorRepositorio implements IFornecedorRepositorio {
     }
 
     @Override
-    public void desativar(int id) {
+    public void desativar(Long id) {
         Fornecedor fornecedor = buscarPorId(id);
 
         if (fornecedor != null) {
@@ -86,24 +85,22 @@ public class FornecedorRepositorio implements IFornecedorRepositorio {
     }
 
     @Override
-    public Fornecedor buscarPorId(int id) {
+    public Fornecedor buscarPorId(Long id) {
         for (Fornecedor fornecedor : fornecedores) {
-            if (fornecedor.getId() == id) {
+            if (Objects.equals(fornecedor.getId(), id)) {
                 return fornecedor;
             }
         }
         return null;
     }
-
     @Override
-    public int gerarProximoId() {
-        int maiorId = 0;
-
-        for (Fornecedor fornecedor : fornecedores) {
-            if (fornecedor.getId() > maiorId) {
-                maiorId = fornecedor.getId();
-            }
-        }
-        return maiorId + 1;
+    public void atualizar(Fornecedor fornecedor) {
+    	for (int i = 0; i < fornecedores.size(); i++) {
+    		if (Objects.equals(fornecedores.get(i).getId(), fornecedor.getId())) {
+    			fornecedores.set(i, fornecedor);
+    			salvar();
+    			return;
+    		}
+    	}
     }
 }

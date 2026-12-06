@@ -1,18 +1,37 @@
 package entidades;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "usuario")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "tipo_usuario", discriminatorType = DiscriminatorType.STRING)
 public abstract class Usuario {
 
-    private int id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
     private String nome;
-    private final String cpf;
+
+    @Column(nullable = false, unique = true, updatable = false)
+    private String cpf; //não deve ser modificada (final, não criar set)
+
+    @Column(nullable = false, unique = true)
     private String email;
+
+    @Column(nullable = false)
     private String senha;
+
+    @Column(nullable = false)
     private boolean ativo;
-    
+
+    protected Usuario() {}
+
     public record Infos(String nome, String email, String cpf, String senha) {}
 
-    protected Usuario(int id, Infos infos) {
-        this.id = id;
+    protected Usuario(Infos infos) {
         this.nome = infos.nome();
         this.email = infos.email();
         this.cpf = infos.cpf();
@@ -21,12 +40,12 @@ public abstract class Usuario {
     }
 
     public abstract String getTipo();
-    
-    public int getId() {
+
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -50,7 +69,7 @@ public abstract class Usuario {
         return email;
     }
 
-    public void setEmail(String email){
+    public void setEmail(String email) {
         this.email = email;
     }
 

@@ -1,26 +1,38 @@
 package entidades;
- 
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "categorias")
 public class Categoria {
  
-    private int id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+	
+	@Column(nullable = false, unique = true)
     private String nome;
+	
+	@Column(nullable = false)
     private String descricao;
+	
     private boolean ativa;
+    
+    protected Categoria() {}
  
     public record Infos(String nome, String descricao) {}
     
-    public Categoria(int id, Infos infos) {
-        this.id = id;
+    public Categoria(Infos infos) {
         this.nome = infos.nome();
         this.descricao = infos.descricao();
         this.ativa = true;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

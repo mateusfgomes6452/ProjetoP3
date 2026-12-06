@@ -1,18 +1,34 @@
 package entidades;
- 
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "fornecedor")
 public class Fornecedor {
  
-    private int id;
+	@Id 
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+	
+	@Column(nullable = false)
     private String razaoSocial;
-    private final String cnpj;
+    
+    @Column(nullable = false, unique = true, updatable = false)
+    private String cnpj; //não deve ser modificada (final, não criar set)
+    
+	@Column(nullable = false)
     private String email;
+	
+	@Column(nullable = false)
     private String telefone;
+	
     private boolean ativo;
+    
+    protected Fornecedor() {}
  
     public record Infos(String razaoSocial, String cnpj, String email, String telefone) {}
     
-    public Fornecedor(int id, Infos infos) {
-        this.id = id;
+    public Fornecedor(Infos infos) {
         this.razaoSocial = infos.razaoSocial();
         this.cnpj = infos.cnpj();
         this.email = infos.email();
@@ -20,11 +36,11 @@ public class Fornecedor {
         this.ativo = true;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -64,6 +80,7 @@ public class Fornecedor {
     public void setAtivo(boolean ativo) {
         this.ativo = ativo;
     }
+    
     public void desativar() {
         this.ativo = false;
     }
