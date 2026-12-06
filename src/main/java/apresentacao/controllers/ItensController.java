@@ -4,7 +4,6 @@ import apresentacao.base.*;
 import entidades.Categoria;
 import entidades.Fornecedor;
 import entidades.Item;
-import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;

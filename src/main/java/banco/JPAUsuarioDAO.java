@@ -1,7 +1,5 @@
 package banco;
 
-import java.util.List;
-
 import entidades.Usuario;
 import repositories.IUsuarioRepositorio;
 
