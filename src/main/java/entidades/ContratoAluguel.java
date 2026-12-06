@@ -4,7 +4,7 @@ package entidades;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "contratosAluguel")
+@Table(name = "contratoAluguel")
 public class ContratoAluguel {
 
     @Id
@@ -12,20 +12,34 @@ public class ContratoAluguel {
     private Long id;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "cliente_id", nullable = false)
+    @JoinColumn(name = "idCliente", nullable = false)
     private Cliente cliente;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "item_id", nullable = false)
+    @JoinColumn(name = "idItem", nullable = false)
     private Item item;
 
+    @Column(nullable = false)
     private String dataRetirada;
+    
+    @Column(nullable = false)
     private String dataDevolucaoPrevista;
+    
+    @Column(nullable = false)
     private String dataDevolucaoReal;
+    
+    @Column(nullable = false)
     private double valorTotal;
+    
+    @Column(nullable = false)
     private String status;
+    
     private boolean ativo;
+    
+    @Column(nullable = false)
     private double valorMulta;
+    
+    @Column(nullable = false)
     private boolean multaPaga;
 
     protected ContratoAluguel() {}

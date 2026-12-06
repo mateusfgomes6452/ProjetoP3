@@ -7,9 +7,7 @@ import jakarta.persistence.Entity;
 @DiscriminatorValue("CLIENTE")
 public class Cliente extends Usuario {
 
-    protected Cliente() {
-        //JPA quer.
-    }
+    protected Cliente() {}
 
     public Cliente(Usuario.Infos infos) {
         super(infos);

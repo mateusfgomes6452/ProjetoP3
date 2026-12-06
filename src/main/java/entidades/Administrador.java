@@ -7,9 +7,7 @@ import jakarta.persistence.Entity;
 @DiscriminatorValue("ADMINISTRADOR")
 public class Administrador extends Usuario {
 
-    protected Administrador() {
-        //JPA quer.
-    }
+    protected Administrador() {}
 
     public Administrador(Usuario.Infos infos) {
         super(infos);

@@ -3,7 +3,7 @@ package entidades;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "usuarios")
+@Table(name = "usuario")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "tipo_usuario", discriminatorType = DiscriminatorType.STRING)
 public abstract class Usuario {
@@ -27,9 +27,7 @@ public abstract class Usuario {
     @Column(nullable = false)
     private boolean ativo;
 
-    protected Usuario() {
-        //JPA quer.
-    }
+    protected Usuario() {}
 
     public record Infos(String nome, String email, String cpf, String senha) {}
 
