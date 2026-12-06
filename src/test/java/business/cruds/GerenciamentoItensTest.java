@@ -34,14 +34,14 @@ class GerenciamentoItensTest {
         fornecedor = new Fornecedor(new Fornecedor.Infos("Fornecedor XPTO", "00.000.000/000(1L)-00", "contato@xpto.com", "8(1L)99999999"));
     }
 
-    private Item novoItem(Long id) {
+    private Item novoItem() {
         return new Item(new Item.Infos("Furadeira", "Furadeira de impacto", "BOM"), new Item.ValoresItem(20.0, 500.0), categoria, fornecedor);
     }
 
     @Test
     @DisplayName("cadastrarItem deve cadastrar um item novo e deixá-lo disponível")
     void deveCadastrarItemNovo() {
-        Item item = novoItem((1L));
+        Item item = novoItem();
 
         boolean resultado = gerenciamentoItens.cadastrarItem(item);
 
@@ -53,9 +53,9 @@ class GerenciamentoItensTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("cadastrarItem deve rejeitar quando já existe item com o mesmo id")
     void deveRejeitarItemComIdDuplicado() {
-        gerenciamentoItens.cadastrarItem(novoItem((1L)));
+        gerenciamentoItens.cadastrarItem(novoItem());
 
-        boolean resultado = gerenciamentoItens.cadastrarItem(novoItem((1L)));
+        boolean resultado = gerenciamentoItens.cadastrarItem(novoItem());
 
         assertFalse(resultado);
         assertEquals((1L), gerenciamentoItens.listarItens().size());
@@ -66,7 +66,7 @@ class GerenciamentoItensTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("buscarItem deve retornar o item quando existir")
     void deveEncontrarItemExistente() {
-        gerenciamentoItens.cadastrarItem(novoItem((1L)));
+        gerenciamentoItens.cadastrarItem(novoItem());
 
         assertNotNull(gerenciamentoItens.buscarItem((1L)));
     }
@@ -90,7 +90,7 @@ class GerenciamentoItensTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("atualizarItem deve atualizar todos os campos do item existente")
     void deveAtualizarCamposDoItem() {
-        gerenciamentoItens.cadastrarItem(novoItem((1L)));
+        gerenciamentoItens.cadastrarItem(novoItem());
 
         Item itemNovo = new Item(new Item.Infos("Serra Elétrica", "Serra circular", "OTIMO"), new Item.ValoresItem(35.0, 800.0), categoria, fornecedor);
         boolean resultado = gerenciamentoItens.atualizarItem(itemNovo);
@@ -115,7 +115,7 @@ class GerenciamentoItensTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("excluirItem deve desativar o item, tornando-o indisponível")
     void deveDesativarItem() {
-        gerenciamentoItens.cadastrarItem(novoItem((1L)));
+        gerenciamentoItens.cadastrarItem(novoItem());
 
         boolean resultado = gerenciamentoItens.excluirItem((1L));
         Item item = gerenciamentoItens.buscarItem((1L));
@@ -129,7 +129,7 @@ class GerenciamentoItensTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("gerarProximoId deve retornar o maior id cadastrado + 1")
     void deveIncrementarAPartirDoMaiorId() {
-        gerenciamentoItens.cadastrarItem(novoItem(7L));
-        gerenciamentoItens.cadastrarItem(novoItem(3L));
+        gerenciamentoItens.cadastrarItem(novoItem());
+        gerenciamentoItens.cadastrarItem(novoItem());
     }
 }

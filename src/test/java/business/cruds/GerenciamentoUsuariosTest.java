@@ -1,15 +1,13 @@
 package business.cruds;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import business.interfaces.IGerenciamentoContratos;
 import entidades.Administrador;
@@ -54,23 +52,20 @@ class GerenciamentoUsuariosTest {
 
         assertFalse(resultado);
     }
-
+    
     @Test
-    @DisplayName("cadastrarUsuario deve rejeitar quando já existe usuário com o mesmo CPF")
-    void deveRejeitarUsuarioComCpfDuplicado() {
-        gerenciamentoUsuarios.cadastrarUsuario(novoCliente("maria@email.com", "111.111.111-11"));
+    @ParameterizedTest(name = "rejeita usuário com {0}")
+    @CsvSource({
+        "mesmo CPF,    maria@email.com, 111.111.111-11, outra@email.com, 111.111.111-11",
+        "mesmo e-mail, maria@email.com, 111.111.111-11, maria@email.com, 222.222.222-22"
+    })
+    
+    @DisplayName("cadastrarUsuario deve rejeitar usuário duplicado")
+    void deveRejeitarUsuarioDuplicado(String motivo, String email1, String cpf1,
+                                      String email2, String cpf2) {
+        gerenciamentoUsuarios.cadastrarUsuario(novoCliente(email1, cpf1));
 
-        boolean resultado = gerenciamentoUsuarios.cadastrarUsuario(novoCliente("outra@email.com", "111.111.111-11"));
-
-        assertFalse(resultado);
-    }
-
-    @Test
-    @DisplayName("cadastrarUsuario deve rejeitar quando já existe usuário com o mesmo e-mail")
-    void deveRejeitarUsuarioComEmailDuplicado() {
-        gerenciamentoUsuarios.cadastrarUsuario(novoCliente("maria@email.com", "111.111.111-11"));
-
-        boolean resultado = gerenciamentoUsuarios.cadastrarUsuario(novoCliente("maria@email.com", "222.222.222-22"));
+        boolean resultado = gerenciamentoUsuarios.cadastrarUsuario(novoCliente(email2, cpf2));
 
         assertFalse(resultado);
     }

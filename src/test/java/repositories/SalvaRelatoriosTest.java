@@ -42,11 +42,11 @@ class SalvaRelatoriosTest {
         }
     }
 
-    private Item item(Long id, String nome, Categoria cat) {
+    private Item item(String nome, Categoria cat) {
         return new Item(new Item.Infos(nome, "descrição", "BOM"), new Item.ValoresItem(20.0, 500.0), cat, fornecedor);
     }
 
-    private ContratoAluguel contrato(Long id, Item item, LocalDate retirada, LocalDate prevista) {
+    private ContratoAluguel contrato(Item item, LocalDate retirada, LocalDate prevista) {
         return new ContratoAluguel(ana, item, new ContratoAluguel.Datas(retirada.toString(), prevista.toString()), 100.0);
     }
 
@@ -62,9 +62,9 @@ class SalvaRelatoriosTest {
         Categoria abelha = new Categoria(new Categoria.Infos("abelha", "primeira"));
 
         List<Item> itens = new ArrayList<>(List.of(
-                item(1L, "Item Z", zebra),
-                item(2L, "Item A", abelha),
-                item(3L, "Item F", categoria)));
+                item("Item Z", zebra),
+                item("Item A", abelha),
+                item("Item F", categoria)));
 
         new SalvaRelatorioItensDisponiveis().salvar(itens);
 
@@ -80,7 +80,7 @@ class SalvaRelatoriosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("itens disponíveis: item sem categoria vira 'Sem categoria'")
     void itensDisponiveisSemCategoria() throws IOException {
-        List<Item> itens = new ArrayList<>(List.of(item(1L, "Avulso", null)));
+        List<Item> itens = new ArrayList<>(List.of(item("Avulso", null)));
 
         new SalvaRelatorioItensDisponiveis().salvar(itens);
 
@@ -100,7 +100,7 @@ class SalvaRelatoriosTest {
     @DisplayName("histórico do cliente: grava uma linha por contrato")
     void historicoCliente() throws IOException {
         LocalDate hoje = LocalDate.now();
-        ContratoAluguel c = contrato(7L, item(1L, "Furadeira", categoria), hoje, hoje.plusDays(3));
+        ContratoAluguel c = contrato(item("Furadeira", categoria), hoje, hoje.plusDays(3));
 
         new SalvaRelatorioHistoricoCliente().salvar(List.of(c));
 
@@ -114,8 +114,8 @@ class SalvaRelatoriosTest {
     @DisplayName("itens alugados: marca ATRASADO e EM_DIA conforme a data prevista")
     void itensAlugadosSituacao() throws IOException {
         LocalDate hoje = LocalDate.now();
-        ContratoAluguel atrasado = contrato(1L, item(1L, "Serra", categoria), hoje.minusDays(10), hoje.minusDays(5));
-        ContratoAluguel emDia = contrato(2L, item(2L, "Lixadeira", categoria), hoje, hoje.plusDays(30));
+        ContratoAluguel atrasado = contrato(item("Serra", categoria), hoje.minusDays(10), hoje.minusDays(5));
+        ContratoAluguel emDia = contrato(item("Lixadeira", categoria), hoje, hoje.plusDays(30));
 
         new SalvaRelatorioItensAlugados().salvar(List.of(atrasado, emDia));
 
@@ -130,8 +130,8 @@ class SalvaRelatoriosTest {
     @DisplayName("faturamento: grava contratos e os totais do período")
     void faturamentoComTotais() throws IOException {
         LocalDate hoje = LocalDate.now();
-        ContratoAluguel c1 = contrato(1L, item(1L, "Serra", categoria), hoje, hoje.plusDays(2));
-        ContratoAluguel c2 = contrato(2L, item(2L, "Furadeira", categoria), hoje, hoje.plusDays(2));
+        ContratoAluguel c1 = contrato(item("Serra", categoria), hoje, hoje.plusDays(2));
+        ContratoAluguel c2 = contrato(item("Furadeira", categoria), hoje, hoje.plusDays(2));
         c2.setValorMulta(15.5);
 
         new SalvaRelatorioFaturamento().salvar(List.of(c1, c2), "2026-10-01", "2026-10-31");

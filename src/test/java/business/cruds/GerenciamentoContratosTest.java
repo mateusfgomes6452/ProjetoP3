@@ -41,14 +41,14 @@ class GerenciamentoContratosTest {
         item = new Item(new Item.Infos("Furadeira", "Furadeira de impacto", "BOM"), new Item.ValoresItem(20.0, 500.0), categoria, fornecedor);
     }
 
-    private ContratoAluguel novoContrato(Long id) {
+    private ContratoAluguel novoContrato() {
         return new ContratoAluguel(cliente, item, new ContratoAluguel.Datas("2026-01-01", "2026-01-10"), 100.0);
     }
 
     @Test
     @DisplayName("cadastrarContrato deve cadastrar quando o contrato é novo e o item está livre")
     void deveCadastrarContratoValido() {
-        ContratoAluguel contrato = novoContrato(1L);
+        ContratoAluguel contrato = novoContrato();
 
         boolean resultado = gerenciamentoContratos.cadastrarContrato(contrato);
 
@@ -60,9 +60,9 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("cadastrarContrato deve rejeitar quando já existe contrato com o mesmo id")
     void deveRejeitarContratoComIdDuplicado() {
-        gerenciamentoContratos.cadastrarContrato(novoContrato(1L));
+        gerenciamentoContratos.cadastrarContrato(novoContrato());
 
-        boolean resultado = gerenciamentoContratos.cadastrarContrato(novoContrato(1L));
+        boolean resultado = gerenciamentoContratos.cadastrarContrato(novoContrato());
 
         assertFalse(resultado);
         assertEquals(1, gerenciamentoContratos.listarContratos().size());
@@ -71,9 +71,9 @@ class GerenciamentoContratosTest {
     @Test
     @DisplayName("cadastrarContrato deve rejeitar quando o item já possui um contrato ativo (indisponível)")
     void deveRejeitarItemJaAlugado() {
-        gerenciamentoContratos.cadastrarContrato(novoContrato(1L));
+        gerenciamentoContratos.cadastrarContrato(novoContrato());
 
-        boolean resultado = gerenciamentoContratos.cadastrarContrato(novoContrato(2L));
+        boolean resultado = gerenciamentoContratos.cadastrarContrato(novoContrato());
 
         assertFalse(resultado, "Não deveria permitir alugar um item que já está em um contrato ativo");
         assertEquals(1, gerenciamentoContratos.listarContratos().size());
@@ -83,11 +83,11 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("cadastrarContrato deve permitir novo contrato para o item quando o contrato anterior não está mais ativo")
     void devePermitirQuandoContratoAnteriorFoiFinalizado() {
-        ContratoAluguel contratoAntigo = novoContrato(1L);
+        ContratoAluguel contratoAntigo = novoContrato();
         gerenciamentoContratos.cadastrarContrato(contratoAntigo);
         gerenciamentoContratos.finalizarContrato(1L);
 
-        boolean resultado = gerenciamentoContratos.cadastrarContrato(novoContrato(2L));
+        boolean resultado = gerenciamentoContratos.cadastrarContrato(novoContrato());
 
         assertTrue(resultado, "Item deveria estar disponível para novo contrato após a finalização do anterior");
     }
@@ -96,7 +96,7 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("buscarContrato deve retornar o contrato quando existir")
     void deveRetornarContratoExistente() {
-        gerenciamentoContratos.cadastrarContrato(novoContrato(1L));
+        gerenciamentoContratos.cadastrarContrato(novoContrato());
 
         assertNotNull(gerenciamentoContratos.buscarContrato(1L));
     }
@@ -117,7 +117,7 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("finalizarContrato deve alterar o status do contrato para FINALIZADO")
     void deveFinalizarContrato() {
-        gerenciamentoContratos.cadastrarContrato(novoContrato(1L));
+        gerenciamentoContratos.cadastrarContrato(novoContrato());
 
         boolean resultado = gerenciamentoContratos.finalizarContrato(1L);
 
@@ -135,7 +135,7 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("cancelarContrato deve alterar o status do contrato para CANCELADO")
     void deveCancelarContrato() {
-        gerenciamentoContratos.cadastrarContrato(novoContrato(1L));
+        gerenciamentoContratos.cadastrarContrato(novoContrato());
 
         boolean resultado = gerenciamentoContratos.cancelarContrato(1L);
 
@@ -153,7 +153,7 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("quitarMultaContrato deve retornar false quando o contrato não possui multa")
     void deveRetornarFalseQuandoContratoNaoTemMulta() {
-        ContratoAluguel contrato = novoContrato(1L);
+        ContratoAluguel contrato = novoContrato();
         gerenciamentoContratos.cadastrarContrato(contrato);
 
         assertFalse(gerenciamentoContratos.quitarMultaContrato(1L));
@@ -163,7 +163,7 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("quitarMultaContrato deve retornar false quando a multa já está paga")
     void deveRetornarFalseQuandoMultaDoContratoJaPaga() {
-        ContratoAluguel contrato = novoContrato(1L);
+        ContratoAluguel contrato = novoContrato();
         contrato.setValorMulta(50.0);
         contrato.setMultaPaga(true);
         gerenciamentoContratos.cadastrarContrato(contrato);
@@ -175,7 +175,7 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("quitarMultaContrato deve quitar a multa quando ela está pendente")
     void deveQuitarMultaPendenteDoContrato() {
-        ContratoAluguel contrato = novoContrato(1L);
+        ContratoAluguel contrato = novoContrato();
         contrato.setValorMulta(50.0);
         contrato.setMultaPaga(false);
         gerenciamentoContratos.cadastrarContrato(contrato);
@@ -190,7 +190,7 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("clientePossuiMultaPendente deve retornar true quando o cliente possui multa não paga")
     void deveRetornarTrueQuandoHaMultaPendente() {
-        ContratoAluguel contrato = novoContrato(1L);
+        ContratoAluguel contrato = novoContrato();
         contrato.setValorMulta(30.0);
         contrato.setMultaPaga(false);
         gerenciamentoContratos.cadastrarContrato(contrato);
@@ -202,7 +202,7 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("clientePossuiMultaPendente deve retornar false quando o cliente não possui multa")
     void deveRetornarFalseQuandoNaoHaMulta() {
-        gerenciamentoContratos.cadastrarContrato(novoContrato(1L));
+        gerenciamentoContratos.cadastrarContrato(novoContrato());
 
         assertFalse(gerenciamentoContratos.clientePossuiMultaPendente(cliente.getId()));
     }
@@ -211,7 +211,7 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("clientePossuiMultaPendente deve retornar false quando a multa do cliente já foi paga")
     void deveRetornarFalseQuandoMultaDoClienteJaPaga() {
-        ContratoAluguel contrato = novoContrato(1L);
+        ContratoAluguel contrato = novoContrato();
         contrato.setValorMulta(30.0);
         contrato.setMultaPaga(true);
         gerenciamentoContratos.cadastrarContrato(contrato);
@@ -223,7 +223,7 @@ class GerenciamentoContratosTest {
     @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("clientePossuiHistorico deve retornar true quando o cliente possui ao menos um contrato")
     void deveRetornarTrueQuandoHaContrato() {
-        gerenciamentoContratos.cadastrarContrato(novoContrato(1L));
+        gerenciamentoContratos.cadastrarContrato(novoContrato());
 
         assertTrue(gerenciamentoContratos.clientePossuiHistorico(cliente.getId()));
     }

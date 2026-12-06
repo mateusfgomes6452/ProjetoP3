@@ -58,7 +58,7 @@ class GeradorRelatoriosTest {
         return new Item(new Item.Infos("Item " + id, "descrição", "BOM"), new Item.ValoresItem(20.0, 500.0), categoria, fornecedor);
     }
 
-    private ContratoAluguel novoContrato(Long id, Cliente cliente, Item item, LocalDate retirada, LocalDate prevista) {
+    private ContratoAluguel novoContrato(Cliente cliente, Item item, LocalDate retirada, LocalDate prevista) {
         ContratoAluguel contrato = new ContratoAluguel(cliente, item, 
         				new ContratoAluguel.Datas(retirada.toString(), prevista.toString()), 100.0);
         contratos.adicionar(contrato);
@@ -86,9 +86,9 @@ class GeradorRelatoriosTest {
     @DisplayName("listarHistoricoCliente devolve só os contratos do cliente")
     void historicoSoDoCliente() {
         LocalDate hoje = LocalDate.now();
-        novoContrato(1L, ana, novoItem(1L), hoje, hoje.plusDays(2));
-        novoContrato(2L, carlos, novoItem(2L), hoje, hoje.plusDays(2));
-        novoContrato(3L, ana, novoItem(3L), hoje, hoje.plusDays(2));
+        novoContrato(ana, novoItem(1L), hoje, hoje.plusDays(2));
+        novoContrato(carlos, novoItem(2L), hoje, hoje.plusDays(2));
+        novoContrato(ana, novoItem(3L), hoje, hoje.plusDays(2));
 
         List<ContratoAluguel> historico = relatorios.listarHistoricoCliente(ana.getId());
 
@@ -108,9 +108,9 @@ class GeradorRelatoriosTest {
     @DisplayName("listarContratosAtivos ignora finalizados e cancelados")
     void contratosAtivos() {
         LocalDate hoje = LocalDate.now();
-        novoContrato(1L, ana, novoItem(1L), hoje, hoje.plusDays(2));
-        novoContrato(2L, ana, novoItem(2L), hoje, hoje.plusDays(2)).finalizarContrato();
-        novoContrato(3L, ana, novoItem(3L), hoje, hoje.plusDays(2)).cancelarContrato();
+        novoContrato(ana, novoItem(1L), hoje, hoje.plusDays(2));
+        novoContrato(ana, novoItem(2L), hoje, hoje.plusDays(2)).finalizarContrato();
+        novoContrato(ana, novoItem(3L), hoje, hoje.plusDays(2)).cancelarContrato();
 
         List<ContratoAluguel> ativos = relatorios.listarContratosAtivos();
 
@@ -125,10 +125,10 @@ class GeradorRelatoriosTest {
         LocalDate inicio = LocalDate.of(2026, 10, 1);
         LocalDate fim = LocalDate.of(2026, 10, 10);
 
-        novoContrato(1L, ana, novoItem(1L), inicio.minusDays(1), inicio.plusDays(3)); // antes
-        novoContrato(2L, ana, novoItem(2L), inicio, inicio.plusDays(3));              // limite inicial
-        novoContrato(3L, ana, novoItem(3L), fim, fim.plusDays(3));                    // limite final
-        novoContrato(4L, ana, novoItem(4L), fim.plusDays(1), fim.plusDays(5));        // depois
+        novoContrato(ana, novoItem(1L), inicio.minusDays(1), inicio.plusDays(3)); // antes
+        novoContrato(ana, novoItem(2L), inicio, inicio.plusDays(3));              // limite inicial
+        novoContrato(ana, novoItem(3L), fim, fim.plusDays(3));                    // limite final
+        novoContrato(ana, novoItem(4L), fim.plusDays(1), fim.plusDays(5));        // depois
 
         List<ContratoAluguel> periodo = relatorios.listarContratosPorPeriodo(inicio, fim);
 
@@ -142,10 +142,10 @@ class GeradorRelatoriosTest {
     @DisplayName("estaAtrasado só vale para contrato ativo com devolução vencida")
     void estaAtrasado() {
         LocalDate hoje = LocalDate.now();
-        ContratoAluguel vencido = novoContrato(1L, ana, novoItem(1L), hoje.minusDays(10), hoje.minusDays(1));
-        ContratoAluguel emDia = novoContrato(2L, ana, novoItem(2L), hoje, hoje.plusDays(1));
-        ContratoAluguel venceHoje = novoContrato(3L, ana, novoItem(3L), hoje, hoje);
-        ContratoAluguel finalizado = novoContrato(4L, ana, novoItem(4L), hoje.minusDays(10), hoje.minusDays(1));
+        ContratoAluguel vencido = novoContrato(ana, novoItem(1L), hoje.minusDays(10), hoje.minusDays(1));
+        ContratoAluguel emDia = novoContrato(ana, novoItem(2L), hoje, hoje.plusDays(1));
+        ContratoAluguel venceHoje = novoContrato(ana, novoItem(3L), hoje, hoje);
+        ContratoAluguel finalizado = novoContrato(ana, novoItem(4L), hoje.minusDays(10), hoje.minusDays(1));
         finalizado.finalizarContrato();
 
         assertTrue(relatorios.estaAtrasado(vencido));
