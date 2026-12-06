@@ -224,7 +224,7 @@ public final class MultasController implements Navegacao.ControladorComSessao {
 
     private boolean pertenceAoCliente(ContratoAluguel contrato) {
         return contrato != null && contrato.getCliente() != null
-                && usuario != null && contrato.getCliente().getId() == usuario.getId();
+                && usuario != null && Objects.equals(contrato.getCliente().getId(), usuario.getId());
     }
 
     private void atualizarIndicadores() {
@@ -397,7 +397,7 @@ public final class MultasController implements Navegacao.ControladorComSessao {
         }
         Multa registro = sistema.buscarMulta(linha.idMulta());
         if (registro == null || registro.isPaga()
-                || registro.getIdContrato() != linha.idContrato()) {
+                || !Objects.equals(registro.getIdContrato(), linha.idContrato())) {
             throw new IllegalArgumentException("Esta multa manual não está mais pendente.");
         }
         return sistema.quitarMulta(linha.idMulta());

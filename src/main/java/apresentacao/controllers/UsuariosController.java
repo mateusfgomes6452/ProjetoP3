@@ -16,6 +16,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TextField;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
@@ -171,7 +172,7 @@ public class UsuariosController extends BaseControllers<Usuario> {
                 sistema.buscarUsuarioPorEmail(email);
 
         if (donoDoEmail != null
-                && donoDoEmail.getId() != atual.getId()) {
+                && !Objects.equals(donoDoEmail.getId(), atual.getId())) {
             throw new IllegalArgumentException(
                     "Este e-mail já é usado por outro usuário.");
         }
