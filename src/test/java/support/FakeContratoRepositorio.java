@@ -65,7 +65,7 @@ public class FakeContratoRepositorio implements IContratoRepositorio {
 
     @Override
     public void atualizar(ContratoAluguel contrato) {
-        
+      // TODO document why this method is empty
     }
 
     public int getChamadasSalvar() {
