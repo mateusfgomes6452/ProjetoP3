@@ -3,20 +3,30 @@ package entidades;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "multas")
+@Table(name = "multa")
 public class Multa {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id; //não deve ser modificada (final, não criar set)
-	@Column(nullable = false, unique = true)
 	
+	@Column(nullable = false, unique = true)
     private Long idContrato; //não deve ser modificada (final, não criar set)
-    private String tipo; //não deve ser modificada (final, não criar set)
-    private String descricao; //não deve ser modificada (final, não criar set)
-    private double valor;
-    private boolean paga;
-    private String dataCriacao; //não deve ser modificada (final, não criar set)
+    
+	@Column(nullable = false)
+	private String tipo; //não deve ser modificada (final, não criar set)
+    
+	@Column(nullable = false)
+	private String descricao; //não deve ser modificada (final, não criar set)
+    
+	@Column(nullable = false)
+	private double valor;
+   
+	@Column(nullable = false)
+	private boolean paga;
+    
+	@Column(nullable = false)
+	private String dataCriacao; //não deve ser modificada (final, não criar set)
     
     protected Multa() {}
 

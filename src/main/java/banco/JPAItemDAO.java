@@ -1,6 +1,5 @@
 package banco;
 
-import java.util.List;
 import entidades.Item;
 import repositories.IItemRepositorio;
 
