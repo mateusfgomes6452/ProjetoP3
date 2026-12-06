@@ -194,6 +194,9 @@ class GerenciamentoUsuariosTest {
         public boolean finalizarContrato(Long id) { return false; }
 
         @Override
+        public boolean finalizarContrato(entidades.ContratoAluguel contrato) { return false; }
+
+        @Override
         public boolean cancelarContrato(Long id) { return false; }
 
         @Override
