@@ -23,8 +23,9 @@ public abstract class JPABaseDAO<C> {
 	@SuppressWarnings("java:S2077")
 	public List<C> listarTodos() {
 		EntityManager em = JPAUtil.getEntityManager();
+		
 		try {
-		return em.createQuery("SELECT c FROM " + classe.getSimpleName() + " c ORDER BY c.id", classe).getResultList();
+			return em.createQuery("SELECT c FROM " + classe.getSimpleName() + " c ORDER BY c.id", classe).getResultList();
 		} finally {
 			em.close();
 		}

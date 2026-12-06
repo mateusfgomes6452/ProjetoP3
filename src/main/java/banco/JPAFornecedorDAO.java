@@ -1,6 +1,7 @@
 package banco;
 
 import entidades.Fornecedor;
+import jakarta.persistence.EntityManager;
 import repositories.IFornecedorRepositorio;
 
 public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornecedorRepositorio {
@@ -21,12 +22,18 @@ public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornece
 
 	@Override
 	public Fornecedor buscarPorCnpj(String cnpj) {
-		return consultar(em -> em
+		EntityManager em = JPAUtil.getEntityManager();
+		
+		try {
+		return em
 				.createQuery("SELECT f FROM Fornecedor f WHERE f.cnpj = :cnpj", Fornecedor.class)
 				.setParameter("cnpj", cnpj)
 				.setMaxResults(1)
 				.getResultStream()
 				.findFirst()
-				.orElse(null));
+				.orElse(null);
+		} finally {
+			em.close();
+		}
 	}
 }
