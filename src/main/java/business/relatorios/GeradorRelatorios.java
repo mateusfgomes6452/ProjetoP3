@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import business.interfaces.IGerenciamentoContratos;
 import business.interfaces.IGerenciamentoItens;
@@ -210,7 +211,7 @@ public class GeradorRelatorios implements IRelatorios {
 
         for (ContratoAluguel contrato : gerenciamentoContratos.listarContratos()) {
 
-            if (contrato.getCliente().getId() == idCliente) {
+            if (Objects.equals(contrato.getCliente().getId(), idCliente)) {
                 historico.add(contrato);
             }
         }

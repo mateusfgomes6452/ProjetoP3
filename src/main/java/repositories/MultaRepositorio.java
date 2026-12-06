@@ -102,7 +102,7 @@ public class MultaRepositorio implements IMultaRepositorio {
 
 	@Override
 	public void atualizar(Multa multa) {
-		// TODO Auto-generated method stub
+		//implementar?
 		
 	}
 

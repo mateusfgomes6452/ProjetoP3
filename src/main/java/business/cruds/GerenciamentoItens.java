@@ -1,7 +1,7 @@
 package business.cruds;
 
 import java.util.List;
-
+import java.util.Objects;
 import business.interfaces.IGerenciamentoItens;
 import entidades.Item;
 import repositories.IItemRepositorio;
@@ -40,7 +40,7 @@ public class GerenciamentoItens implements IGerenciamentoItens {
         List<Item> items = repositorio.listarTodos();
         
         for (int i = 0; i < items.size(); i++){
-            if (items.get(i).getId() == itemNovo.getId()){
+            if (Objects.equals(items.get(i).getId(), itemNovo.getId())){
                 items.set(i, itemNovo);
                 repositorio.atualizar(itemNovo);
                 return true;

@@ -69,7 +69,7 @@ public class ContratoRepositorio implements IContratoRepositorio {
     
     @Override
     public void atualizar(ContratoAluguel contrato) {
-      // TODO document why this method is empty
+      //implementar?
     }
 
     @Override
