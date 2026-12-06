@@ -111,7 +111,11 @@ public class SistemaFacade {
     }
 
     public boolean finalizarContrato(Long id) {
-        return gerenciamentoContratos.finalizarContrato(id);
+    return gerenciamentoContratos.finalizarContrato(id);
+    }
+
+    public boolean finalizarContrato(ContratoAluguel contrato) {
+        return gerenciamentoContratos.finalizarContrato(contrato);
     }
 
     public boolean cancelarContrato(Long id) {

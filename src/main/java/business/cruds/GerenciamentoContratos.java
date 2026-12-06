@@ -61,6 +61,33 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
     }
 
     @Override
+    public boolean finalizarContrato(ContratoAluguel contrato) {
+
+        if (contrato == null || contrato.getId() == null) {
+            return false;
+        }
+
+        ContratoAluguel existente =
+                repositorio.buscarPorId(contrato.getId());
+
+        if (existente == null || !existente.estaAtivo()) {
+            return false;
+        }
+
+        existente.setDataDevolucaoReal(
+                contrato.getDataDevolucaoReal());
+
+        existente.setValorMulta(contrato.getValorMulta());
+        existente.setMultaPaga(contrato.isMultaPaga());
+
+        existente.finalizarContrato();
+
+        repositorio.atualizar(existente);
+
+        return true;
+    }
+
+    @Override
     public boolean cancelarContrato(Long id) {
 
         ContratoAluguel contrato = repositorio.buscarPorId(id);
