@@ -14,6 +14,4 @@ public interface IMultaRepositorio {
     public abstract List<Multa> buscarPorContrato(Long idContrato);
 
     public abstract List<Multa> buscarPendentes();
-
-    public abstract void salvar();
 }
