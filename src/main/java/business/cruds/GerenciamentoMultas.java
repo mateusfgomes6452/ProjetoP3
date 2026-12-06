@@ -55,7 +55,7 @@ public class GerenciamentoMultas implements IGerenciamentoMultas {
 
         multa.pagar();
 
-        repositorio.salvar();
+        repositorio.atualizar(multa);
 
         return true;
     }

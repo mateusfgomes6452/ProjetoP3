@@ -37,12 +37,12 @@ public class JPAUsuarioDAO extends JPABaseDAO<Usuario> implements IUsuarioReposi
 		EntityManager em = JPAUtil.getEntityManager();
 		
 		try {
-		return em.createQuery(jpql, Usuario.class)
-				.setParameter("valor", valor)
-				.setMaxResults(1)
-				.getResultStream()
-				.findFirst()
-				.orElse(null);
+			return em.createQuery(jpql, Usuario.class)
+					.setParameter("valor", valor)
+					.setMaxResults(1)
+					.getResultStream()
+					.findFirst()
+					.orElse(null);
 		} finally {
 			em.close();
 		}

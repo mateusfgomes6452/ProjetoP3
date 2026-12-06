@@ -100,4 +100,10 @@ public class MultaRepositorio implements IMultaRepositorio {
         return resultado;
     }
 
+	@Override
+	public void atualizar(Multa multa) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }
