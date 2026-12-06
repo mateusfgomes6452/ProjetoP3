@@ -1,6 +1,7 @@
 package banco;
 
 import entidades.Usuario;
+import jakarta.persistence.EntityManager;
 import repositories.IUsuarioRepositorio;
 
 public class JPAUsuarioDAO extends JPABaseDAO<Usuario> implements IUsuarioRepositorio {
@@ -31,11 +32,17 @@ public class JPAUsuarioDAO extends JPABaseDAO<Usuario> implements IUsuarioReposi
 	}
 
 	private Usuario buscarUnico(String jpql, Object valor) {
-		return consultar(em -> em.createQuery(jpql, Usuario.class)
-				.setParameter("valor", valor)
-				.setMaxResults(1)
-				.getResultStream()
-				.findFirst()
-				.orElse(null));
+		EntityManager em = JPAUtil.getEntityManager();
+		
+		try {
+			return em.createQuery(jpql, Usuario.class)
+					.setParameter("valor", valor)
+					.setMaxResults(1)
+					.getResultStream()
+					.findFirst()
+					.orElse(null);
+		} finally {
+			em.close();
+		}
 	}
 }

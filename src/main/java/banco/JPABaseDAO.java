@@ -2,7 +2,6 @@ package banco;
 
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.function.Function;
 import jakarta.persistence.*;
 
 public abstract class JPABaseDAO<C> {
@@ -23,29 +22,33 @@ public abstract class JPABaseDAO<C> {
 	
 	@SuppressWarnings("java:S2077")
 	public List<C> listarTodos() {
-		return consultar(em -> em.createQuery("SELECT c FROM " + classe.getSimpleName() + 
-											  " c ORDER BY c.id", classe).getResultList());
+		EntityManager em = JPAUtil.getEntityManager();
+		
+		try {
+			return em.createQuery("SELECT c FROM " + classe.getSimpleName() + " c ORDER BY c.id", classe).getResultList();
+		} finally {
+			em.close();
+		}
 	}
 	
-
 	public C buscarPorId(Long id) {
 		if (id == null) {
 			return null;
 		}
-		return consultar(em -> em.find(classe, id));
-	}
-
-	protected <C> C consultar(Function<EntityManager, C> consulta) {
+		
 		EntityManager em = JPAUtil.getEntityManager();
+		
 		try {
-			return consulta.apply(em);
+			return em.find(classe, id);
 		} finally {
 			em.close();
 		}
 	}
 
+
 	protected void executar(Consumer<EntityManager> acao) {
 		EntityManager em = JPAUtil.getEntityManager();
+		
 		try {
 			em.getTransaction().begin();
 			acao.accept(em);

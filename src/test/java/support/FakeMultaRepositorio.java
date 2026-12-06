@@ -53,7 +53,6 @@ public class FakeMultaRepositorio implements IMultaRepositorio {
         return resultado;
     }
 
-    @Override
     public void salvar() {
         chamadasSalvar++;
     }
@@ -61,4 +60,10 @@ public class FakeMultaRepositorio implements IMultaRepositorio {
     public int getChamadasSalvar() {
         return chamadasSalvar;
     }
+
+	@Override
+	public void atualizar(Multa multa) {
+		// TODO Auto-generated method stub
+		
+	}
 }

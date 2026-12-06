@@ -1,6 +1,6 @@
 package repositories;
-import java.util.List;
 
+import java.util.List;
 import entidades.Multa;
 
 public interface IMultaRepositorio {
@@ -14,6 +14,6 @@ public interface IMultaRepositorio {
     public abstract List<Multa> buscarPorContrato(Long idContrato);
 
     public abstract List<Multa> buscarPendentes();
-
-    public abstract void salvar();
+    
+    public abstract void atualizar(Multa multa);
 }

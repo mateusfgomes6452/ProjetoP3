@@ -1,12 +1,9 @@
 package entidades;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "itens")
+@Table(name = "item")
 public class Item {
 	
 	private static final String STATUS_DISPONIVEL = "DISPONIVEL";
@@ -16,14 +13,25 @@ public class Item {
 	@Id 
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id; //não deve ser modificada (final, não criar set)
-	@Column(nullable = false, unique = true)
 	
+	@Column(nullable = false)
     private String nome;
+	
+	@Column(nullable = false)
     private String descricao;
+	
+	@Column(nullable = false)
     private double taxaDiaria;
+	
+	@Column(nullable = false)
     private String estadoConservacao;
+	
+	@Column(nullable = false)
     private double valorReposicao;
+	
+	@Column(nullable = false)
     private String status;
+	
     private boolean ativo;
     
     @ManyToOne
@@ -33,9 +41,6 @@ public class Item {
     @ManyToOne
     @JoinColumn(name = "idFornecedor")
     private Fornecedor fornecedor;
-    
-    @OneToMany (mappedBy = "item")
-    private List<ContratoAluguel> contratos = new ArrayList<>();
     
     protected Item() {}
 

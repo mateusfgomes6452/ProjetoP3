@@ -1,26 +1,28 @@
 package entidades;
 
-import java.util.*;
-
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "fornecedores")
+@Table(name = "fornecedor")
 public class Fornecedor {
  
 	@Id 
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+	
+	@Column(nullable = false)
     private String razaoSocial;
-    @Column(nullable = false, unique = true)
     
+    @Column(nullable = false, unique = true, updatable = false)
     private String cnpj; //não deve ser modificada (final, não criar set)
-    private String email;
-    private String telefone;
-    private boolean ativo;
     
-    @OneToMany (mappedBy = "fornecedor")
-    private List<Item> itens = new ArrayList<>();
+	@Column(nullable = false)
+    private String email;
+	
+	@Column(nullable = false)
+    private String telefone;
+	
+    private boolean ativo;
     
     protected Fornecedor() {}
  
