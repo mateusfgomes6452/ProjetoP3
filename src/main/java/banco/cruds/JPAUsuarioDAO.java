@@ -11,12 +11,9 @@ public class JPAUsuarioDAO extends JPABaseDAO<Usuario> implements IUsuarioDAO {
 
     @Override
     public void remover(Usuario usuario) {
-        executar(em -> {
-            Usuario existente = em.find(Usuario.class, usuario.getId());
-            if (existente != null) {
-                em.remove(existente);
-            }
-        });
+        if (usuario != null) {
+            removerPorId(usuario.getId());
+        }
     }
 
     @Override

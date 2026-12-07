@@ -32,11 +32,8 @@ public class JPAContratoDAO extends JPABaseDAO<ContratoAluguel> implements ICont
 
     @Override
     public void remover(ContratoAluguel contrato) {
-        executar(em -> {
-            ContratoAluguel existente = em.find(ContratoAluguel.class, contrato.getId());
-            if (existente != null) {
-                em.remove(existente);
-            }
-        });
+        if (contrato != null) {
+            removerPorId(contrato.getId());
+        }
     }
 }

@@ -58,6 +58,18 @@ public abstract class JPABaseDAO<C> {
         return consultar(em -> em.createQuery(jpql, classe).getResultList());
     }
 
+    protected void removerPorId(Long id) {
+        if (id == null) {
+            return;
+        }
+        executar(em -> {
+            C existente = em.find(classe, id);
+            if (existente != null) {
+                em.remove(existente);
+            }
+        });
+    }
+
     protected <R> R consultar(Function<EntityManager, R> consulta) {
         EntityManager em = JPAUtil.getEntityManager();
         try {

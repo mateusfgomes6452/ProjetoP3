@@ -1,21 +1,16 @@
 package banco.cruds;
 
-import banco.interfaces.IItemDAO;
 import entidades.Item;
+import banco.interfaces.IItemDAO;
 
 public class JPAItemDAO extends JPABaseDAO<Item> implements IItemDAO {
 
-	public JPAItemDAO() {
-		super(Item.class);
-	}
+    public JPAItemDAO() {
+        super(Item.class);
+    }
 
-	@Override
-	public void remover(Long id) {
-		executar(em -> {
-			Item item = em.find(Item.class, id);
-			if (item != null) {
-				em.remove(item);
-			}
-		});
-	}
+    @Override
+    public void remover(Long id) {
+        removerPorId(id);
+    }
 }
