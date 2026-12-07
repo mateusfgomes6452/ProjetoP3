@@ -9,17 +9,13 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TextField;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import apresentacao.util.Formatador;
+import apresentacao.util.Validador;
 
 import java.util.List;
-import java.util.Locale;
-import java.util.regex.Pattern;
 
 public class FornecedoresController extends BaseControllers<Fornecedor> {
 	
-	private static final Pattern FORMATO_CNPJ = Pattern.compile("[A-Z0-9]{2}\\.[A-Z0-9]{3}\\.[A-Z0-9]{3}/[A-Z0-9]{4}-[A-Z0-9]{2}");
-    private static final Pattern FORMATO_TELEFONE = Pattern.compile("\\(\\d{2}\\) 9 \\d{4}-\\d{4}");
-    private static final Pattern FORMATO_TELEFONE_FIXO = Pattern.compile("\\(\\d{2}\\) \\d{4}-\\d{4}");
-    
+
     @FXML private TableColumn<Fornecedor, Long> colId;
     @FXML private TableColumn<Fornecedor, String> colRazao;
     @FXML private TableColumn<Fornecedor, String> colCnpj;
@@ -87,16 +83,15 @@ public class FornecedoresController extends BaseControllers<Fornecedor> {
     private void salvar() {
         executar("salvar fornecedor", () -> {
             exigirSessao();
-            String nome = validarTexto(razao.getText(), "Razão social");
-            String emailFor = validarTexto(email.getText(), "E-mail");
-            String telefoneFor = validarTexto(telefone.getText(), "Telefone");
-            validarContato(emailFor, telefoneFor);
+            String nome = Validador.texto(razao.getText(), "Razão social");
+            String emailFor = Validador.emailLoja(email.getText());
+            String telefoneFor = Validador.telefone(telefone.getText());
 
             final boolean sucesso;
             if (idEmEdicao == null) {
-                String documento = validarTexto(cnpj.getText(), "CNPJ").toUpperCase(Locale.ROOT);
-                if (!FORMATO_CNPJ.matcher(documento).matches())
-                    throw new IllegalArgumentException("CNPJ: use XX.XXX.XXX/XXXX-XX.");
+                String documento = Validador.cnpj(cnpj.getText());
+                if (sistema.listarFornecedores().stream().anyMatch(f -> documento.equals(f.getCnpj())))
+                    throw new IllegalArgumentException("Já existe um fornecedor cadastrado com este CNPJ.");
                 sucesso = sistema.cadastrarFornecedor(
                         new Fornecedor(new Fornecedor.Infos(nome, documento, emailFor, telefoneFor)));
             } else {
@@ -114,11 +109,5 @@ public class FornecedoresController extends BaseControllers<Fornecedor> {
             atualizar();
             alerta(Alert.AlertType.INFORMATION, "Sucesso", "Fornecedor salvo com sucesso.");
         });
-    }
-    private void validarContato(String mail, String phone) {
-        if (!mail.toLowerCase(Locale.ROOT).endsWith("@loja.com"))
-            throw new IllegalArgumentException("O sistema atual exige e-mail @loja.com.");
-        if (!(FORMATO_TELEFONE.matcher(phone).matches() || FORMATO_TELEFONE_FIXO.matcher(phone).matches()))
-            throw new IllegalArgumentException("Telefone: use (81) 9 9999-9999 ou (81) 9999-9999.");
     }
 }
