@@ -287,7 +287,7 @@ public abstract class BaseControllers<T> implements Navegacao.ControladorComSess
             exigirSessao();
 
             if (usuario instanceof Administrador) {
-                navegacao.accept("Multasadministrador");
+                navegacao.accept("MultasAdministrador");
             } else {
                 navegacao.accept("MultasFuncionario");
             }
