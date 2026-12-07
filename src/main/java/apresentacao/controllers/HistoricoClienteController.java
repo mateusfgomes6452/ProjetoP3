@@ -23,6 +23,7 @@ import javafx.scene.control.TableView;
 import javafx.util.StringConverter;
 import apresentacao.util.Mensagens;
 import apresentacao.util.Pilulas;
+import java.util.Objects;
 
 /** Aba "Histórico do cliente" (RelatorioHistoricoCliente.fxml): todos os contratos de um cliente. */
 public final class HistoricoClienteController extends BaseControllersRelatorios {
@@ -106,7 +107,10 @@ public final class HistoricoClienteController extends BaseControllersRelatorios 
             cbCliente.setItems(FXCollections.observableArrayList(clientes));
 
             Usuario mantido = anterior == null ? null
-                    : clientes.stream().filter(c -> c.getId() == anterior.getId()).findFirst().orElse(null);
+                    : clientes.stream()
+                            .filter(c -> Objects.equals(c.getId(), anterior.getId()))
+                            .findFirst()
+                            .orElse(null);
             cbCliente.setValue(mantido);
             carregarHistorico(mantido);
             Mensagens.esconder(lblAviso);
