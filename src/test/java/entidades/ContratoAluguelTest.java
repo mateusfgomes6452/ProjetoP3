@@ -2,6 +2,7 @@ package entidades;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -65,5 +66,11 @@ class ContratoAluguelTest {
         contrato.setValorMulta(0.0);
 
         assertFalse(contrato.possuiMulta());
+    }
+
+    @Test
+    @DisplayName("o contrato deve nascer sem ID antes da persistência")
+    void deveNascerSemId() {
+        assertNull(contrato.getId());
     }
 }
