@@ -10,10 +10,16 @@ import repositories.IMultaRepositorio;
 public class FakeMultaRepositorio implements IMultaRepositorio {
 
     private final List<Multa> multas = new ArrayList<>();
+    private long proximoId = 1L;
     private int chamadasSalvar = 0;
 
     @Override
     public void adicionar(Multa multa) {
+        if (multa.getId() == null) {
+            IdsDeTeste.atribuir(multa, proximoId++);
+        } else {
+            proximoId = Math.max(proximoId, multa.getId() + 1);
+        }
         multas.add(multa);
     }
 
@@ -24,8 +30,11 @@ public class FakeMultaRepositorio implements IMultaRepositorio {
 
     @Override
     public Multa buscarPorId(Long id) {
+        if (id == null) {
+            return null;
+        }
         for (Multa multa : multas) {
-            if (multa.getId() == id) {
+            if (Objects.equals(multa.getId(), id)) {
                 return multa;
             }
         }
@@ -35,8 +44,11 @@ public class FakeMultaRepositorio implements IMultaRepositorio {
     @Override
     public List<Multa> buscarPorContrato(Long idContrato) {
         List<Multa> resultado = new ArrayList<>();
+        if (idContrato == null) {
+            return resultado;
+        }
         for (Multa multa : multas) {
-            if (multa.getIdContrato() == idContrato) {
+            if (Objects.equals(multa.getIdContrato(), idContrato)) {
                 resultado.add(multa);
             }
         }
@@ -62,12 +74,11 @@ public class FakeMultaRepositorio implements IMultaRepositorio {
         return chamadasSalvar;
     }
 
-	@Override
+    @Override
     public void atualizar(Multa multa) {
         if (multa.getId() == null) {
             return;
         }
-
         for (int i = 0; i < multas.size(); i++) {
             if (Objects.equals(multas.get(i).getId(), multa.getId())) {
                 multas.set(i, multa);
@@ -75,5 +86,5 @@ public class FakeMultaRepositorio implements IMultaRepositorio {
                 return;
             }
         }
-}
+    }
 }

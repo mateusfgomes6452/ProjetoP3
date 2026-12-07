@@ -16,7 +16,7 @@
 <?import javafx.scene.text.TextFlow?>
 
 <BorderPane fx:id="raiz" prefHeight="800" prefWidth="1280" style="-fx-background-color: FFFFFF;" styleClass="app-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="apresentacao.controllers.LoginController">
-  <stylesheets><URL value="@../css/identidade.css" /></stylesheets>
+  <stylesheets><URL value="@../../css/identidade.css" /></stylesheets>
    <center>
       <VBox alignment="CENTER" prefHeight="400.0" prefWidth="400.0" BorderPane.alignment="CENTER">
          <children>
@@ -26,7 +26,7 @@
                      <children>
                         <ImageView fitHeight="249.0" fitWidth="507.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../imagens/logo-loja.png" />
+                              <Image url="@../../imagens/logo-loja.png" />
                            </image>
                            <VBox.margin>
                               <Insets bottom="30.0" top="300.0" />
@@ -78,7 +78,7 @@
 
                               <HBox alignment="CENTER" prefHeight="30.0" prefWidth="200.0">
                                  <children>
-                                    <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#entrar" prefHeight="14.0" prefWidth="160.0" style="-fx-font-size: 14px;" styleClass="primary-button" text="Entrar" textAlignment="CENTER">
+                                    <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" defaultButton="true" onAction="#entrar" prefHeight="14.0" prefWidth="160.0" style="-fx-font-size: 14px;" styleClass="primary-button" text="Entrar" textAlignment="CENTER">
                                        <HBox.margin>
                                           <Insets bottom="10.0" top="5.0" />
                                        </HBox.margin>

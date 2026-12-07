@@ -16,18 +16,18 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane fx:id="raiz" prefHeight="800" prefWidth="1280" styleClass="app-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="apresentacao.controllers.HistoricoClientesController">
-  <stylesheets><URL value="@../css/identidade.css" /></stylesheets>
+<BorderPane fx:id="raiz" prefHeight="800" prefWidth="1280" styleClass="app-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="apresentacao.controllers.MeusAlugueisClientesController">
+  <stylesheets><URL value="@../../css/identidade.css" /></stylesheets>
 <left>
   <VBox minWidth="225" prefWidth="225" spacing="19" styleClass="sidebar">
     <padding><Insets bottom="22" left="16" right="16" top="27" /></padding>
-    <ImageView fitWidth="192" preserveRatio="true" smooth="true"><image><Image url="@../imagens/logo-loja.png" /></image></ImageView>
+    <ImageView fitWidth="192" preserveRatio="true" smooth="true"><image><Image url="@../../imagens/logo-loja.png" /></image></ImageView>
     <VBox spacing="5">
       <Label fx:id="lblPerfil" styleClass="role-label" text="CLIENTE" />
       <Region prefHeight="8" />
         <Button alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#abrirItensDisponiveis" styleClass="nav-item" text="Itens disponíveis" />
-        <Button alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#abrirMeusAlugueis" styleClass="nav-item" text="Meus aluguéis" />
-        <Button alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#abrirHistorico" styleClass="nav-item, nav-selected" text="Histórico" />
+        <Button alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#abrirMeusAlugueis" styleClass="nav-item, nav-selected" text="Meus aluguéis" />
+        <Button alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#abrirHistorico" styleClass="nav-item" text="Histórico" />
         <Button alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#abrirMultas" styleClass="nav-item" text="Multas" />    </VBox>
     <Region VBox.vgrow="ALWAYS" />
     <Separator />
@@ -50,59 +50,56 @@
 <HBox alignment="CENTER_LEFT" spacing="12">
                   <VBox prefWidth="250.0" spacing="9" styleClass="stat-card">
                      <children>
-                        <Label styleClass="stat-caption" text="TOTAL DE CONTRATOS" />
-                        <Label fx:id="lblTotal" styleClass="stat-value" text="0" />
+                        <Label styleClass="stat-caption" text="ALUGUÉIS ATIVOS" />
+                        <Label fx:id="lblAtivos" styleClass="stat-value" text="0" />
                      </children>
                   </VBox>
                   <VBox prefWidth="250.0" spacing="9" styleClass="stat-card">
                      <children>
-                        <Label styleClass="stat-caption" text="FINALIZADOS" />
-                        <Label fx:id="lblFinalizados" styleClass="stat-value, stat-green" text="0" />
+                        <Label styleClass="stat-caption" text="DEVOLUÇÕES EM DIA" />
+                        <Label fx:id="lblEmDia" styleClass="stat-value, stat-green" text="0" />
                      </children>
                   </VBox>
                   <VBox prefWidth="250.0" spacing="9" styleClass="stat-card">
                      <children>
-                        <Label styleClass="stat-caption" text="CANCELADOS" />
-                        <Label fx:id="lblCancelados" styleClass="stat-value" text="0" />
+                        <Label styleClass="stat-caption" text="DEVOLUÇÕES ATRASADAS" />
+                        <Label fx:id="lblAtrasados" styleClass="stat-value, stat-red" text="0" />
                      </children>
                   </VBox>
-                  <Region prefHeight="104.0" prefWidth="43.0" />
-  <Button onAction="#atualizar" styleClass="secondary-button" text="Atualizar histórico" />
+                  <Region prefHeight="104.0" prefWidth="51.0" />
+  <Button onAction="#atualizar" styleClass="secondary-button" text="Atualizar contratos" />
 </HBox>
-<HBox spacing="14" />
 <VBox spacing="13" styleClass="panel-card">
   <HBox alignment="CENTER_LEFT" spacing="12">
     <VBox spacing="3">
-      <Label styleClass="section-title" text="Todos os meus contratos" />
-      <Label styleClass="minor-text" text="Filtre pelo status ou pesquise por item e número do contrato." />
+      <Label styleClass="section-title" text="Contratos em andamento" />
+      <Label styleClass="minor-text" text="Veja a previsão de devolução e acompanhe a situação dos seus aluguéis." />
     </VBox>
     <Region HBox.hgrow="ALWAYS" />
+    <Button onAction="#abrirMultas" styleClass="secondary-button" text="Ver minhas multas" />
   </HBox>
   <TextField fx:id="busca" promptText="Buscar por número do contrato ou nome do item..." styleClass="input-field" />
   <HBox alignment="CENTER_LEFT" spacing="9">
     <Button fx:id="btnTodos" onAction="#filtrarTodos" styleClass="filter-button, filter-active" text="Todos" />
-    <Button fx:id="btnAtivos" onAction="#filtrarAtivos" styleClass="filter-button" text="Ativos" />
-    <Button fx:id="btnFinalizados" onAction="#filtrarFinalizados" styleClass="filter-button" text="Finalizados" />
-    <Button fx:id="btnCancelados" onAction="#filtrarCancelados" styleClass="filter-button" text="Cancelados" />
+    <Button fx:id="btnEmDia" onAction="#filtrarEmDia" styleClass="filter-button" text="Em dia" />
+    <Button fx:id="btnAtrasados" onAction="#filtrarAtrasados" styleClass="filter-button" text="Atrasados" />
     <Region HBox.hgrow="ALWAYS" />
     <Label fx:id="lblResultado" styleClass="minor-text" text="Exibindo 0 de 0" />
   </HBox>
   <TableView fx:id="tabela" prefHeight="345" styleClass="data-table">
     <columns>
-      <TableColumn fx:id="colId" prefWidth="80" text="CONTRATO" />
-      <TableColumn fx:id="colItem" prefWidth="150" text="ITEM" />
-      <TableColumn fx:id="colRetirada" prefWidth="100" text="RETIRADA" />
-      <TableColumn fx:id="colPrevista" prefWidth="100" text="PREVISÃO" />
-      <TableColumn fx:id="colDevolucao" prefWidth="115" text="DEVOLVIDO EM" />
-      <TableColumn fx:id="colStatus" prefWidth="120" text="STATUS" />
-      <TableColumn fx:id="colValor" prefWidth="105" text="VALOR" />
-      <TableColumn fx:id="colMulta" prefWidth="90" text="MULTA" />
+      <TableColumn fx:id="colId" prefWidth="90" text="CONTRATO" />
+      <TableColumn fx:id="colItem" prefWidth="200" text="ITEM" />
+      <TableColumn fx:id="colRetirada" prefWidth="120" text="RETIRADA" />
+      <TableColumn fx:id="colPrevista" prefWidth="160" text="DEVOLUÇÃO PREVISTA" />
+      <TableColumn fx:id="colSituacao" prefWidth="125" text="SITUAÇÃO" />
+      <TableColumn fx:id="colValor" prefWidth="115" text="VALOR" />
     </columns>
   </TableView>
   <HBox alignment="CENTER_RIGHT" spacing="9">
-    <Label styleClass="minor-text" text="Somente contratos da sua conta são exibidos." />
+    <Label styleClass="minor-text" text="A consulta não modifica os contratos." />
     <Region HBox.hgrow="ALWAYS" />
-    <Button fx:id="btnDetalhes" disable="true" onAction="#verDetalhes" styleClass="primary-button" text="Detalhes do contrato" />
+    <Button fx:id="btnDetalhes" disable="true" onAction="#verDetalhes" styleClass="primary-button" text="Detalhes do aluguel" />
   </HBox>
 </VBox>
 <VBox fx:id="painelDetalhes" managed="false" spacing="10" styleClass="panel-card" visible="false">
@@ -114,10 +111,8 @@
   <Label fx:id="lblDetalheItem" styleClass="field-label" text="Item:" />
   <Label fx:id="lblDetalheRetirada" styleClass="field-label" text="Retirada:" />
   <Label fx:id="lblDetalhePrevista" styleClass="field-label" text="Devolução prevista:" />
-  <Label fx:id="lblDetalheReal" styleClass="field-label" text="Devolução efetiva:" />
-  <Label fx:id="lblDetalheStatus" styleClass="field-label" text="Status:" />
+  <Label fx:id="lblDetalheSituacao" styleClass="field-label" text="Situação:" wrapText="true" />
   <Label fx:id="lblDetalheValor" styleClass="field-label" text="Valor do aluguel:" />
-  <Label fx:id="lblDetalheMulta" styleClass="field-label" text="Multa:" />
 </VBox>
 
         </VBox>

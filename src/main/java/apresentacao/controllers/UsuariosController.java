@@ -1,6 +1,7 @@
 package apresentacao.controllers;
 
 import apresentacao.base.*;
+import apresentacao.util.Formatador;
 import entidades.Administrador;
 import entidades.Cliente;
 import entidades.Funcionario;
@@ -25,7 +26,7 @@ public class UsuariosController extends BaseControllers<Usuario> {
     private static final String ADMIN = "Administrador";
     private static final String FUNCIONARIO = "Funcionário";
     private static final String CLIENTE = "Cliente";
-    private static final Pattern EMAIL_LOJA = Pattern.compile("[\\w.%+-]+@loja\\.com", Pattern.CASE_INSENSITIVE);
+    private static final Pattern FORMATO_EMAIL_LOJA = Pattern.compile("[\\w.%+-]+@loja\\.com", Pattern.CASE_INSENSITIVE);
     private static final Pattern FORMATO_CPF = Pattern.compile("\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}");
 
     @FXML private TableColumn<Usuario, Long> colId;
@@ -49,7 +50,8 @@ public class UsuariosController extends BaseControllers<Usuario> {
         colEmail.setCellValueFactory(x -> new ReadOnlyStringWrapper(x.getValue().getEmail()));
         colTipo.setCellValueFactory(x -> new ReadOnlyStringWrapper(x.getValue().getTipo()));
         colStatus.setCellValueFactory(x -> new ReadOnlyStringWrapper( x.getValue().isAtivo() ? "Ativo" : "Inativo"));
-
+        
+        Formatador.aplicar(campoCPF, Formatador.CPF);
         iniciarBase();
     }
 
@@ -182,7 +184,7 @@ public class UsuariosController extends BaseControllers<Usuario> {
     }
 
     private String validarEmailLoja(String email) {
-        if (!EMAIL_LOJA.matcher(email).matches()) {
+        if (!FORMATO_EMAIL_LOJA.matcher(email).matches()) {
             throw new IllegalArgumentException(
                     "E-mail inválido. Use um endereço @loja.com.");
         }

@@ -16,12 +16,12 @@
 
 <BorderPane fx:id="raiz" prefHeight="800" prefWidth="1280" styleClass="app-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="apresentacao.controllers.RelatoriosController">
   <stylesheets>
-    <URL value="@../css/identidade.css" />
-    <URL value="@../css/relatorios.css" />
+    <URL value="@../../css/identidade.css" />
+    <URL value="@../../css/relatorios.css" />
   </stylesheets>
   <left><VBox minWidth="225" prefWidth="225" spacing="19" styleClass="sidebar">
       <padding><Insets bottom="22" left="16" right="16" top="27" /></padding>
-      <ImageView fitWidth="192" preserveRatio="true" smooth="true"><image><Image url="@../imagens/logo-loja.png" /></image></ImageView>
+      <ImageView fitWidth="192" preserveRatio="true" smooth="true"><image><Image url="@../../imagens/logo-loja.png" /></image></ImageView>
       <VBox spacing="5">
         <Label fx:id="lblPerfil" styleClass="role-label" text="ADMINISTRADOR" />
         <Region prefHeight="8" />
@@ -54,10 +54,10 @@
           <Button fx:id="btnAbaFaturamento" onAction="#abrirAbaFaturamento" styleClass="filter-button" text="Faturamento" />
         </HBox>
         <StackPane>
-          <fx:include fx:id="abaItens" source="RelatorioItensDisponiveis.fxml" />
-          <fx:include fx:id="abaHistorico" source="RelatorioHistoricoCliente.fxml" />
-          <fx:include fx:id="abaAlugados" source="RelatorioItensAlugados.fxml" />
-          <fx:include fx:id="abaFaturamento" source="RelatorioFaturamento.fxml" />
+          <fx:include fx:id="abaItens" source="../geral/RelatorioItensDisponiveis.fxml" />
+          <fx:include fx:id="abaHistorico" source="../geral/RelatorioHistoricoCliente.fxml" />
+          <fx:include fx:id="abaAlugados" source="../geral/RelatorioItensAlugados.fxml" />
+          <fx:include fx:id="abaFaturamento" source="../geral/RelatorioFaturamento.fxml" />
         </StackPane>
       </VBox></content>
   </ScrollPane></center>
