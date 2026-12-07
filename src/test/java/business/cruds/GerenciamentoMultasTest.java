@@ -1,20 +1,15 @@
 package business.cruds;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
-
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import entidades.Multa;
 import support.FakeMultaRepositorio;
+import support.IdsDeTeste;
 
 @DisplayName("GerenciamentoMultas")
 class GerenciamentoMultasTest {
@@ -33,33 +28,32 @@ class GerenciamentoMultasTest {
     }
 
     @Test
-    @DisplayName("registrarMulta deve registrar quando o id da multa ainda não existe")
+    @DisplayName("registrarMulta deve registrar uma multa nova")
     void deveRegistrarMultaNova() {
-        boolean resultado = gerenciamentoMultas.registrarMulta(novaMulta(10L, 50.0));
-
-        assertTrue(resultado);
+        Multa multa = novaMulta(10L, 50.0);
+        assertNull(multa.getId());
+        assertTrue(gerenciamentoMultas.registrarMulta(multa));
+        assertNotNull(multa.getId());
         assertEquals(1, gerenciamentoMultas.listarMultas().size());
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
-    @DisplayName("registrarMulta deve rejeitar quando já existe multa com o mesmo id")
+    @DisplayName("registrarMulta deve rejeitar ID duplicado")
     void deveRejeitarMultaComIdDuplicado() {
-        gerenciamentoMultas.registrarMulta(novaMulta(10L, 50.0));
-
-        boolean resultado = gerenciamentoMultas.registrarMulta(novaMulta(20L, 30.0));
-
-        assertFalse(resultado);
+        Multa primeira = novaMulta(10L, 50.0);
+        gerenciamentoMultas.registrarMulta(primeira);
+        Multa segunda = novaMulta(20L, 30.0);
+        IdsDeTeste.atribuir(segunda, primeira.getId());
+        assertFalse(gerenciamentoMultas.registrarMulta(segunda));
         assertEquals(1, gerenciamentoMultas.listarMultas().size());
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("buscarMulta deve retornar a multa quando existir")
     void deveEncontrarMultaExistente() {
-        gerenciamentoMultas.registrarMulta(novaMulta(10L, 50.0));
-
-        assertNotNull(gerenciamentoMultas.buscarMulta(1L));
+        Multa multa = novaMulta(10L, 50.0);
+        gerenciamentoMultas.registrarMulta(multa);
+        assertSame(multa, gerenciamentoMultas.buscarMulta(multa.getId()));
     }
 
     @Test
@@ -69,30 +63,27 @@ class GerenciamentoMultasTest {
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
-    @DisplayName("listarMultasPorContrato deve retornar apenas as multas do contrato informado")
+    @DisplayName("listarMultasPorContrato deve retornar somente multas do contrato informado")
     void deveFiltrarMultasPorContrato() {
-        gerenciamentoMultas.registrarMulta(novaMulta(10L, 50.0));
-        gerenciamentoMultas.registrarMulta(novaMulta(10L, 30.0));
-        gerenciamentoMultas.registrarMulta(novaMulta(20L, 40.0));
-
-        List<Multa> resultado = gerenciamentoMultas.listarMultasPorContrato(10L);
-
-        assertEquals(2, resultado.size());
+        Multa primeira = novaMulta(1000L, 50.0);
+        Multa segunda = novaMulta(1000L, 30.0);
+        assertTrue(gerenciamentoMultas.registrarMulta(primeira));
+        assertTrue(gerenciamentoMultas.registrarMulta(segunda));
+        assertTrue(gerenciamentoMultas.registrarMulta(novaMulta(2000L, 40.0)));
+        List<Multa> resultado = gerenciamentoMultas.listarMultasPorContrato(Long.valueOf("1000"));
+        assertEquals(List.of(primeira, segunda), resultado);
+        assertNotEquals(primeira.getId(), segunda.getId());
     }
-   
+
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
-    @DisplayName("listarMultasPendentes deve retornar somente as multas ainda não pagas")
+    @DisplayName("listarMultasPendentes deve retornar somente multas ainda não pagas")
     void deveListarSomenteMultasNaoPagas() {
-        gerenciamentoMultas.registrarMulta(novaMulta(10L, 50.0));
-        gerenciamentoMultas.registrarMulta(novaMulta(11L, 30.0));
-        gerenciamentoMultas.quitarMulta(1L);
-
-        List<Multa> pendentes = gerenciamentoMultas.listarMultasPendentes();
-
-        assertEquals(1, pendentes.size());
-        assertEquals(2, pendentes.get(0).getId());
+        Multa primeira = novaMulta(10L, 50.0);
+        Multa segunda = novaMulta(11L, 30.0);
+        gerenciamentoMultas.registrarMulta(primeira);
+        gerenciamentoMultas.registrarMulta(segunda);
+        gerenciamentoMultas.quitarMulta(primeira.getId());
+        assertEquals(List.of(segunda), gerenciamentoMultas.listarMultasPendentes());
     }
 
     @Test
@@ -102,35 +93,34 @@ class GerenciamentoMultasTest {
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
-    @DisplayName("quitarMulta deve marcar a multa como paga quando ela está pendente")
+    @DisplayName("quitarMulta deve marcar a multa como paga e persistir a alteração")
     void deveQuitarMultaPendente() {
-        gerenciamentoMultas.registrarMulta(novaMulta(10L, 50.0));
-
-        boolean resultado = gerenciamentoMultas.quitarMulta(1L);
-
-        assertTrue(resultado);
-        assertTrue(gerenciamentoMultas.buscarMulta(1L).isPaga());
+        Multa multa = novaMulta(10L, 50.0);
+        gerenciamentoMultas.registrarMulta(multa);
+        assertTrue(gerenciamentoMultas.quitarMulta(multa.getId()));
+        assertTrue(gerenciamentoMultas.buscarMulta(multa.getId()).isPaga());
+        assertEquals(1, repositorio.getChamadasSalvar());
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("quitarMulta deve retornar false quando a multa já está paga")
     void deveRetornarFalseQuandoMultaJaPaga() {
-        gerenciamentoMultas.registrarMulta(novaMulta(10l, 50.0));
-        gerenciamentoMultas.quitarMulta(1L);
-
-        boolean resultado = gerenciamentoMultas.quitarMulta(1L);
-
-        assertFalse(resultado);
+        Multa multa = novaMulta(10L, 50.0);
+        gerenciamentoMultas.registrarMulta(multa);
+        gerenciamentoMultas.quitarMulta(multa.getId());
+        assertFalse(gerenciamentoMultas.quitarMulta(multa.getId()));
+        assertEquals(1, repositorio.getChamadasSalvar());
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
-    @DisplayName("gerarProximoId deve retornar o maior id cadastrado + 1")
+    @DisplayName("a sequência simulada deve avançar após um ID explícito")
     void deveIncrementarAPartirDoMaiorId() {
-        gerenciamentoMultas.registrarMulta(novaMulta(10L, 50.0));
-        gerenciamentoMultas.registrarMulta(novaMulta(10L, 30.0));
-
+        Multa primeira = novaMulta(10L, 50.0);
+        IdsDeTeste.atribuir(primeira, 1000L);
+        assertTrue(gerenciamentoMultas.registrarMulta(primeira));
+        Multa segunda = novaMulta(10L, 30.0);
+        assertTrue(gerenciamentoMultas.registrarMulta(segunda));
+        assertEquals(1001L, segunda.getId());
+        assertSame(primeira, gerenciamentoMultas.buscarMulta(Long.valueOf("1000")));
     }
 }
