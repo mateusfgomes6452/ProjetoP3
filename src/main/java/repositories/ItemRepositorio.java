@@ -60,7 +60,15 @@ public class ItemRepositorio implements IItemRepositorio {
                     fornecedor = fornecedorRepositorio.buscarPorId(idFornecedor);
                 }
 
-                Item item = new Item(new Item.Infos(nome, descricao, estado), new Item.ValoresItem(taxaDiaria, valorReposicao), categoria, fornecedor);
+                Item item = Item.builder()
+                        .nome(nome)
+                        .descricao(descricao)
+                        .estadoConservacao(estado)
+                        .taxaDiaria(taxaDiaria)
+                        .valorReposicao(valorReposicao)
+                        .categoria(categoria)
+                        .fornecedor(fornecedor)
+                        .build();
 
                 item.setStatus(status);
                 item.setAtivo(ativo);

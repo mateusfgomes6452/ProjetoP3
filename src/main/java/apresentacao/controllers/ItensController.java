@@ -113,7 +113,15 @@ public class ItensController extends BaseControllers<Item> {
                 throw new IllegalArgumentException("Estado, categoria e fornecedor são obrigatórios.");
 
             Item item = (idEmEdicao == null)
-                    ? new Item(new Item.Infos(nome, descricao, estado), new Item.ValoresItem(taxa, reposicao), categoria, fornecedor)
+                    ? Item.builder()
+                    		.nome(nome)
+                    		.descricao(descricao)
+                            .estadoConservacao(estado)
+                            .taxaDiaria(taxa)
+                            .valorReposicao(reposicao)
+                            .categoria(categoria)
+                            .fornecedor(fornecedor)
+                            .build()
                     : sistema.buscarItem(idEmEdicao);
             if (item == null) throw new IllegalArgumentException("Item não encontrado.");
 

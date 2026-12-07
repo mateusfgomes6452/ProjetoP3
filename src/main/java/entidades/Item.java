@@ -1,6 +1,13 @@
 package entidades;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "item")
@@ -43,21 +50,82 @@ public class Item {
     private Fornecedor fornecedor;
     
     protected Item() {}
-
-    public record Infos(String nome, String descricao, String estadoConservacao) {}
-    public record ValoresItem(double taxaDiaria, double valorReposicao) {}
     
-    public Item(Infos infos, ValoresItem valores, Categoria categoria, Fornecedor fornecedor) {
-        this.nome = infos.nome();
-        this.descricao = infos.descricao();
-        this.taxaDiaria = valores.taxaDiaria();
-        this.estadoConservacao = infos.estadoConservacao();
-        this.valorReposicao = valores.valorReposicao();
-        this.categoria = categoria;
-        this.fornecedor = fornecedor;
+    private Item(Builder b) {
+    	this.nome = b.nome;
+    	this.descricao = b.descricao;
+    	this.estadoConservacao = b.estadoConservacao;
+    	this.taxaDiaria = b.taxaDiaria;
+        this.valorReposicao = b.valorReposicao;
+        this.categoria = b.categoria;
+        this.fornecedor = b.fornecedor;
         this.status = STATUS_DISPONIVEL;
         this.ativo = true;
     }
+    
+    public static Builder builder() {
+    	return new Builder();
+    }
+    
+    public static final class Builder {
+        private String nome;
+        private String descricao;
+        private String estadoConservacao;
+        private double taxaDiaria;
+        private double valorReposicao;
+        private Categoria categoria;
+        private Fornecedor fornecedor;
+
+        private Builder() {}
+
+        public Builder nome(String nome) {
+            this.nome = nome;
+            return this;          // devolve o proprio Builder para encadear as chamadas
+        }
+        
+        public Builder descricao(String descricao) {
+            this.descricao = descricao;
+            return this;          
+        }
+        
+        public Builder estadoConservacao(String estadoConservacao) {
+            this.estadoConservacao = estadoConservacao;
+            return this;
+        }
+        
+        public Builder taxaDiaria(double taxaDiaria) {
+            this.taxaDiaria = taxaDiaria;
+            return this;
+        }
+        
+        public Builder valorReposicao(double valorReposicao) {
+        	this.valorReposicao = valorReposicao;
+        	return this;
+        }
+        
+        public Builder categoria(Categoria categoria) {
+        	this.categoria = categoria;
+        	return this;
+        }
+        
+        public Builder fornecedor(Fornecedor fornecedor) {
+        	this.fornecedor = fornecedor;
+        	return this;
+        }
+        
+        public Item build() {
+            obrigatorio(nome, "nome");
+            obrigatorio(descricao, "descrição");
+            obrigatorio(estadoConservacao, "estado de conservação");
+            return new Item(this);
+        }
+        
+        private static void obrigatorio(String valor, String campo) {
+            if (valor == null || valor.isBlank()) {
+                throw new IllegalStateException("O campo " + campo + " do item é obrigatório.");
+            }
+        }
+    }      
 
     public Long getId() {
         return id;
