@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import java.util.Objects;
 
 import java.util.Locale;
 import java.util.function.Predicate;
@@ -66,7 +67,10 @@ public abstract class BaseContratosCliente extends BaseControllerCliente {
     }
 
     protected final boolean pertenceAoCliente(ContratoAluguel contrato) {
-        return contrato.getCliente() != null && contrato.getCliente().getId() == cliente.getId();
+        return contrato.getCliente() != null
+                && cliente != null
+                && cliente.getId() != null
+                && Objects.equals(contrato.getCliente().getId(), cliente.getId());
     }
 
     protected final void preencherDetalhesComuns(ContratoAluguel contrato) {
