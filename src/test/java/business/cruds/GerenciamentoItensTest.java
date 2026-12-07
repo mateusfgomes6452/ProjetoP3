@@ -15,6 +15,7 @@ import entidades.Categoria;
 import entidades.Fornecedor;
 import entidades.Item;
 import support.FakeItemRepositorio;
+import support.IdsDeTeste;
 
 @DisplayName("GerenciamentoItens")
 class GerenciamentoItensTest {
@@ -112,17 +113,28 @@ class GerenciamentoItensTest {
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
-    @DisplayName("excluirItem deve desativar o item, tornando-o indisponível")
+    @DisplayName("excluirItem deve desativar sem remover o registro")
     void deveDesativarItem() {
-        gerenciamentoItens.cadastrarItem(novoItem());
 
-        boolean resultado = gerenciamentoItens.excluirItem((1L));
-        Item item = gerenciamentoItens.buscarItem((1L));
+        Item item = novoItem();
+
+        IdsDeTeste.atribuir(item, 1L);
+
+        gerenciamentoItens.cadastrarItem(item);
+
+        boolean resultado =
+                gerenciamentoItens.excluirItem(item.getId());
+
+        Item atualizado =
+                gerenciamentoItens.buscarItem(item.getId());
 
         assertTrue(resultado);
-        assertFalse(item.isAtivo());
-        assertFalse(item.estaDisponivel(), "Item desativado não pode estar disponível para aluguel");
+        assertNotNull(atualizado);
+        assertFalse(atualizado.isAtivo());
+        assertFalse(atualizado.estaDisponivel());
+
+        assertEquals(1, gerenciamentoItens.listarItens().size());
+        assertEquals(1, repositorio.getChamadasSalvar());
     }
 
     @Test
@@ -131,5 +143,43 @@ class GerenciamentoItensTest {
     void deveIncrementarAPartirDoMaiorId() {
         gerenciamentoItens.cadastrarItem(novoItem());
         gerenciamentoItens.cadastrarItem(novoItem());
+    }
+
+    @Test
+    @DisplayName("não deve desativar item atualmente alugado")
+    void naoDeveDesativarItemAlugado() {
+
+        Item item = novoItem();
+
+        IdsDeTeste.atribuir(item, 1L);
+
+        gerenciamentoItens.cadastrarItem(item);
+
+        item.alugar();
+
+        assertFalse(
+                gerenciamentoItens.excluirItem(item.getId()));
+
+        assertTrue(item.isAtivo());
+        assertTrue(item.estaAlugado());
+        assertEquals(0, repositorio.getChamadasSalvar());
+    }
+
+    @Test
+    @DisplayName("não deve desativar item já inativo")
+    void naoDeveDesativarItemJaInativo() {
+
+        Item item = novoItem();
+
+        IdsDeTeste.atribuir(item, 1L);
+
+        gerenciamentoItens.cadastrarItem(item);
+
+        gerenciamentoItens.excluirItem(item.getId());
+
+        assertFalse(
+                gerenciamentoItens.excluirItem(item.getId()));
+
+        assertEquals(1, repositorio.getChamadasSalvar());
     }
 }
