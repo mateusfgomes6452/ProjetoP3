@@ -1,3 +1,4 @@
+
 package business.cruds;
 
 import java.util.List;
@@ -16,7 +17,9 @@ public class GerenciamentoMultas implements IGerenciamentoMultas {
 
     @Override
     public boolean registrarMulta(Multa multa) {
-        if (repositorio.buscarPorId(multa.getId()) != null) {
+
+        if (multa.getId() != null
+                && repositorio.buscarPorId(multa.getId()) != null) {
             return false;
         }
 
@@ -47,6 +50,7 @@ public class GerenciamentoMultas implements IGerenciamentoMultas {
 
     @Override
     public boolean quitarMulta(Long id) {
+
         Multa multa = repositorio.buscarPorId(id);
 
         if (multa == null || multa.isPaga()) {
