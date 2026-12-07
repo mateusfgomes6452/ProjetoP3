@@ -20,12 +20,12 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane fx:id="raiz" prefHeight="800" prefWidth="1280" styleClass="app-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="apresentacao.controllers.FornecedoresController">
-  <stylesheets><URL value="@../css/identidade.css" /></stylesheets>
+  <stylesheets><URL value="@../../css/identidade.css" /></stylesheets>
   <left><VBox minWidth="225" prefWidth="225" spacing="19" styleClass="sidebar">
       <padding><Insets bottom="22" left="16" right="16" top="27" /></padding>
-      <ImageView fitWidth="192" preserveRatio="true" smooth="true"><image><Image url="@../imagens/logo-loja.png" /></image></ImageView>
+      <ImageView fitWidth="192" preserveRatio="true" smooth="true"><image><Image url="@../../imagens/logo-loja.png" /></image></ImageView>
       <VBox spacing="5">
-        <Label fx:id="lblPerfil" styleClass="role-label" text="FUNCIONÁRIO" />
+        <Label fx:id="lblPerfil" styleClass="role-label" text="ADMINISTRADOR" />
         <Region prefHeight="8" />
         <Button alignment="TOP_LEFT" maxWidth="Infinity" onAction="#abrirUsuarios" styleClass="nav-item" text="Usuários" />
         <Button alignment="TOP_LEFT" maxWidth="Infinity" onAction="#abrirItens" styleClass="nav-item" text="Itens" />

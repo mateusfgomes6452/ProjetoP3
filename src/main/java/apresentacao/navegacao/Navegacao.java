@@ -1,6 +1,6 @@
 package apresentacao.navegacao;
 
-import entidades.Usuario;
+import entidades.*;
 import facade.SistemaFacade;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -38,10 +38,11 @@ public final class Navegacao {
                 c.configurar(
                     SistemaFacade.getSistema(),
                     usuarioLogado,
-                    destino -> irPara(origem, "/fxml/" + destino + ".fxml"),
+                    destino -> irPara(origem, resolverCaminhoDestino(destino, usuarioLogado)),
                     () -> encerrarSessao(origem)
                 );
             }
+            
 
             Scene cena = null;
             if (origem != null && origem.getScene() != null) {
@@ -66,10 +67,36 @@ public final class Navegacao {
             aviso.showAndWait();
         }
     }
+    
+    private static String resolverCaminhoDestino(String destino, Usuario usuario) {
+        if (destino.startsWith("/")) {
+            return destino;
+        }
+        if (destino.startsWith("fxml/")) {
+            return "/" + destino;
+        }
+        if (destino.contains("/")) {
+            return "/fxml/" + destino + ".fxml";
+        }
+        return "/fxml/" + pastaPorUsuario(usuario) + "/" + destino + ".fxml";
+    }
+
+    private static String pastaPorUsuario(Usuario usuario) {
+        if (usuario instanceof Administrador) {
+            return "administrador";
+        }
+        if (usuario instanceof Funcionario) {
+            return "funcionario";
+        }
+        if (usuario instanceof Cliente) {
+            return "cliente";
+        }
+        return "geral";
+    }
 
     private static void encerrarSessao(Node origem) {
         usuarioLogado = null;
-        irPara(origem, "/fxml/Login.fxml");
+        irPara(origem, "/fxml/geral/Login.fxml");
     }
 
     public static void sair() {
