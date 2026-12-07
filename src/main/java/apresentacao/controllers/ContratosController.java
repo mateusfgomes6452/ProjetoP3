@@ -650,7 +650,7 @@ public final class ContratosController implements Navegacao.ControladorComSessao
                 salvarStatusDoItem(contrato.getItem());
             }
 
-            if (!sistema.finalizarContrato(contrato.getId())) {
+            if (!sistema.finalizarContrato(contrato)) {
                 throw new IllegalArgumentException(
                         "Erro ao finalizar contrato.");
             }
