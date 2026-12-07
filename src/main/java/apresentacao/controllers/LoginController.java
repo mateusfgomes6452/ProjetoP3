@@ -50,11 +50,11 @@ public class LoginController {
         String arquivo = "";
 
         if (usuario instanceof Cliente) {
-            arquivo = "/fxml/ItensClientes.fxml";
+            arquivo = "/fxml/cliente/ItensClientes.fxml";
         } else if (usuario instanceof Funcionario) {
-            arquivo = "/fxml/UsuariosFuncionario.fxml"; 
+            arquivo = "/fxml/funcionario/UsuariosFuncionario.fxml"; 
         } else if (usuario instanceof Administrador) {
-            arquivo = "/fxml/UsuariosAdministrador.fxml"; 
+            arquivo = "/fxml/administrador/UsuariosAdministrador.fxml"; 
         }
 
         Navegacao.setUsuarioLogado(usuario);

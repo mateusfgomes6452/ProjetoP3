@@ -265,7 +265,7 @@ public abstract class BaseControllers<T> implements Navegacao.ControladorComSess
             if (usuario instanceof Administrador) {
                 navegacao.accept("FornecedoresAdministrador");
             } else {
-                navegacao.accept("FornecedoresFunccionarios");
+                navegacao.accept("FornecedoresFuncionarios");
             }
         });
     }
