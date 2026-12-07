@@ -1,6 +1,7 @@
 package apresentacao.controllers;
 
 import apresentacao.base.*;
+import apresentacao.util.Validador;
 import entidades.Categoria;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -9,6 +10,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TextField;
 
 import java.util.List;
+import java.util.Objects;
 
 public class CategoriasController extends BaseControllers<Categoria> {
 
@@ -58,8 +60,12 @@ public class CategoriasController extends BaseControllers<Categoria> {
     private void salvar() {
         executar("salvar categoria", () -> {
             exigirSessao();
-            String nome = validarTexto(campoNome.getText(), "Nome");
-            String descricao = validarTexto(campoDescricao.getText(), "Descrição");
+            String nome = Validador.texto(campoNome.getText(), "Nome");
+            String descricao = Validador.texto(campoDescricao.getText(), "Descrição", Validador.TAMANHO_MAXIMO_DESCRICAO);
+            if (sistema.listarCategorias().stream()
+                    .anyMatch(c -> c.getNome().equalsIgnoreCase(nome) && !Objects.equals(c.getId(), idEmEdicao))) {
+                throw new IllegalArgumentException("Já existe uma categoria com este nome.");
+            }
 
             boolean ok;
             if (idEmEdicao == null) {
