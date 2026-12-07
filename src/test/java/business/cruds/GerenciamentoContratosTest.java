@@ -509,4 +509,74 @@ class GerenciamentoContratosTest {
                 gerenciamentoContratos.calcularMulta(-3, 20.0),
                 0.0001);
     }
+    
+
+        @Test
+        @DisplayName("não deve finalizar contrato já finalizado pelo ID")
+        void naoDeveFinalizarContratoJaFinalizadoPorId() {
+
+        ContratoAluguel contrato = novoContrato();
+
+        gerenciamentoContratos.cadastrarContrato(contrato);
+        gerenciamentoContratos.finalizarContrato(contrato.getId());
+
+        assertFalse(
+                gerenciamentoContratos.finalizarContrato(
+                        contrato.getId()));
+
+        assertTrue(contrato.estaFinalizado());
+        assertEquals(1, repositorio.getChamadasSalvar());
+        }
+
+        @Test
+        @DisplayName("não deve finalizar contrato cancelado")
+        void naoDeveFinalizarContratoCancelado() {
+
+        ContratoAluguel contrato = novoContrato();
+
+        gerenciamentoContratos.cadastrarContrato(contrato);
+        gerenciamentoContratos.cancelarContrato(contrato.getId());
+
+        assertFalse(
+                gerenciamentoContratos.finalizarContrato(
+                        contrato.getId()));
+
+        assertTrue(contrato.estaCancelado());
+        assertEquals(1, repositorio.getChamadasSalvar());
+        }
+
+        @Test
+        @DisplayName("não deve cancelar contrato finalizado")
+        void naoDeveCancelarContratoFinalizado() {
+
+        ContratoAluguel contrato = novoContrato();
+
+        gerenciamentoContratos.cadastrarContrato(contrato);
+        gerenciamentoContratos.finalizarContrato(contrato.getId());
+
+        assertFalse(
+                gerenciamentoContratos.cancelarContrato(
+                        contrato.getId()));
+
+        assertTrue(contrato.estaFinalizado());
+        assertEquals(1, repositorio.getChamadasSalvar());
+        }
+
+        @Test
+        @DisplayName("não deve cancelar contrato já cancelado")
+        void naoDeveCancelarContratoJaCancelado() {
+
+        ContratoAluguel contrato = novoContrato();
+
+        gerenciamentoContratos.cadastrarContrato(contrato);
+        gerenciamentoContratos.cancelarContrato(contrato.getId());
+
+        assertFalse(
+                gerenciamentoContratos.cancelarContrato(
+                        contrato.getId()));
+
+        assertTrue(contrato.estaCancelado());
+        assertEquals(1, repositorio.getChamadasSalvar());
+        }
+
 }
