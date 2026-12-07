@@ -19,6 +19,13 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
     @Override
     public boolean cadastrarContrato(ContratoAluguel contrato) {
 
+        if (contrato == null
+                || contrato.getItem() == null
+                || contrato.getItem().getId() == null
+                || !contrato.getItem().estaDisponivel()) {
+            return false;
+        }
+
         if (contrato.getId() != null
                 && repositorio.buscarPorId(contrato.getId()) != null) {
             return false;
