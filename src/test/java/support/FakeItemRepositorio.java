@@ -2,6 +2,7 @@ package support;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import entidades.Item;
 import repositories.IItemRepositorio;
@@ -46,8 +47,17 @@ public class FakeItemRepositorio implements IItemRepositorio {
     }
 
 	@Override
-	public void atualizar(Item item) {
-		// TODO Auto-generated method stub
-		
-	}
+    public void atualizar(Item item) {
+        if (item.getId() == null) {
+            return;
+        }
+
+        for (int i = 0; i < itens.size(); i++) {
+            if (Objects.equals(itens.get(i).getId(), item.getId())) {
+                itens.set(i, item);
+                chamadasSalvar++;
+                return;
+            }
+        }
+    }
 }
