@@ -21,8 +21,12 @@ public final class Validador {
     public static final int SENHA_MAXIMA = 50;
     public static final double VALOR_MAXIMO = 1_000_000.00;
 
+    private static final String TEXTO_CARACTERES = " caracteres.";
+    private static final String TEXTO_MAIOR_QUE_ZERO = "deve ser maior que zero.";
+
     private static final Pattern NOME_PESSOA = Pattern.compile("\\p{L}[\\p{L} .'\\-]+");
-    private static final Pattern EMAIL = Pattern.compile("[\\w.%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+");
+    private static final Pattern PARTE_LOCAL_EMAIL = Pattern.compile("[\\w.%+-]+");
+    private static final Pattern PARTE_DOMINIO_EMAIL = Pattern.compile("[A-Za-z0-9-]+");
     private static final Pattern EMAIL_LOJA = Pattern.compile("[\\w.%+-]+@loja\\.com", Pattern.CASE_INSENSITIVE);
     private static final Pattern FORMATO_CPF = Pattern.compile("\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}");
     private static final Pattern FORMATO_CNPJ =
@@ -49,10 +53,10 @@ public final class Validador {
     public static String texto(String valor, String campo, int tamanhoMaximo) {
         String limpo = obrigatorio(valor, campo);
         if (limpo.contains(";") || limpo.contains("\n") || limpo.contains("\r")) {
-            throw erro("O campo \"" + campo + "\" não pode ter ponto e vírgula nem quebra de linha.");
+            throw erroCampo(campo, "não pode ter ponto e vírgula nem quebra de linha.");
         }
         if (limpo.length() > tamanhoMaximo) {
-            throw erro("O campo \"" + campo + "\" aceita no máximo " + tamanhoMaximo + " caracteres.");
+            throw erroCampo(campo, "aceita no máximo " + tamanhoMaximo + TEXTO_CARACTERES);
         }
         return limpo;
     }
@@ -61,7 +65,7 @@ public final class Validador {
     public static String nomePessoa(String valor, String campo) {
         String limpo = texto(valor, campo);
         if (limpo.length() < 2 || !NOME_PESSOA.matcher(limpo).matches()) {
-            throw erro("O campo \"" + campo + "\" deve ter pelo menos 2 letras e não pode ter números nem símbolos.");
+            throw erroCampo(campo, "deve ter pelo menos 2 letras e não pode ter números nem símbolos.");
         }
         return limpo;
     }
@@ -73,7 +77,7 @@ public final class Validador {
     /** E-mail em formato válido (nome@dominio.com). */
     public static String email(String valor) {
         String limpo = texto(valor, "E-mail");
-        if (!EMAIL.matcher(limpo).matches()) {
+        if (!emailValido(limpo)) {
             throw erro("E-mail inválido. Use o formato nome@dominio.com.");
         }
         return limpo;
@@ -130,10 +134,10 @@ public final class Validador {
             throw erro("A senha não pode ter espaços.");
         }
         if (valor.length() < SENHA_MINIMA) {
-            throw erro("Senha muito curta. Use pelo menos " + SENHA_MINIMA + " caracteres.");
+            throw erro("Senha muito curta. Use pelo menos " + SENHA_MINIMA + TEXTO_CARACTERES);
         }
         if (valor.length() > SENHA_MAXIMA) {
-            throw erro("Senha muito longa. Use no máximo " + SENHA_MAXIMA + " caracteres.");
+            throw erro("Senha muito longa. Use no máximo " + SENHA_MAXIMA + TEXTO_CARACTERES);
         }
         return valor;
     }
@@ -161,10 +165,11 @@ public final class Validador {
         }
         double numero = Double.parseDouble(normalizado);
         if (numero <= 0) {
-            throw erro("O campo \"" + campo + "\" deve ser maior que zero.");
+            throw erroCampo(campo, TEXTO_MAIOR_QUE_ZERO);
         }
         if (numero > VALOR_MAXIMO) {
-            throw erro("O campo \"" + campo + "\" deve ser no máximo " + String.format(Locale.forLanguageTag("pt-BR"), "R$ %,.2f", VALOR_MAXIMO) + ".");
+            throw erroCampo(campo, "deve ser no máximo "
+                    + String.format(Locale.forLanguageTag("pt-BR"), "R$ %,.2f", VALOR_MAXIMO) + ".");
         }
         return numero;
     }
@@ -173,11 +178,11 @@ public final class Validador {
     public static Long inteiroPositivo(String valor, String campo) {
         String limpo = obrigatorio(valor, campo);
         if (!INTEIRO.matcher(limpo).matches()) {
-            throw erro("O campo \"" + campo + "\" deve conter apenas números inteiros, como 12.");
+            throw erroCampo(campo, "deve conter apenas números inteiros, como 12.");
         }
         long numero = Long.parseLong(limpo);
         if (numero <= 0) {
-            throw erro("O campo \"" + campo + "\" deve ser maior que zero.");
+            throw erroCampo(campo, TEXTO_MAIOR_QUE_ZERO);
         }
         return numero;
     }
@@ -207,6 +212,30 @@ public final class Validador {
 
     private static IllegalArgumentException erro(String mensagem) {
         return new IllegalArgumentException(mensagem);
+    }
+
+    /** Monta: O campo "Nome" + detalhe. */
+    private static IllegalArgumentException erroCampo(String campo, String detalhe) {
+        return erro("O campo \"" + campo + "\" " + detalhe);
+    }
+
+    /** nome@dominio.com: parte local, um único @ e domínio com 2+ partes separadas por ponto. */
+    private static boolean emailValido(String email) {
+        int arroba = email.indexOf('@');
+        if (arroba < 1 || arroba != email.lastIndexOf('@')
+                || !PARTE_LOCAL_EMAIL.matcher(email.substring(0, arroba)).matches()) {
+            return false;
+        }
+        String[] partes = email.substring(arroba + 1).split("\\.", -1);
+        if (partes.length < 2) {
+            return false;
+        }
+        for (String parte : partes) {
+            if (!PARTE_DOMINIO_EMAIL.matcher(parte).matches()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static boolean digitoVerificadorCpfValido(String digitos, int posicao) {
