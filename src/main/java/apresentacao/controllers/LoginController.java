@@ -1,6 +1,7 @@
 package apresentacao.controllers;
 
 import apresentacao.navegacao.Navegacao;
+import apresentacao.util.Validador;
 import entidades.Administrador;
 import entidades.Cliente;
 import entidades.Funcionario;
@@ -34,6 +35,13 @@ public class LoginController {
 
         if (cLogin.isEmpty() || cSenha.isEmpty()) {
             mostrarAlerta(AlertType.WARNING, "Campos vazios", "Por favor, preencha o email e a senha.");
+            return;
+        }
+
+        try {
+            Validador.email(cLogin);
+        } catch (IllegalArgumentException e) {
+            mostrarAlerta(AlertType.WARNING, "E-mail inválido", e.getMessage());
             return;
         }
 
