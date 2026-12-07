@@ -30,8 +30,11 @@ public class FakeItemRepositorio implements IItemRepositorio {
 
     @Override
     public Item buscarPorId(Long id) {
+        if (id == null) {
+            return null;
+        }
         for (Item item : itens) {
-            if (item.getId() == id) {
+            if (Objects.equals(item.getId(), id)) {
                 return item;
             }
         }
@@ -40,7 +43,9 @@ public class FakeItemRepositorio implements IItemRepositorio {
 
     @Override
     public void remover(Long id) {
-        itens.remove(id);
+        if (id != null) {
+            itens.removeIf(item -> Objects.equals(item.getId(), id));
+        }
     }
 
     public void salvar() {
