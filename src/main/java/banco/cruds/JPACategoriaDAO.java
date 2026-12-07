@@ -1,10 +1,10 @@
-package banco;
+package banco.cruds;
 
+import banco.interfaces.ICategoriaDAO;
 import entidades.Categoria;
 import jakarta.persistence.EntityManager;
-import repositories.ICategoriaRepositorio;
 
-public class JPACategoriaDAO extends JPABaseDAO<Categoria> implements ICategoriaRepositorio {
+public class JPACategoriaDAO extends JPABaseDAO<Categoria> implements ICategoriaDAO {
 
 	public JPACategoriaDAO() {
 		super(Categoria.class);

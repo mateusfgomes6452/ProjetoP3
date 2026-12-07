@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import banco.interfaces.IUsuarioDAO;
 import entidades.Usuario;
-import repositories.IUsuarioRepositorio;
 
-public class FakeUsuarioRepositorio implements IUsuarioRepositorio {
+public class FakeUsuarioRepositorio implements IUsuarioDAO {
 
     private final List<Usuario> usuarios = new ArrayList<>();
     private long proximoId = 1L;

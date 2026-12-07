@@ -1,10 +1,10 @@
-package repositories;
+package banco.interfaces;
 
 import java.util.List;
 
 import entidades.Categoria;
 
-public interface ICategoriaRepositorio {
+public interface ICategoriaDAO {
 
     public abstract void adicionar(Categoria categoria);
 

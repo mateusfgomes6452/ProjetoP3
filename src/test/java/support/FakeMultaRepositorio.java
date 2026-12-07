@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import banco.interfaces.IMultaDAO;
 import entidades.Multa;
-import repositories.IMultaRepositorio;
 
-public class FakeMultaRepositorio implements IMultaRepositorio {
+public class FakeMultaRepositorio implements IMultaDAO {
 
     private final List<Multa> multas = new ArrayList<>();
     private long proximoId = 1L;

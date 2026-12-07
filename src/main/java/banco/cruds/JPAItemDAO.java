@@ -1,9 +1,9 @@
-package banco;
+package banco.cruds;
 
+import banco.interfaces.IItemDAO;
 import entidades.Item;
-import repositories.IItemRepositorio;
 
-public class JPAItemDAO extends JPABaseDAO<Item> implements IItemRepositorio {
+public class JPAItemDAO extends JPABaseDAO<Item> implements IItemDAO {
 
 	public JPAItemDAO() {
 		super(Item.class);

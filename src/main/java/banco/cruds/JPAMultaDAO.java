@@ -1,11 +1,12 @@
-package banco;
+package banco.cruds;
 
 import java.util.List;
+
+import banco.interfaces.IMultaDAO;
 import entidades.Multa;
-import repositories.IMultaRepositorio;
 import jakarta.persistence.*;
 
-public class JPAMultaDAO extends JPABaseDAO<Multa> implements IMultaRepositorio{
+public class JPAMultaDAO extends JPABaseDAO<Multa> implements IMultaDAO{
 
 	public JPAMultaDAO() {
 		super(Multa.class);
