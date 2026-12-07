@@ -78,7 +78,7 @@
 
                               <HBox alignment="CENTER" prefHeight="30.0" prefWidth="200.0">
                                  <children>
-                                    <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#entrar" prefHeight="14.0" prefWidth="160.0" style="-fx-font-size: 14px;" styleClass="primary-button" text="Entrar" textAlignment="CENTER">
+                                    <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" defaultButton="true" onAction="#entrar" prefHeight="14.0" prefWidth="160.0" style="-fx-font-size: 14px;" styleClass="primary-button" text="Entrar" textAlignment="CENTER">
                                        <HBox.margin>
                                           <Insets bottom="10.0" top="5.0" />
                                        </HBox.margin>
