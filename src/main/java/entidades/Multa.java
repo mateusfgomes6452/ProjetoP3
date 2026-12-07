@@ -10,8 +10,8 @@ public class Multa {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id; //não deve ser modificada (final, não criar set)
 	
-	@Column(nullable = false, unique = true)
-    private Long idContrato; //não deve ser modificada (final, não criar set)
+	@Column(nullable = false)
+    private Long idContrato;
     
 	@Column(nullable = false)
 	private String tipo; //não deve ser modificada (final, não criar set)
