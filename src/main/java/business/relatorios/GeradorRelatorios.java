@@ -16,6 +16,7 @@ import repositories.SalvaRelatorioFaturamento;
 import repositories.SalvaRelatorioHistoricoCliente;
 import repositories.SalvaRelatorioItensAlugados;
 import repositories.SalvaRelatorioItensDisponiveis;
+import repositories.SalvaRelatorioPdf;
 
 @SuppressWarnings("java:S106")
 public class GeradorRelatorios implements IRelatorios {
@@ -283,6 +284,28 @@ public class GeradorRelatorios implements IRelatorios {
     @Override
     public void exportarFaturamento(List<ContratoAluguel> contratos, String dataInicial, String dataFinal) {
         new SalvaRelatorioFaturamento().salvar(contratos, dataInicial, dataFinal);
+    }
+
+    // ---- Exportação para PDF ----
+
+    @Override
+    public void exportarPdfItensDisponiveis(List<Item> itens) {
+        new SalvaRelatorioPdf().salvarItensDisponiveis(new ArrayList<>(itens));
+    }
+
+    @Override
+    public void exportarPdfHistoricoCliente(List<ContratoAluguel> historico) {
+        new SalvaRelatorioPdf().salvarHistoricoCliente(new ArrayList<>(historico));
+    }
+
+    @Override
+    public void exportarPdfItensAlugados(List<ContratoAluguel> contratosAtivos) {
+        new SalvaRelatorioPdf().salvarItensAlugados(new ArrayList<>(contratosAtivos));
+    }
+
+    @Override
+    public void exportarPdfFaturamento(List<ContratoAluguel> contratos, String dataInicial, String dataFinal) {
+        new SalvaRelatorioPdf().salvarFaturamento(new ArrayList<>(contratos), dataInicial, dataFinal);
     }
 
 }
