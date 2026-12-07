@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 public abstract class JPABaseDAO<C> {
 
@@ -34,6 +35,27 @@ public abstract class JPABaseDAO<C> {
             return null;
         }
         return consultar(em -> em.find(classe, id));
+    }
+
+    protected C buscarUnico(String jpql, Consumer<TypedQuery<C>> configurar) {
+        return consultar(em -> {
+            TypedQuery<C> query = em.createQuery(jpql, classe);
+            configurar.accept(query);
+            return query.setMaxResults(1).getResultList().stream()
+                    .findFirst().orElse(null);
+        });
+    }
+
+    protected List<C> buscarLista(String jpql, Consumer<TypedQuery<C>> configurar) {
+        return consultar(em -> {
+            TypedQuery<C> query = em.createQuery(jpql, classe);
+            configurar.accept(query);
+            return query.getResultList();
+        });
+    }
+
+    protected List<C> buscarLista(String jpql) {
+        return consultar(em -> em.createQuery(jpql, classe).getResultList());
     }
 
     protected <R> R consultar(Function<EntityManager, R> consulta) {
