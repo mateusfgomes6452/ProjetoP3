@@ -3,6 +3,12 @@ package main;
 
 import java.io.IOException;
 
+import banco.cruds.JPACategoriaDAO;
+import banco.cruds.JPAContratoDAO;
+import banco.cruds.JPAFornecedorDAO;
+import banco.cruds.JPAItemDAO;
+import banco.cruds.JPAMultaDAO;
+import banco.cruds.JPAUsuarioDAO;
 import business.cruds.GerenciamentoCategoria;
 import business.cruds.GerenciamentoContratos;
 import business.cruds.GerenciamentoFornecedor;
@@ -22,14 +28,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
-import banco.JPACategoriaDAO;
-import banco.JPAFornecedorDAO;
-import banco.JPAUsuarioDAO;
-import banco.JPAContratoDAO;
-import banco.JPAItemDAO;
-
-import banco.JPAMultaDAO;
 
 public class Main extends Application {
 

@@ -2,17 +2,17 @@ package business.cruds;
 
 import java.util.List;
 
+import banco.interfaces.IUsuarioDAO;
 import business.interfaces.IGerenciamentoContratos;
 import business.interfaces.IGerenciamentoUsuarios;
 import entidades.Usuario;
-import repositories.IUsuarioRepositorio;
 
 public class GerenciamentoUsuarios implements IGerenciamentoUsuarios {
 
-    private final IUsuarioRepositorio repositorio;
+    private final IUsuarioDAO repositorio;
     private final IGerenciamentoContratos gerenciamentoContratos;
 
-    public GerenciamentoUsuarios(IUsuarioRepositorio repositorio,
+    public GerenciamentoUsuarios(IUsuarioDAO repositorio,
                                   IGerenciamentoContratos gerenciamentoContratos) {
         this.repositorio            = repositorio;
         this.gerenciamentoContratos = gerenciamentoContratos;

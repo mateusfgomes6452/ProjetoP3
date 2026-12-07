@@ -1,10 +1,10 @@
-package banco;
+package banco.cruds;
 
+import banco.interfaces.IUsuarioDAO;
 import entidades.Usuario;
 import jakarta.persistence.EntityManager;
-import repositories.IUsuarioRepositorio;
 
-public class JPAUsuarioDAO extends JPABaseDAO<Usuario> implements IUsuarioRepositorio {
+public class JPAUsuarioDAO extends JPABaseDAO<Usuario> implements IUsuarioDAO {
 
 	public JPAUsuarioDAO() {
 		super(Usuario.class);

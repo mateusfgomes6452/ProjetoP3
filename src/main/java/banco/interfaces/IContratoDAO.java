@@ -1,11 +1,11 @@
 
-package repositories;
+package banco.interfaces;
 
 import java.util.List;
 
 import entidades.ContratoAluguel;
 
-public interface IContratoRepositorio {
+public interface IContratoDAO {
 
     public abstract void adicionar(ContratoAluguel contrato);
 

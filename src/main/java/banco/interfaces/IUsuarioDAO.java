@@ -1,8 +1,8 @@
-package repositories;
+package banco.interfaces;
 import java.util.List;
 
 import entidades.Usuario;
-public interface IUsuarioRepositorio {
+public interface IUsuarioDAO {
 
     public abstract void adicionar(Usuario usuario);
 

@@ -1,10 +1,10 @@
-package banco;
+package banco.cruds;
 
+import banco.interfaces.IFornecedorDAO;
 import entidades.Fornecedor;
 import jakarta.persistence.EntityManager;
-import repositories.IFornecedorRepositorio;
 
-public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornecedorRepositorio {
+public class JPAFornecedorDAO extends JPABaseDAO<Fornecedor> implements IFornecedorDAO {
 
 	public JPAFornecedorDAO() {
 		super(Fornecedor.class);

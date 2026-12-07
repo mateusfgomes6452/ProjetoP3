@@ -1,11 +1,12 @@
-package banco;
+package banco.cruds;
 
 import java.util.List;
+
+import banco.interfaces.IContratoDAO;
 import entidades.ContratoAluguel;
 import jakarta.persistence.EntityManager;
-import repositories.IContratoRepositorio;
 
-public class JPAContratoDAO extends JPABaseDAO<ContratoAluguel> implements IContratoRepositorio {
+public class JPAContratoDAO extends JPABaseDAO<ContratoAluguel> implements IContratoDAO {
 
 	public JPAContratoDAO() {
 		super(ContratoAluguel.class);
