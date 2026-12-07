@@ -31,10 +31,16 @@ class SalvaRelatorioPdfTest {
         Fornecedor fornecedor = new Fornecedor(new Fornecedor.Infos(
                 "Fornecedor XPTO", "00.000.000/0001-00", "contato@xpto.com", "8199999999"));
         itens = List.of(
-                new Item(new Item.Infos("Furadeira", "Furadeira 500W", "Bom"),
-                        new Item.ValoresItem(20, 300), ferramentas, fornecedor),
-                new Item(new Item.Infos("Escada", "Escada 6 degraus", "Bom"),
-                        new Item.ValoresItem(10, 200), ferramentas, fornecedor));
+        		Item.builder()
+                .nome("Furadeira").descricao("Furadeira 500w").estadoConservacao("Bom")
+                .taxaDiaria(20.0).valorReposicao(500.0)
+                .categoria(ferramentas).fornecedor(fornecedor)
+                .build(),
+        		Item.builder()
+                .nome("Escada").descricao("Escada 6 degraus").estadoConservacao("Bom")
+                .taxaDiaria(10).valorReposicao(200)
+                .categoria(ferramentas).fornecedor(fornecedor)
+                .build());
     }
 
     /** Documento "falso": implementa a interface, mas não gera PDF, só anota o que recebeu. */

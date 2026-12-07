@@ -3,6 +3,7 @@ package entidades;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -18,7 +19,11 @@ class ItemTest {
         Categoria categoria = new Categoria(new Categoria.Infos("Ferramentas", "Ferramentas em geral"));
         Fornecedor fornecedor = new Fornecedor(new Fornecedor.Infos("Fornecedor XPTO", "00.000.000/0001-00", "contato@xpto.com", "8199999999"));
 
-        item = new Item(new Item.Infos("Furadeira", "Furadeira de impacto", "BOM"), new Item.ValoresItem(20.0, 500.0), categoria, fornecedor);
+        item = Item.builder()
+                .nome("Furadeira").descricao("Furadeira de impacto").estadoConservacao("BOM")
+                .taxaDiaria(20.0).valorReposicao(500.0)
+                .categoria(categoria).fornecedor(fornecedor)
+                .build();
     }
 
     @Test
@@ -75,5 +80,31 @@ class ItemTest {
         item.setStatus("disponivel");
 
         assertEquals("DISPONIVEL", item.getStatus());
+    }
+    
+    @Test
+    @DisplayName("Builder: monta o item com os valores informados e já disponível")
+    void builderMontaItem() {
+        Item novo = Item.builder()
+                .nome("Escada")
+                .descricao("Escada 6 degraus")
+                .estadoConservacao("BOM")
+                .taxaDiaria(10.0)
+                .valorReposicao(200.0)
+                .build();
+
+        assertEquals("Escada", novo.getNome());
+        assertEquals(10.0, novo.getTaxaDiaria());
+        assertTrue(novo.estaDisponivel());
+    }
+    
+    @Test
+    @DisplayName("Builder: sem nome, o build() recusa")
+    void builderExigeNome() {
+        Item.Builder semNome = Item.builder()
+                .descricao("Escada 6 degraus")
+                .estadoConservacao("BOM");
+
+        assertThrows(IllegalStateException.class, semNome::build);
     }
 }

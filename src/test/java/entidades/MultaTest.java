@@ -13,7 +13,10 @@ class MultaTest {
 
     @BeforeEach
     void setUp() {
-        multa = new Multa(10L, "ATRASO", "Devolução em atraso", 45.0, "2026-01-15");
+        multa = Multa.builder()
+                .idContrato(10L).tipo("ATRASO").descricao("Devolução em atraso")
+                .valor(45.0).dataCriacao("2026-01-15")
+                .build();
     }
 
     @Test
@@ -43,5 +46,17 @@ class MultaTest {
     @DisplayName("deve nascer sem ID antes da persistência")
     void deveNascerSemId() {
         assertNull(multa.getId());
+    }
+    
+    @Test
+    @DisplayName("Builder: sem contrato, o build() recusa")
+    void builderExigeContrato() {
+        Multa.Builder semContrato = Multa.builder()
+                .tipo("ATRASO")
+                .descricao("Devolução em atraso")
+                .valor(45.0)
+                .dataCriacao("2026-01-15");
+
+        assertThrows(IllegalStateException.class, semContrato::build);
     }
 }
