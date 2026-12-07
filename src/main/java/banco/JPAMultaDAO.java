@@ -7,7 +7,7 @@ import jakarta.persistence.*;
 
 public class JPAMultaDAO extends JPABaseDAO<Multa> implements IMultaRepositorio{
 
-	protected JPAMultaDAO() {
+	public JPAMultaDAO() {
 		super(Multa.class);
 	}
 

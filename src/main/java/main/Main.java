@@ -29,7 +29,7 @@ import banco.JPAUsuarioDAO;
 import banco.JPAContratoDAO;
 import banco.JPAItemDAO;
 
-import repositories.MultaRepositorio;
+import banco.JPAMultaDAO;
 
 public class Main extends Application {
 
@@ -55,7 +55,7 @@ public class Main extends Application {
         JPAFornecedorDAO fornecedores = new JPAFornecedorDAO();
         JPAItemDAO itens = new JPAItemDAO();
         JPAContratoDAO contratos = new JPAContratoDAO();
-        MultaRepositorio multas = new MultaRepositorio();
+        JPAMultaDAO multas = new JPAMultaDAO();
 
         IGerenciamentoContratos gContratos =
                 new GerenciamentoContratos(contratos);
