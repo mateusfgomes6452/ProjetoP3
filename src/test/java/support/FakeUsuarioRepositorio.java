@@ -64,8 +64,11 @@ public class FakeUsuarioRepositorio implements IUsuarioRepositorio {
 
     @Override
     public Usuario buscarPorEmail(String email) {
+        if (email == null) {
+            return null;
+        }
         for (Usuario usuario : usuarios) {
-            if (usuario.getEmail().equals(email)) {
+            if (email.equalsIgnoreCase(usuario.getEmail())) {
                 return usuario;
             }
         }
