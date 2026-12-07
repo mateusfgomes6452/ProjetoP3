@@ -3,7 +3,6 @@ package entidades;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -27,17 +26,22 @@ class MultaTest {
     @DisplayName("pagar deve marcar a multa como paga")
     void pagarDeveMarcarComoPaga() {
         multa.pagar();
-
         assertTrue(multa.isPaga());
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("deve manter os dados informados na criação")
     void deveManterDadosDeConstrucao() {
-        assertEquals(1, multa.getId());
-        assertEquals(10, multa.getIdContrato());
+        assertEquals(10L, multa.getIdContrato());
         assertEquals("ATRASO", multa.getTipo());
+        assertEquals("Devolução em atraso", multa.getDescricao());
         assertEquals(45.0, multa.getValor(), 0.0001);
+        assertEquals("2026-01-15", multa.getDataCriacao());
+    }
+
+    @Test
+    @DisplayName("deve nascer sem ID antes da persistência")
+    void deveNascerSemId() {
+        assertNull(multa.getId());
     }
 }
