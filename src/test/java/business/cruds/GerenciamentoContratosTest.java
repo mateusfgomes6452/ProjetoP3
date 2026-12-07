@@ -579,4 +579,31 @@ class GerenciamentoContratosTest {
         assertEquals(1, repositorio.getChamadasSalvar());
         }
 
+        @Test
+        @DisplayName("não deve cadastrar contrato para item desativado")
+        void naoDeveCadastrarContratoComItemDesativado() {
+
+        item.desativar();
+
+        assertFalse(
+                gerenciamentoContratos.cadastrarContrato(
+                        novoContrato()));
+
+        assertTrue(
+                gerenciamentoContratos.listarContratos().isEmpty());
+        }
+
+        @Test
+        @DisplayName("não deve cadastrar contrato para item em manutenção")
+        void naoDeveCadastrarContratoComItemEmManutencao() {
+
+        item.enviarParaManutencao();
+
+        assertFalse(
+                gerenciamentoContratos.cadastrarContrato(
+                        novoContrato()));
+
+        assertTrue(
+                gerenciamentoContratos.listarContratos().isEmpty());
+        }
 }
