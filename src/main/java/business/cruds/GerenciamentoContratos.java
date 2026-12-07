@@ -49,7 +49,7 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
 
         ContratoAluguel contrato = repositorio.buscarPorId(id);
 
-        if (contrato == null) {
+        if (contrato == null || !contrato.estaAtivo()) {
             return false;
         }
 
@@ -92,7 +92,7 @@ public class GerenciamentoContratos implements IGerenciamentoContratos {
 
         ContratoAluguel contrato = repositorio.buscarPorId(id);
 
-        if (contrato == null) {
+        if (contrato == null || !contrato.estaAtivo()) {
             return false;
         }
 
