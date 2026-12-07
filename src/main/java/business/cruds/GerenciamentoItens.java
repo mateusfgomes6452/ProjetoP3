@@ -1,7 +1,8 @@
+
 package business.cruds;
 
 import java.util.List;
-import java.util.Objects;
+
 import business.interfaces.IGerenciamentoItens;
 import entidades.Item;
 import repositories.IItemRepositorio;
@@ -16,7 +17,9 @@ public class GerenciamentoItens implements IGerenciamentoItens {
 
     @Override
     public boolean cadastrarItem(Item item) {
-        if (repositorio.buscarPorId(item.getId()) != null) {
+
+        if (item.getId() != null
+                && repositorio.buscarPorId(item.getId()) != null) {
             return false;
         }
 
@@ -37,16 +40,18 @@ public class GerenciamentoItens implements IGerenciamentoItens {
 
     @Override
     public boolean atualizarItem(Item itemNovo) {
-        List<Item> items = repositorio.listarTodos();
-        
-        for (int i = 0; i < items.size(); i++){
-            if (Objects.equals(items.get(i).getId(), itemNovo.getId())){
-                items.set(i, itemNovo);
-                repositorio.atualizar(itemNovo);
-                return true;
-            }
+
+        if (itemNovo == null || itemNovo.getId() == null) {
+            return false;
         }
-        return false;
+
+        if (repositorio.buscarPorId(itemNovo.getId()) == null) {
+            return false;
+        }
+
+        repositorio.atualizar(itemNovo);
+
+        return true;
     }
 
     @Override
@@ -54,7 +59,9 @@ public class GerenciamentoItens implements IGerenciamentoItens {
 
         Item item = repositorio.buscarPorId(id);
 
-        if (item == null || !item.isAtivo() || item.estaAlugado()) {
+        if (item == null
+                || !item.isAtivo()
+                || item.estaAlugado()) {
             return false;
         }
 
