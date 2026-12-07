@@ -2,6 +2,7 @@ package support;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import entidades.Multa;
 import repositories.IMultaRepositorio;
@@ -62,8 +63,17 @@ public class FakeMultaRepositorio implements IMultaRepositorio {
     }
 
 	@Override
-	public void atualizar(Multa multa) {
-		// TODO Auto-generated method stub
-		
-	}
+    public void atualizar(Multa multa) {
+        if (multa.getId() == null) {
+            return;
+        }
+
+        for (int i = 0; i < multas.size(); i++) {
+            if (Objects.equals(multas.get(i).getId(), multa.getId())) {
+                multas.set(i, multa);
+                chamadasSalvar++;
+                return;
+            }
+        }
+}
 }
