@@ -51,15 +51,16 @@ public class GerenciamentoItens implements IGerenciamentoItens {
 
     @Override
     public boolean excluirItem(Long id) {
+
         Item item = repositorio.buscarPorId(id);
 
-        if (item == null || item.getStatus().equals("ALUGADO")) {
+        if (item == null || !item.isAtivo() || item.estaAlugado()) {
             return false;
         }
 
         item.desativar();
 
-        repositorio.remover(id);
+        repositorio.atualizar(item);
 
         return true;
     }
