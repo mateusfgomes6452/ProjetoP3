@@ -3,18 +3,21 @@ package business.cruds;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import business.interfaces.IGerenciamentoContratos;
 import entidades.Administrador;
+import entidades.Categoria;
 import entidades.Cliente;
+import entidades.ContratoAluguel;
+import entidades.Fornecedor;
+import entidades.Item;
 import entidades.Usuario;
 import support.FakeContratoRepositorio;
 import support.FakeUsuarioRepositorio;
+import support.IdsDeTeste;
 
 @DisplayName("GerenciamentoUsuarios")
 class GerenciamentoUsuariosTest {
@@ -37,36 +40,35 @@ class GerenciamentoUsuariosTest {
     @Test
     @DisplayName("cadastrarUsuario deve cadastrar um usuário novo")
     void deveCadastrarUsuarioNovo() {
-        boolean resultado = gerenciamentoUsuarios.cadastrarUsuario(novoCliente("maria@email.com", "111.111.111-11"));
-
-        assertTrue(resultado);
+        Cliente cliente = novoCliente("maria@email.com", "111.111.111-11");
+        assertNull(cliente.getId());
+        assertTrue(gerenciamentoUsuarios.cadastrarUsuario(cliente));
+        assertNotNull(cliente.getId());
+        assertSame(cliente, gerenciamentoUsuarios.buscarUsuario(cliente.getId()));
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
     @DisplayName("cadastrarUsuario deve rejeitar quando já existe usuário com o mesmo id")
     void deveRejeitarUsuarioComIdDuplicado() {
-        gerenciamentoUsuarios.cadastrarUsuario(novoCliente("maria@email.com", "111.111.111-11"));
-
-        boolean resultado = gerenciamentoUsuarios.cadastrarUsuario(novoCliente("outra@email.com", "222.222.222-22"));
-
-        assertFalse(resultado);
+        Cliente primeiro = novoCliente("maria@email.com", "111.111.111-11");
+        gerenciamentoUsuarios.cadastrarUsuario(primeiro);
+        Cliente segundo = novoCliente("outra@email.com", "222.222.222-22");
+        segundo.setId(primeiro.getId());
+        assertFalse(gerenciamentoUsuarios.cadastrarUsuario(segundo));
+        assertEquals(1, gerenciamentoUsuarios.listarUsuarios().size());
     }
-    
+
     @ParameterizedTest(name = "rejeita usuário com {0}")
     @CsvSource({
-        "mesmo CPF,    maria@email.com, 111.111.111-11, outra@email.com, 111.111.111-11",
-        "mesmo e-mail, maria@email.com, 111.111.111-11, maria@email.com, 222.222.222-22"
+        "mesmo CPF, maria@email.com, 111.111.111-11, outra@email.com, 111.111.111-11",
+        "mesmo e-mail, maria@email.com, 111.111.111-11, maria@email.com, 222.222.222-22",
+        "mesmo e-mail em maiúsculas, maria@email.com, 111.111.111-11, MARIA@EMAIL.COM, 222.222.222-22"
     })
-    
     @DisplayName("cadastrarUsuario deve rejeitar usuário duplicado")
     void deveRejeitarUsuarioDuplicado(String motivo, String email1, String cpf1,
                                       String email2, String cpf2) {
         gerenciamentoUsuarios.cadastrarUsuario(novoCliente(email1, cpf1));
-
-        boolean resultado = gerenciamentoUsuarios.cadastrarUsuario(novoCliente(email2, cpf2));
-
-        assertFalse(resultado);
+        assertFalse(gerenciamentoUsuarios.cadastrarUsuario(novoCliente(email2, cpf2)));
     }
 
     @Test
@@ -76,18 +78,16 @@ class GerenciamentoUsuariosTest {
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
-    @DisplayName("atualizarUsuario deve atualizar nome, e-mail e senha do usuário existente")
+    @DisplayName("atualizarUsuario deve atualizar nome, e-mail e senha")
     void deveAtualizarDadosDoUsuario() {
-        gerenciamentoUsuarios.cadastrarUsuario(novoCliente("maria@email.com", "111.111.111-11"));
-
-        boolean resultado = gerenciamentoUsuarios.atualizarUsuario(1L,"Maria Souza", "maria.souza@email.com", "novaSenha");
-        Usuario usuario = gerenciamentoUsuarios.buscarUsuario(1L);
-
-        assertTrue(resultado);
+        Cliente cliente = novoCliente("maria@email.com", "111.111.111-11");
+        gerenciamentoUsuarios.cadastrarUsuario(cliente);
+        assertTrue(gerenciamentoUsuarios.atualizarUsuario(cliente.getId(), "Maria Souza", "maria.souza@email.com", "novaSenha"));
+        Usuario usuario = gerenciamentoUsuarios.buscarUsuario(cliente.getId());
         assertEquals("Maria Souza", usuario.getNome());
         assertEquals("maria.souza@email.com", usuario.getEmail());
         assertEquals("novaSenha", usuario.getSenha());
+        assertEquals(1, repositorio.getChamadasSalvar());
     }
 
     @Test
@@ -97,47 +97,54 @@ class GerenciamentoUsuariosTest {
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
-    @DisplayName("desativaUsuario deve desativar o usuário quando ele não possui multa pendente")
+    @DisplayName("desativaUsuario deve desativar usuário sem multa pendente")
     void deveDesativarUsuarioSemMultaPendente() {
-        gerenciamentoUsuarios.cadastrarUsuario(novoCliente("maria@email.com", "111.111.111-11"));
-
-        boolean resultado = gerenciamentoUsuarios.desativaUsuario(1L);
-
-        assertTrue(resultado);
-        assertFalse(gerenciamentoUsuarios.buscarUsuario(1L).isAtivo());
+        Cliente cliente = novoCliente("maria@email.com", "111.111.111-11");
+        gerenciamentoUsuarios.cadastrarUsuario(cliente);
+        assertTrue(gerenciamentoUsuarios.desativaUsuario(cliente.getId()));
+        assertFalse(gerenciamentoUsuarios.buscarUsuario(cliente.getId()).isAtivo());
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
-    @DisplayName("desativaUsuario não deve desativar o usuário quando ele possui multa pendente")
+    @DisplayName("desativaUsuario deve rejeitar usuário com multa pendente")
     void naoDeveDesativarUsuarioComMultaPendente() {
         Cliente cliente = novoCliente("maria@email.com", "111.111.111-11");
         gerenciamentoUsuarios.cadastrarUsuario(cliente);
-
-        IGerenciamentoContratos contratosComMulta = new GerenciamentoContratosComMultaPendenteFalsa();
-        GerenciamentoUsuarios gerenciamentoComMulta =
-                new GerenciamentoUsuarios(repositorio, contratosComMulta);
-
-        boolean resultado = gerenciamentoComMulta.desativaUsuario(1L);
-
-        assertFalse(resultado, "Usuário com multa pendente não deveria poder ser desativado");
-        assertTrue(gerenciamentoUsuarios.buscarUsuario(1L).isAtivo());
+        Categoria categoria = new Categoria(new Categoria.Infos("Ferramentas", "Descrição"));
+        Fornecedor fornecedor = new Fornecedor(new Fornecedor.Infos("XPTO", "00.000.000/0001-00", "contato@xpto.com", "8199999999"));
+        Item item = new Item(new Item.Infos("Furadeira", "Descrição", "BOM"),
+                new Item.ValoresItem(20.0, 500.0), categoria, fornecedor);
+        IdsDeTeste.atribuir(item, 1L);
+        ContratoAluguel contrato = new ContratoAluguel(cliente, item,
+                new ContratoAluguel.Datas("2026-01-01", "2026-01-10"), 100.0);
+        assertTrue(gerenciamentoContratos.cadastrarContrato(contrato));
+        contrato.setDataDevolucaoReal("2026-01-15");
+        contrato.setValorMulta(50.0);
+        contrato.setMultaPaga(false);
+        assertTrue(gerenciamentoContratos.finalizarContrato(contrato));
+        assertFalse(gerenciamentoUsuarios.desativaUsuario(cliente.getId()));
+        assertTrue(gerenciamentoUsuarios.buscarUsuario(cliente.getId()).isAtivo());
+        assertEquals(0, repositorio.getChamadasSalvar());
     }
 
     @Test
-    @DisplayName("realizarLogin deve autenticar quando e-mail e senha estão corretos")
+    @DisplayName("realizarLogin deve autenticar credenciais corretas")
     void deveAutenticarComCredenciaisCorretas() {
         gerenciamentoUsuarios.cadastrarUsuario(novoCliente("maria@email.com", "111.111.111-11"));
-
         Usuario usuario = gerenciamentoUsuarios.realizarLogin("maria@email.com", "senha123");
-
         assertNotNull(usuario);
         assertEquals("CLIENTE", usuario.getTipo());
     }
 
     @Test
-    @DisplayName("realizarLogin deve negar acesso quando o e-mail não está cadastrado")
+    @DisplayName("realizarLogin deve ignorar maiúsculas e minúsculas no e-mail")
+    void deveAutenticarEmailSemDiferenciarMaiusculas() {
+        gerenciamentoUsuarios.cadastrarUsuario(novoCliente("maria@email.com", "111.111.111-11"));
+        assertNotNull(gerenciamentoUsuarios.realizarLogin("MARIA@EMAIL.COM", "senha123"));
+    }
+
+    @Test
+    @DisplayName("realizarLogin deve negar acesso quando o e-mail não existe")
     void deveNegarAcessoEmailInexistente() {
         assertNull(gerenciamentoUsuarios.realizarLogin("naoexiste@email.com", "qualquer"));
     }
@@ -146,63 +153,38 @@ class GerenciamentoUsuariosTest {
     @DisplayName("realizarLogin deve negar acesso quando a senha está incorreta")
     void deveNegarAcessoSenhaIncorreta() {
         gerenciamentoUsuarios.cadastrarUsuario(novoCliente("maria@email.com", "111.111.111-11"));
-
         assertNull(gerenciamentoUsuarios.realizarLogin("maria@email.com", "senhaErrada"));
     }
 
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
-    @DisplayName("realizarLogin deve negar acesso quando o usuário está inativo, mesmo com credenciais corretas")
+    @DisplayName("realizarLogin deve negar acesso ao usuário inativo")
     void deveNegarAcessoUsuarioInativo() {
-        gerenciamentoUsuarios.cadastrarUsuario(novoCliente("maria@email.com", "111.111.111-11"));
-        gerenciamentoUsuarios.desativaUsuario(1L);
-
+        Cliente cliente = novoCliente("maria@email.com", "111.111.111-11");
+        gerenciamentoUsuarios.cadastrarUsuario(cliente);
+        gerenciamentoUsuarios.desativaUsuario(cliente.getId());
         assertNull(gerenciamentoUsuarios.realizarLogin("maria@email.com", "senha123"));
     }
 
     @Test
-    @DisplayName("realizarLogin deve reconhecer corretamente o tipo de usuário administrador")
+    @DisplayName("realizarLogin deve reconhecer usuário administrador")
     void deveAutenticarAdministrador() {
         Administrador admin = new Administrador(new Administrador.Infos("Jackson", "admin@loja.com", "000.000.000-00", "admin123"));
         gerenciamentoUsuarios.cadastrarUsuario(admin);
-
         Usuario usuario = gerenciamentoUsuarios.realizarLogin("admin@loja.com", "admin123");
-
         assertNotNull(usuario);
         assertEquals("ADMINISTRADOR", usuario.getTipo());
     }
 
-   
-    private static class GerenciamentoContratosComMultaPendenteFalsa implements IGerenciamentoContratos {
-
-        @Override
-        public boolean cadastrarContrato(entidades.ContratoAluguel contrato) { return false; }
-
-        @Override
-        public entidades.ContratoAluguel buscarContrato(Long id) { return null; }
-
-        @Override
-        public java.util.List<entidades.ContratoAluguel> listarContratos() { return java.util.List.of(); }
-
-        @Override
-        public boolean finalizarContrato(Long id) { return false; }
-
-        @Override
-        public boolean finalizarContrato(entidades.ContratoAluguel contrato) { return false; }
-
-        @Override
-        public boolean cancelarContrato(Long id) { return false; }
-
-        @Override
-        public boolean quitarMultaContrato(Long idContrato) { return false; }
-
-        @Override
-        public boolean clientePossuiMultaPendente(Long idCliente) { return true; }
-
-        @Override
-        public boolean clientePossuiHistorico(Long idCliente) { return true; }
-
-        @Override
-        public double calcularMulta(long diasAtraso, double taxaDiaria) { return 0; }
+    @Test
+    @DisplayName("fake deve substituir usuário com o mesmo ID")
+    void deveAtualizarUsuarioPorIdNoFake() {
+        Cliente original = novoCliente("maria@email.com", "111.111.111-11");
+        original.setId(1000L);
+        repositorio.adicionar(original);
+        Cliente atualizado = novoCliente("novo@email.com", "111.111.111-11");
+        atualizado.setId(Long.valueOf("1000"));
+        repositorio.atualizar(atualizado);
+        assertSame(atualizado, repositorio.buscarPorId(1000L));
+        assertEquals(1, repositorio.getChamadasSalvar());
     }
 }
