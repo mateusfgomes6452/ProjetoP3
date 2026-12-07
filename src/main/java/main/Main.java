@@ -41,7 +41,7 @@ public class Main extends Application {
         criarSistema();
 
         Parent raiz = FXMLLoader.load(
-                getClass().getResource("/fxml/Login.fxml"));
+                getClass().getResource("/fxml/geral/Login.fxml"));
 
         palco.setTitle("Loja que Aluga de Tudo");
         palco.setScene(new Scene(raiz));

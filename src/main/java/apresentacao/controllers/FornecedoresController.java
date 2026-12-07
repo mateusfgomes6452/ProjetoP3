@@ -8,17 +8,18 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TextField;
 import javafx.beans.property.ReadOnlyObjectWrapper;
+import apresentacao.util.Formatador;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
 public class FornecedoresController extends BaseControllers<Fornecedor> {
-
-    private static final Pattern FORMATO_CNPJ = Pattern.compile("[A-Z0-9]{2}\\.[A-Z0-9]{3}\\.[A-Z0-9]{3}/[A-Z0-9]{4}-[A-Z0-9]{2}");
-    private static final Pattern CELULAR = Pattern.compile("\\(\\d{2}\\) 9 \\d{4}-\\d{4}");
-    private static final Pattern FIXO = Pattern.compile("\\(\\d{2}\\) \\d{4}-\\d{4}");
-
+	
+	private static final Pattern FORMATO_CNPJ = Pattern.compile("[A-Z0-9]{2}\\.[A-Z0-9]{3}\\.[A-Z0-9]{3}/[A-Z0-9]{4}-[A-Z0-9]{2}");
+    private static final Pattern FORMATO_TELEFONE = Pattern.compile("\\(\\d{2}\\) 9 \\d{4}-\\d{4}");
+    private static final Pattern FORMATO_TELEFONE_FIXO = Pattern.compile("\\(\\d{2}\\) \\d{4}-\\d{4}");
+    
     @FXML private TableColumn<Fornecedor, Long> colId;
     @FXML private TableColumn<Fornecedor, String> colRazao;
     @FXML private TableColumn<Fornecedor, String> colCnpj;
@@ -38,6 +39,9 @@ public class FornecedoresController extends BaseControllers<Fornecedor> {
         colEmail.setCellValueFactory(x -> new ReadOnlyStringWrapper(x.getValue().getEmail()));
         colTelefone.setCellValueFactory(x -> new ReadOnlyStringWrapper(x.getValue().getTelefone()));
         colStatus.setCellValueFactory(x -> new ReadOnlyStringWrapper(x.getValue().isAtivo() ? "Ativo" : "Inativo"));
+        
+        Formatador.aplicar(cnpj, Formatador.CNPJ);
+        Formatador.aplicarTelefone(telefone);
         iniciarBase();
     }
 
@@ -114,7 +118,7 @@ public class FornecedoresController extends BaseControllers<Fornecedor> {
     private void validarContato(String mail, String phone) {
         if (!mail.toLowerCase(Locale.ROOT).endsWith("@loja.com"))
             throw new IllegalArgumentException("O sistema atual exige e-mail @loja.com.");
-        if (!(CELULAR.matcher(phone).matches() || FIXO.matcher(phone).matches()))
+        if (!(FORMATO_TELEFONE.matcher(phone).matches() || FORMATO_TELEFONE_FIXO.matcher(phone).matches()))
             throw new IllegalArgumentException("Telefone: use (81) 9 9999-9999 ou (81) 9999-9999.");
     }
 }
