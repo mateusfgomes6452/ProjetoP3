@@ -1,4 +1,4 @@
-package banco;
+package banco.cruds;
 
 import java.util.HashMap;
 import java.util.Map;

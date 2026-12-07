@@ -2,6 +2,7 @@ package apresentacao.controllers;
 
 import apresentacao.navegacao.Navegacao;
 import apresentacao.util.Formatador;
+import apresentacao.util.Validador;
 import entidades.Administrador;
 import entidades.Cliente;
 import entidades.ContratoAluguel;
@@ -410,40 +411,15 @@ public final class MultasController implements Navegacao.ControladorComSessao {
     }
 
     private Long inteiroPositivo(String texto, String campo) {
-        try {
-            Long numero = Long.parseLong(texto == null ? "" : texto.strip());
-            if (numero > 0) {
-                return numero;
-            }
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(campo + " deve ser um inteiro positivo.", e);
-        }
-        throw new IllegalArgumentException(campo + " deve ser maior que zero.");
+        return Validador.inteiroPositivo(texto, campo);
     }
 
     private double valorPositivo(String texto) {
-        try {
-            double valor = Double.parseDouble(
-                    texto == null ? "" : texto.strip().replace(',', '.'));
-            if (Double.isFinite(valor) && valor > 0) {
-                return valor;
-            }
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Valor numérico inválido (ex.: 45,90).", e);
-        }
-        throw new IllegalArgumentException("O valor da multa deve ser positivo.");
+        return Validador.valorMonetario(texto, "Valor da multa");
     }
 
     private String textoObrigatorio(String entrada, String campo) {
-        if (entrada == null || entrada.isBlank()) {
-            throw new IllegalArgumentException(campo + " é obrigatória.");
-        }
-        String texto = entrada.strip();
-        if (texto.contains(";") || texto.contains("\n") || texto.contains("\r")) {
-            throw new IllegalArgumentException(
-                    campo + " não pode conter ponto e vírgula ou quebra de linha (CSV).");
-        }
-        return texto;
+        return Validador.texto(entrada, campo, Validador.TAMANHO_MAXIMO_DESCRICAO);
     }
 
     

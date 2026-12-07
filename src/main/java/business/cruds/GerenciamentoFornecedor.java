@@ -2,15 +2,15 @@ package business.cruds;
 
 import java.util.List;
 
+import banco.interfaces.IFornecedorDAO;
 import business.interfaces.IGerenciamentoFornecedor;
 import entidades.Fornecedor;
-import repositories.IFornecedorRepositorio;
 
 public class GerenciamentoFornecedor implements IGerenciamentoFornecedor {
 
-    private final IFornecedorRepositorio repositorio;
+    private final IFornecedorDAO repositorio;
 
-    public GerenciamentoFornecedor(IFornecedorRepositorio repositorio) {
+    public GerenciamentoFornecedor(IFornecedorDAO repositorio) {
         this.repositorio = repositorio;
     }
 

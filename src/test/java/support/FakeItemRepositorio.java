@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import banco.interfaces.IItemDAO;
 import entidades.Item;
-import repositories.IItemRepositorio;
 
-public class FakeItemRepositorio implements IItemRepositorio {
+public class FakeItemRepositorio implements IItemDAO {
 
     private final List<Item> itens = new ArrayList<>();
     private long proximoId = 1L;

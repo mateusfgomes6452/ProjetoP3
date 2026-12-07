@@ -3,15 +3,15 @@ package business.cruds;
 
 import java.util.List;
 
+import banco.interfaces.IItemDAO;
 import business.interfaces.IGerenciamentoItens;
 import entidades.Item;
-import repositories.IItemRepositorio;
 
 public class GerenciamentoItens implements IGerenciamentoItens {
 
-    private final IItemRepositorio repositorio;
+    private final IItemDAO repositorio;
 
-    public GerenciamentoItens(IItemRepositorio repositorio) {
+    public GerenciamentoItens(IItemDAO repositorio) {
         this.repositorio = repositorio;
     }
 

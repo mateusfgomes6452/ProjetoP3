@@ -2,15 +2,15 @@ package business.cruds;
 
 import java.util.List;
 
+import banco.interfaces.ICategoriaDAO;
 import business.interfaces.IGerenciamentoCategoria;
 import entidades.Categoria;
-import repositories.ICategoriaRepositorio;
 
 public class GerenciamentoCategoria implements IGerenciamentoCategoria {
 
-    private final ICategoriaRepositorio repositorio;
+    private final ICategoriaDAO repositorio;
 
-    public GerenciamentoCategoria(ICategoriaRepositorio repositorio) {
+    public GerenciamentoCategoria(ICategoriaDAO repositorio) {
         this.repositorio = repositorio;
     }
 

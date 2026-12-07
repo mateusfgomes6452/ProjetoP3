@@ -1,4 +1,4 @@
-package banco;
+package banco.cruds;
 
 import java.util.List;
 import java.util.function.Consumer;

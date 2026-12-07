@@ -1,10 +1,10 @@
-package repositories;
+package banco.interfaces;
 
 import java.util.List;
 
 import entidades.Item;
 
-public interface IItemRepositorio {
+public interface IItemDAO {
 
     public abstract void adicionar(Item item);
 

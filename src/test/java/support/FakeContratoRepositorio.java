@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import banco.interfaces.IContratoDAO;
 import entidades.ContratoAluguel;
-import repositories.IContratoRepositorio;
 
-public class FakeContratoRepositorio implements IContratoRepositorio {
+public class FakeContratoRepositorio implements IContratoDAO {
 
     private final List<ContratoAluguel> contratos = new ArrayList<>();
 

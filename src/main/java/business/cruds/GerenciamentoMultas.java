@@ -3,15 +3,15 @@ package business.cruds;
 
 import java.util.List;
 
+import banco.interfaces.IMultaDAO;
 import business.interfaces.IGerenciamentoMultas;
 import entidades.Multa;
-import repositories.IMultaRepositorio;
 
 public class GerenciamentoMultas implements IGerenciamentoMultas {
 
-    private final IMultaRepositorio repositorio;
+    private final IMultaDAO repositorio;
 
-    public GerenciamentoMultas(IMultaRepositorio repositorio) {
+    public GerenciamentoMultas(IMultaDAO repositorio) {
         this.repositorio = repositorio;
     }
 

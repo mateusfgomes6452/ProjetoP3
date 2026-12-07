@@ -1,9 +1,9 @@
-package repositories;
+package banco.interfaces;
 
 import java.util.List;
 import entidades.Multa;
 
-public interface IMultaRepositorio {
+public interface IMultaDAO {
 
     public abstract void adicionar(Multa multa);
 
