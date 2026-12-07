@@ -30,6 +30,71 @@ public class Multa {
     
     protected Multa() {}
 
+    private Multa(Builder b) {
+    	this.idContrato = b.idContrato;
+    	this.tipo = b.tipo;
+    	this.descricao = b.descricao;
+    	this.valor = b.valor;
+    	this.paga = false;
+    	this.dataCriacao = b.dataCriacao;
+    }
+    
+    public static Builder builder() {
+    	return new Builder();
+    }
+    
+    public static final class Builder{
+    	private Long idContrato;
+    	private String tipo;
+    	private String descricao;
+    	private double valor;
+    	private String dataCriacao;
+    	
+    	private Builder() {}
+    	
+    	public Builder idContrato(Long idContrato) {
+    		this.idContrato = idContrato;
+    		return this;
+    	}
+    	
+    	public Builder tipo(String tipo) {
+    		this.tipo = tipo;
+    		return this;
+    	}
+    	
+    	public Builder descricao(String descricao) {
+    		this.descricao = descricao;
+    		return this;
+    	}
+    	
+    	public Builder valor(double valor) {
+            this.valor = valor;
+            return this;
+        }
+
+        public Builder dataCriacao(String dataCriacao) {
+            this.dataCriacao = dataCriacao;
+            return this;
+        }
+        
+        public Multa build() {
+            if (idContrato == null) {
+                throw new IllegalStateException("O contrato da multa é obrigatório.");
+            }
+            obrigatorio(tipo, "tipo");
+            obrigatorio(descricao, "descrição");
+            obrigatorio(dataCriacao, "data de criação");
+            return new Multa(this);
+        }
+        private static void obrigatorio(String valor, String campo) {
+            if (valor == null || valor.isBlank()) {
+                throw new IllegalStateException("O campo " + campo + " do item é obrigatório.");
+            }
+        }
+}
+    
+    
+    /*
     public Multa(Long idContrato, String tipo, String descricao, double valor, String dataCriacao) {
     	this.idContrato = idContrato;
         this.tipo = tipo;
@@ -38,6 +103,7 @@ public class Multa {
         this.paga = false;
         this.dataCriacao = dataCriacao;
     }
+    */
 
     public Long getId() {
         return id;

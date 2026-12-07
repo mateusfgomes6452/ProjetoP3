@@ -30,7 +30,13 @@ public class MultaRepositorio implements IMultaRepositorio {
                 boolean paga = Boolean.parseBoolean(campos[5].trim());
                 String dataCriacao = campos[6].trim();
 
-                Multa multa = new Multa(idContrato, tipo, descricao, valor, dataCriacao);
+                Multa multa = Multa.builder()
+                        .idContrato(idContrato)
+                        .tipo(tipo)
+                        .descricao(descricao)
+                        .valor(valor)
+                        .dataCriacao(dataCriacao)
+                        .build();
 
                 multa.setPaga(paga);
 
