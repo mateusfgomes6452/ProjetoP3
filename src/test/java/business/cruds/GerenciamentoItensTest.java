@@ -87,23 +87,44 @@ class GerenciamentoItensTest {
         assertFalse(resultado);
     }
 
+    
     @Test
-    @Disabled("desativado enquanto não foi criado o bd")
-    @DisplayName("atualizarItem deve atualizar todos os campos do item existente")
+    @DisplayName("atualizarItem deve atualizar os campos do item existente")
     void deveAtualizarCamposDoItem() {
-        gerenciamentoItens.cadastrarItem(novoItem());
 
-        Item itemNovo = new Item(new Item.Infos("Serra Elétrica", "Serra circular", "OTIMO"), new Item.ValoresItem(35.0, 800.0), categoria, fornecedor);
-        boolean resultado = gerenciamentoItens.atualizarItem(itemNovo);
+        Item itemOriginal = novoItem();
 
-        Item atualizado = gerenciamentoItens.buscarItem((1L));
+        IdsDeTeste.atribuir(itemOriginal, 1L);
+
+        gerenciamentoItens.cadastrarItem(itemOriginal);
+
+        Item itemNovo = new Item(
+                new Item.Infos(
+                        "Serra Elétrica",
+                        "Serra circular",
+                        "OTIMO"),
+                new Item.ValoresItem(35.0, 800.0),
+                categoria,
+                fornecedor);
+
+        IdsDeTeste.atribuir(itemNovo, itemOriginal.getId());
+
+        boolean resultado =
+                gerenciamentoItens.atualizarItem(itemNovo);
+
+        Item atualizado =
+                gerenciamentoItens.buscarItem(itemOriginal.getId());
 
         assertTrue(resultado);
+        assertNotNull(atualizado);
+
         assertEquals("Serra Elétrica", atualizado.getNome());
         assertEquals("Serra circular", atualizado.getDescricao());
         assertEquals(35.0, atualizado.getTaxaDiaria(), 0.0001);
         assertEquals("OTIMO", atualizado.getEstadoConservacao());
         assertEquals(800.0, atualizado.getValorReposicao(), 0.0001);
+
+        assertEquals(1, repositorio.getChamadasSalvar());
     }
 
     @Test
@@ -181,5 +202,27 @@ class GerenciamentoItensTest {
                 gerenciamentoItens.excluirItem(item.getId()));
 
         assertEquals(1, repositorio.getChamadasSalvar());
+    }
+
+    @Test
+    @DisplayName("atualizarItem deve rejeitar item nulo")
+    void naoDeveAtualizarItemNulo() {
+
+        assertFalse(gerenciamentoItens.atualizarItem(null));
+
+        assertEquals(0, repositorio.getChamadasSalvar());
+    }
+
+    @Test
+    @DisplayName("atualizarItem deve rejeitar ID inexistente")
+    void naoDeveAtualizarItemComIdInexistente() {
+
+        Item item = novoItem();
+
+        IdsDeTeste.atribuir(item, 999L);
+
+        assertFalse(gerenciamentoItens.atualizarItem(item));
+
+        assertEquals(0, repositorio.getChamadasSalvar());
     }
 }
