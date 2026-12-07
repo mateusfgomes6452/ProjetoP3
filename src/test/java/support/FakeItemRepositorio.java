@@ -7,14 +7,19 @@ import java.util.Objects;
 import entidades.Item;
 import repositories.IItemRepositorio;
 
-
 public class FakeItemRepositorio implements IItemRepositorio {
 
     private final List<Item> itens = new ArrayList<>();
+    private long proximoId = 1L;
     private int chamadasSalvar = 0;
 
     @Override
     public void adicionar(Item item) {
+        if (item.getId() == null) {
+            IdsDeTeste.atribuir(item, proximoId++);
+        } else {
+            proximoId = Math.max(proximoId, item.getId() + 1);
+        }
         itens.add(item);
     }
 
@@ -46,12 +51,11 @@ public class FakeItemRepositorio implements IItemRepositorio {
         return chamadasSalvar;
     }
 
-	@Override
+    @Override
     public void atualizar(Item item) {
         if (item.getId() == null) {
             return;
         }
-
         for (int i = 0; i < itens.size(); i++) {
             if (Objects.equals(itens.get(i).getId(), item.getId())) {
                 itens.set(i, item);
