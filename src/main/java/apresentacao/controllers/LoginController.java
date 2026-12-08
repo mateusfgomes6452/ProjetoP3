@@ -82,9 +82,12 @@ public class LoginController {
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
         alerta.setTitle("Cadastro");
         alerta.setHeaderText("Deseja acessar a plataforma? Fale com a nossa loja");
-        alerta.setContentText("Para criar sua conta, entre em contato:\n\n"
-                + "Telefone: (81) 9 9999-9999\n"
-                + "E-mail: contato@loja.com\n");
+        alerta.setContentText("""
+                Para criar sua conta, entre em contato:
+
+                Telefone: (81) 9 9999-9999
+                E-mail: contato@loja.com
+                """);
         alerta.showAndWait();
     }
 }

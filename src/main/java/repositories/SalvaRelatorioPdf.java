@@ -26,7 +26,8 @@ import repositories.pdf.OpenPdfAdapter;
  * Em caso de falha lança exceção de runtime, para a tela poder avisar o usuário.
  */
 public class SalvaRelatorioPdf {
- 
+	
+	private static final String RETIRADA = "Retirada";
     private static final String PASTA = "relatorios";
     private static final ZoneId FUSO = ZoneId.of("America/Recife");
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
@@ -60,7 +61,7 @@ public class SalvaRelatorioPdf {
         resumo.add(new String[] { "Itens disponíveis", String.valueOf(ordenados.size()) });
         resumo.add(new String[] { "Taxa média por dia", moeda(media) });
  
-        gerar("itens_disponiveis.pdf", "Relatório de itens disponíveis", null,
+        gerar(new InfosIniciais("itens_disponiveis.pdf", "Relatório de itens disponíveis", null),
                 new String[] { "Categoria", "Nº", "Item", "Taxa por dia" },
                 new float[] { 30, 10, 38, 22 },
                 new boolean[] { false, false, false, true },
@@ -91,8 +92,8 @@ public class SalvaRelatorioPdf {
         resumo.add(new String[] { "Total em aluguéis", moeda(totalAlugueis) });
         resumo.add(new String[] { "Total em multas", moeda(totalMultas) });
  
-        gerar("historico_cliente.pdf", "Histórico de aluguéis do cliente", "Cliente: " + cliente,
-                new String[] { "Nº", "Item", "Retirada", "Devolução prevista", "Status", "Valor", "Multa" },
+        gerar(new InfosIniciais("historico_cliente.pdf", "Histórico de aluguéis do cliente", "Cliente: " + cliente),
+                new String[] { "Nº", "Item", RETIRADA, "Devolução prevista", "Status", "Valor", "Multa" },
                 new float[] { 8, 26, 13, 15, 13, 13, 12 },
                 new boolean[] { false, false, false, false, false, true, true },
                 linhas, resumo);
@@ -132,8 +133,8 @@ public class SalvaRelatorioPdf {
         resumo.add(new String[] { "Em dia", String.valueOf(contratos.size() - atrasados) });
         resumo.add(new String[] { "Devoluções atrasadas", String.valueOf(atrasados) });
  
-        gerar("itens_alugados.pdf", "Relatório de itens alugados", null,
-                new String[] { "Nº", "Cliente", "Item", "Retirada", "Devolução prevista", "Situação", "Atraso" },
+        gerar(new InfosIniciais("itens_alugados.pdf", "Relatório de itens alugados", null),
+                new String[] { "Nº", "Cliente", "Item", RETIRADA, "Devolução prevista", "Situação", "Atraso" },
                 new float[] { 7, 20, 22, 13, 15, 13, 10 },
                 new boolean[] { false, false, false, false, false, false, false },
                 linhas, resumo);
@@ -162,9 +163,9 @@ public class SalvaRelatorioPdf {
         resumo.add(new String[] { "Total de multas", moeda(totalMultas) });
         resumo.add(new String[] { "Total geral", moeda(totalAlugueis + totalMultas) });
  
-        gerar("faturamento.pdf", "Relatório de faturamento",
-                "Período: " + data(dataInicial) + " a " + data(dataFinal),
-                new String[] { "Nº", "Cliente", "Item", "Retirada", "Aluguel", "Multa", "Total" },
+        gerar(new InfosIniciais("faturamento.pdf", "Relatório de faturamento",
+                "Período: " + data(dataInicial) + " a " + data(dataFinal)),
+                new String[] { "Nº", "Cliente", "Item", RETIRADA, "Aluguel", "Multa", "Total" },
                 new float[] { 7, 20, 22, 13, 14, 12, 14 },
                 new boolean[] { false, false, false, false, true, true, true },
                 linhas, resumo);
@@ -173,9 +174,10 @@ public class SalvaRelatorioPdf {
     // ------------------------------------------------------------------
     // Montagem do documento (igual para todos os relatórios)
     // ------------------------------------------------------------------
- 
-    private void gerar(String nomeArquivo, String titulo, String subtitulo, String[] cabecalhos,
-            float[] larguras, boolean[] alinhadoDireita, List<String[]> linhas, List<String[]> resumo) {
+    
+    private record InfosIniciais(String nomeArquivo, String titulo, String subtitulo) {}
+    
+    private void gerar(InfosIniciais infos,  String[] cabecalhos, float[] larguras, boolean[] alinhadoDireita, List<String[]> linhas, List<String[]> resumo) {
  
     	File pasta = new File(PASTA);
     	if (!pasta.exists() && !pasta.mkdirs()) {
@@ -183,14 +185,14 @@ public class SalvaRelatorioPdf {
     	}
 
     	DocumentoRelatorio documento = novoDocumento.get();
-    	documento.titulo(titulo);
-    	if (subtitulo != null) {
-    	    documento.subtitulo(subtitulo);
+    	documento.titulo(infos.titulo);
+    	if (infos.subtitulo != null) {
+    	    documento.subtitulo(infos.subtitulo);
     	}
     	documento.observacao("Gerado em " + LocalDateTime.now(FUSO).format(DATA_HORA_BR));
     	documento.tabela(cabecalhos, larguras, alinhadoDireita, linhas);
     	documento.resumo(resumo);
-    	documento.salvar(new File(pasta, nomeArquivo));
+    	documento.salvar(new File(pasta, infos.nomeArquivo));
     }
     // ------------------------------------------------------------------
     // Formatação (padrão brasileiro; não depende das classes de apresentação)
