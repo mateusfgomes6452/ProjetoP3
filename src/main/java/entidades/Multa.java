@@ -94,16 +94,6 @@ public class Multa {
 }
     
     
-    /*
-    public Multa(Long idContrato, String tipo, String descricao, double valor, String dataCriacao) {
-    	this.idContrato = idContrato;
-        this.tipo = tipo;
-        this.descricao = descricao;
-        this.valor = valor;
-        this.paga = false;
-        this.dataCriacao = dataCriacao;
-    }
-    */
 
     public Long getId() {
         return id;
