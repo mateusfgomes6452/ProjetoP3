@@ -328,7 +328,13 @@ public final class MultasController implements Navegacao.ControladorComSessao {
             String descricao = textoObrigatorio(campoDescricao.getText(), "Descrição");
             double valor = valorPositivo(campoValor.getText());
             String data = LocalDate.now(ZONA_LOJA).toString();
-            Multa multa = new Multa(idContrato, tipo, descricao, valor, data);
+            Multa multa = Multa.builder()
+                    .idContrato(idContrato)
+                    .tipo(tipo)
+                    .descricao(descricao)
+                    .valor(valor)
+                    .dataCriacao(data)
+                    .build();
             if (!sistema.registrarMulta(multa)) {
                 throw new IllegalArgumentException("Não foi possível registrar a multa. Verifique o ID.");
             }

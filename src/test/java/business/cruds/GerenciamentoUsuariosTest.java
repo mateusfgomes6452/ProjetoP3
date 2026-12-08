@@ -112,8 +112,11 @@ class GerenciamentoUsuariosTest {
         gerenciamentoUsuarios.cadastrarUsuario(cliente);
         Categoria categoria = new Categoria(new Categoria.Infos("Ferramentas", "Descrição"));
         Fornecedor fornecedor = new Fornecedor(new Fornecedor.Infos("XPTO", "00.000.000/0001-00", "contato@xpto.com", "8199999999"));
-        Item item = new Item(new Item.Infos("Furadeira", "Descrição", "BOM"),
-                new Item.ValoresItem(20.0, 500.0), categoria, fornecedor);
+        Item item = Item.builder()
+                .nome("Furadeira").descricao("Descrição").estadoConservacao("BOM")
+                .taxaDiaria(20.0).valorReposicao(500.0)
+                .categoria(categoria).fornecedor(fornecedor)
+                .build();
         IdsDeTeste.atribuir(item, 1L);
         ContratoAluguel contrato = new ContratoAluguel(cliente, item,
                 new ContratoAluguel.Datas("2026-01-01", "2026-01-10"), 100.0);

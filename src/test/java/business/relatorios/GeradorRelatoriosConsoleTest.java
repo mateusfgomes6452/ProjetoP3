@@ -86,8 +86,11 @@ class GeradorRelatoriosConsoleTest {
     }
 
     private Item novoItem(Long id, Categoria cat) {
-        Item item = new Item(new Item.Infos("Item " + id, "descrição", "BOM"),
-                new Item.ValoresItem(20.0, 500.0), cat, fornecedor);
+        Item item = Item.builder()
+                .nome("Item " + id).descricao("descrição").estadoConservacao("BOM")
+                .taxaDiaria(20.0).valorReposicao(500.0)
+                .categoria(cat).fornecedor(fornecedor)
+                .build();
         IdsDeTeste.atribuir(item, id);
         itens.adicionar(item);
         return item;

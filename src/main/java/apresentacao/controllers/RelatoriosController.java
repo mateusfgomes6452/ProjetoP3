@@ -180,7 +180,7 @@ public final class RelatoriosController extends BaseControllersRelatorios implem
         executar("abrir multas", () -> {
             exigirSessao();
             navegacao.accept(usuario instanceof Administrador
-                    ? "Multasadministrador"
+                    ? "MultasAdministrador"
                     : "MultasFuncionario");
         });
     }

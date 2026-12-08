@@ -24,7 +24,13 @@ class GerenciamentoMultasTest {
     }
 
     private Multa novaMulta(Long idContrato, double valor) {
-        return new Multa(idContrato, "ATRASO", "Devolução em atraso", valor, "2026-01-15");
+        return Multa.builder()
+                .idContrato(idContrato)
+                .tipo("ATRASO")
+                .descricao("Devolução em atraso")
+                .valor(valor)
+                .dataCriacao("2026-01-15")
+                .build();
     }
 
     @Test
