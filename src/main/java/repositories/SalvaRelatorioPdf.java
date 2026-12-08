@@ -26,7 +26,8 @@ import repositories.pdf.OpenPdfAdapter;
  * Em caso de falha lança exceção de runtime, para a tela poder avisar o usuário.
  */
 public class SalvaRelatorioPdf {
- 
+	
+	private static final String RETIRADA = "Retirada";
     private static final String PASTA = "relatorios";
     private static final ZoneId FUSO = ZoneId.of("America/Recife");
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
@@ -92,7 +93,7 @@ public class SalvaRelatorioPdf {
         resumo.add(new String[] { "Total em multas", moeda(totalMultas) });
  
         gerar(new InfosIniciais("historico_cliente.pdf", "Histórico de aluguéis do cliente", "Cliente: " + cliente),
-                new String[] { "Nº", "Item", "Retirada", "Devolução prevista", "Status", "Valor", "Multa" },
+                new String[] { "Nº", "Item", RETIRADA, "Devolução prevista", "Status", "Valor", "Multa" },
                 new float[] { 8, 26, 13, 15, 13, 13, 12 },
                 new boolean[] { false, false, false, false, false, true, true },
                 linhas, resumo);
@@ -133,7 +134,7 @@ public class SalvaRelatorioPdf {
         resumo.add(new String[] { "Devoluções atrasadas", String.valueOf(atrasados) });
  
         gerar(new InfosIniciais("itens_alugados.pdf", "Relatório de itens alugados", null),
-                new String[] { "Nº", "Cliente", "Item", "Retirada", "Devolução prevista", "Situação", "Atraso" },
+                new String[] { "Nº", "Cliente", "Item", RETIRADA, "Devolução prevista", "Situação", "Atraso" },
                 new float[] { 7, 20, 22, 13, 15, 13, 10 },
                 new boolean[] { false, false, false, false, false, false, false },
                 linhas, resumo);
@@ -164,7 +165,7 @@ public class SalvaRelatorioPdf {
  
         gerar(new InfosIniciais("faturamento.pdf", "Relatório de faturamento",
                 "Período: " + data(dataInicial) + " a " + data(dataFinal)),
-                new String[] { "Nº", "Cliente", "Item", "Retirada", "Aluguel", "Multa", "Total" },
+                new String[] { "Nº", "Cliente", "Item", RETIRADA, "Aluguel", "Multa", "Total" },
                 new float[] { 7, 20, 22, 13, 14, 12, 14 },
                 new boolean[] { false, false, false, false, true, true, true },
                 linhas, resumo);
