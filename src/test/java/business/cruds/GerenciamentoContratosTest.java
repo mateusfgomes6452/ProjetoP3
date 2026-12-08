@@ -59,15 +59,11 @@ class GerenciamentoContratosTest {
                         "111.111.111-11",
                         "senha123"));
 
-        item = new Item(
-                new Item.Infos(
-                        "Furadeira",
-                        "Furadeira de impacto",
-                        "BOM"),
-                new Item.ValoresItem(20.0, 500.0),
-                categoria,
-                fornecedor);
-
+        item =	Item.builder()
+                .nome("Furadeira").descricao("Furadeira de impacto").estadoConservacao("BOM")
+                .taxaDiaria(20.0).valorReposicao(500.0)
+                .categoria(categoria).fornecedor(fornecedor)
+                .build();
         cliente.setId(1L);
         IdsDeTeste.atribuir(item, 1L);
     }

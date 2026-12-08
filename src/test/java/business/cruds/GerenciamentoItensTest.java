@@ -29,8 +29,11 @@ class GerenciamentoItensTest {
     }
 
     private Item novoItem() {
-        return new Item(new Item.Infos("Furadeira", "Furadeira de impacto", "BOM"),
-                new Item.ValoresItem(20.0, 500.0), categoria, fornecedor);
+    	return Item.builder()
+        .nome("Furadeira").descricao("Furadeira de impacto").estadoConservacao("BOM")
+        .taxaDiaria(20.0).valorReposicao(500.0)
+        .categoria(categoria).fornecedor(fornecedor)
+        .build();
     }
 
     @Test
@@ -71,8 +74,11 @@ class GerenciamentoItensTest {
     @Test
     @DisplayName("atualizarItem deve retornar false quando o item não existe")
     void deveRetornarFalseAoAtualizarItemInexistente() {
-        Item itemNovo = new Item(new Item.Infos("Novo nome", "Nova descrição", "OTIMO"),
-                new Item.ValoresItem(30.0, 600.0), null, null);
+        Item itemNovo = Item.builder()
+                .nome("Novo nome").descricao("Nova descrição").estadoConservacao("OTIMO")
+                .taxaDiaria(30.0).valorReposicao(600.0)
+                .categoria(null).fornecedor(null)
+                .build();
         assertFalse(gerenciamentoItens.atualizarItem(itemNovo));
     }
 
@@ -81,8 +87,15 @@ class GerenciamentoItensTest {
     void deveAtualizarCamposDoItem() {
         Item itemOriginal = novoItem();
         gerenciamentoItens.cadastrarItem(itemOriginal);
-        Item itemNovo = new Item(new Item.Infos("Serra Elétrica", "Serra circular", "OTIMO"),
-                new Item.ValoresItem(35.0, 800.0), categoria, fornecedor);
+        Item itemNovo = Item.builder()
+                .nome("Serra Elétrica")
+                .descricao("Serra circular")
+                .estadoConservacao("OTIMO")
+                .taxaDiaria(35.0)
+                .valorReposicao(800.0)
+                .categoria(categoria)
+                .fornecedor(fornecedor)
+                .build();
         IdsDeTeste.atribuir(itemNovo, itemOriginal.getId());
         assertTrue(gerenciamentoItens.atualizarItem(itemNovo));
         Item atualizado = gerenciamentoItens.buscarItem(itemOriginal.getId());

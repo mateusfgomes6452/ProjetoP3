@@ -53,8 +53,15 @@ class SalvaRelatoriosTest {
     }
 
     private Item item(String nome, Categoria cat) {
-        Item item = new Item(new Item.Infos(nome, "descrição", "BOM"),
-                new Item.ValoresItem(20.0, 500.0), cat, fornecedor);
+    	Item item = Item.builder()
+                .nome(nome)
+                .descricao("descrição")
+                .estadoConservacao("BOM")
+                .taxaDiaria(20.0)
+                .valorReposicao(500.0)
+                .categoria(cat)
+                .fornecedor(fornecedor)
+                .build();
         IdsDeTeste.atribuir(item, proximoIdItem++);
         return item;
     }

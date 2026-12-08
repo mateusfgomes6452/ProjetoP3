@@ -1,6 +1,7 @@
 package apresentacao.controllers;
 
 import apresentacao.navegacao.Navegacao;
+import apresentacao.util.Validador;
 import entidades.Administrador;
 import entidades.Cliente;
 import entidades.Funcionario;
@@ -37,6 +38,13 @@ public class LoginController {
             return;
         }
 
+        try {
+            Validador.email(cLogin);
+        } catch (IllegalArgumentException e) {
+            mostrarAlerta(AlertType.WARNING, "E-mail inválido", e.getMessage());
+            return;
+        }
+
         Usuario usuario = sistema.realizarLogin(cLogin, cSenha);
 
         if (usuario == null) {
@@ -66,6 +74,17 @@ public class LoginController {
         alerta.setTitle(titulo);
         alerta.setHeaderText(null);
         alerta.setContentText(mensagem);
+        alerta.showAndWait();
+    }
+    
+    @FXML
+    private void abrirContato() {
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setTitle("Cadastro");
+        alerta.setHeaderText("Deseja acessar a plataforma? Fale com a nossa loja");
+        alerta.setContentText("Para criar sua conta, entre em contato:\n\n"
+                + "Telefone: (81) 9 9999-9999\n"
+                + "E-mail: contato@loja.com\n");
         alerta.showAndWait();
     }
 }

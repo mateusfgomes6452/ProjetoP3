@@ -4,15 +4,15 @@ package business.cruds;
 import java.util.List;
 import java.util.Objects;
 
+import banco.interfaces.IContratoDAO;
 import business.interfaces.IGerenciamentoContratos;
 import entidades.ContratoAluguel;
-import repositories.IContratoRepositorio;
 
 public class GerenciamentoContratos implements IGerenciamentoContratos {
 
-    private final IContratoRepositorio repositorio;
+    private final IContratoDAO repositorio;
 
-    public GerenciamentoContratos(IContratoRepositorio repositorio) {
+    public GerenciamentoContratos(IContratoDAO repositorio) {
         this.repositorio = repositorio;
     }
 

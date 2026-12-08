@@ -17,7 +17,11 @@ class ContratoAluguelTest {
     void setUp() {
         Categoria categoria = new Categoria(new Categoria.Infos("Ferramentas", "Ferramentas em geral"));
         Fornecedor fornecedor = new Fornecedor(new Fornecedor.Infos("Fornecedor XPTO", "00.000.000/0001-00", "contato@xpto.com", "8199999999"));
-        Item item = new Item(new Item.Infos("Furadeira", "Furadeira de impacto", "BOM"), new Item.ValoresItem(20.0, 500.0), categoria, fornecedor);
+        Item item = Item.builder()
+                .nome("Furadeira").descricao("Furadeira de impacto").estadoConservacao("BOM")
+                .taxaDiaria(20.0).valorReposicao(500.0)
+                .categoria(categoria).fornecedor(fornecedor)
+                .build();
         Cliente cliente = new Cliente(new Cliente.Infos("Maria Silva", "maria@email.com", "111.111.111-11", "senha123"));
 
         contrato = new ContratoAluguel(cliente, item, new ContratoAluguel.Datas("2026-01-01", "2026-01-10"), 100.0);

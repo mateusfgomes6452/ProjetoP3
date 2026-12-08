@@ -1,6 +1,7 @@
 package apresentacao.controllers;
 
 import apresentacao.base.*;
+import apresentacao.util.Validador;
 import entidades.Categoria;
 import entidades.Fornecedor;
 import entidades.Item;
@@ -15,6 +16,7 @@ import javafx.scene.control.TextField;
 import javafx.util.StringConverter;
 
 import java.util.List;
+import java.util.Locale;
 
 public class ItensController extends BaseControllers<Item> {
 
@@ -87,8 +89,8 @@ public class ItensController extends BaseControllers<Item> {
             carregarCombos();
             campoNome.setText(f.getNome());
             campoDescricao.setText(f.getDescricao());
-            campoTaxa.setText(String.valueOf(f.getTaxaDiaria()));
-            campoReposicao.setText(String.valueOf(f.getValorReposicao()));
+            campoTaxa.setText(paraCampo(f.getTaxaDiaria()));
+            campoReposicao.setText(paraCampo(f.getValorReposicao()));
             comboEstado.setValue(f.getEstadoConservacao());
             comboCategoria.setValue(f.getCategoria());
             comboFornecedor.setValue(f.getFornecedor());
@@ -101,19 +103,24 @@ public class ItensController extends BaseControllers<Item> {
     private void salvar() {
         executar("salvar item", () -> {
             exigirSessao();
-            String nome = validarTexto(campoNome.getText(), "Nome");
-            String descricao = validarTexto(campoDescricao.getText(), "Descrição");
-            double taxa = lerNumero(campoTaxa.getText(), "Taxa diária");
-            double reposicao = lerNumero(campoReposicao.getText(), "Valor de reposição");
-            String estado = comboEstado.getValue();
-            Categoria categoria = comboCategoria.getValue();
-            Fornecedor fornecedor = comboFornecedor.getValue();
-
-            if (estado == null || categoria == null || fornecedor == null)
-                throw new IllegalArgumentException("Estado, categoria e fornecedor são obrigatórios.");
+            String nome = Validador.texto(campoNome.getText(), "Nome");
+            String descricao = Validador.texto(campoDescricao.getText(), "Descrição", Validador.TAMANHO_MAXIMO_DESCRICAO);
+            double taxa = Validador.valorMonetario(campoTaxa.getText(), "Taxa diária");
+            double reposicao = Validador.valorMonetario(campoReposicao.getText(), "Valor de reposição");
+            String estado = Validador.selecao(comboEstado.getValue(), "Estado de conservação");
+            Categoria categoria = Validador.selecao(comboCategoria.getValue(), "Categoria");
+            Fornecedor fornecedor = Validador.selecao(comboFornecedor.getValue(), "Fornecedor");
 
             Item item = (idEmEdicao == null)
-                    ? new Item(new Item.Infos(nome, descricao, estado), new Item.ValoresItem(taxa, reposicao), categoria, fornecedor)
+                    ? Item.builder()
+                    		.nome(nome)
+                    		.descricao(descricao)
+                            .estadoConservacao(estado)
+                            .taxaDiaria(taxa)
+                            .valorReposicao(reposicao)
+                            .categoria(categoria)
+                            .fornecedor(fornecedor)
+                            .build()
                     : sistema.buscarItem(idEmEdicao);
             if (item == null) throw new IllegalArgumentException("Item não encontrado.");
 
@@ -136,15 +143,9 @@ public class ItensController extends BaseControllers<Item> {
         });
     }
 
-    private double lerNumero(String texto, String campo) {
-        double valor;
-        try {
-            valor = Double.parseDouble(validarTexto(texto, campo).replace(",", "."));
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(campo + " deve ser um número válido.");
-        }
-        if (valor <= 0) throw new IllegalArgumentException(campo + " deve ser maior que zero.");
-        return valor;
+    /** 45.9 -> "45,90" (mesmo formato que o usuário digita e que o Validador aceita). */
+    private static String paraCampo(double valor) {
+        return String.format(Locale.forLanguageTag("pt-BR"), "%.2f", valor);
     }
 
     private void carregarCombos() {

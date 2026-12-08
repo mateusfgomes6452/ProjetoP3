@@ -802,12 +802,12 @@ public final class ContratosController implements Navegacao.ControladorComSessao
 
     @FXML
     private void abrirFornecedores() {
-        abrirTela("FornecedoresAdministrador", "FornecedoresFunccionarios");
+        abrirTela("FornecedoresAdministrador", "FornecedoresFuncionarios");
     }
 
     @FXML
     private void abrirMultas() {
-        abrirTela("Multasadministrador", "MultasFuncionario");
+        abrirTela("MultasAdministrador", "MultasFuncionario");
     }
 
     @FXML

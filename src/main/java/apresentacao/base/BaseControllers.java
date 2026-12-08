@@ -1,6 +1,7 @@
 package apresentacao.base;
 
 import apresentacao.navegacao.Navegacao;
+import apresentacao.util.Validador;
 import entidades.Administrador;
 import entidades.Funcionario;
 import entidades.Usuario;
@@ -217,11 +218,7 @@ public abstract class BaseControllers<T> implements Navegacao.ControladorComSess
     }
 
     protected String validarTexto(String valor, String nome) {
-        if (valor == null || valor.isBlank()) throw new IllegalArgumentException(nome + " é obrigatório(a).");
-        String limpo = valor.strip();
-        if (limpo.contains(";") || limpo.contains("\n") || limpo.contains("\r"))
-            throw new IllegalArgumentException(nome + " não pode conter ponto e vírgula ou quebras de linha (CSV).");
-        return limpo;
+        return Validador.texto(valor, nome);
     }
 
     @FXML private void abrirUsuarios() {
@@ -287,7 +284,7 @@ public abstract class BaseControllers<T> implements Navegacao.ControladorComSess
             exigirSessao();
 
             if (usuario instanceof Administrador) {
-                navegacao.accept("Multasadministrador");
+                navegacao.accept("MultasAdministrador");
             } else {
                 navegacao.accept("MultasFuncionario");
             }

@@ -1,9 +1,9 @@
-package repositories;
+package banco.interfaces;
 import java.util.List;
 
 import entidades.Fornecedor;
 
-public interface IFornecedorRepositorio {
+public interface IFornecedorDAO {
 
     public abstract void adicionar(Fornecedor fornecedor);
 
