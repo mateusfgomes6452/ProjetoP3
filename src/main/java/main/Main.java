@@ -19,10 +19,8 @@ import business.interfaces.IGerenciamentoContratos;
 import business.interfaces.IGerenciamentoItens;
 import business.interfaces.IGerenciamentoUsuarios;
 import business.relatorios.GeradorRelatorios;
-
-import entidades.Administrador;
+import entidades.factory.FactoryAdministrador;
 import facade.SistemaFacade;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -77,12 +75,11 @@ public class Main extends Application {
 
         if (sistema.buscarUsuarioPorEmail(EMAIL_PADRAO) == null) {
             sistema.cadastrarUsuario(
-                    new Administrador(
-                            new Administrador.Infos(
+                            new FactoryAdministrador().novoUsuario(
                                     "Jackson-Raniel",
                                     EMAIL_PADRAO,
                                     "000.000.000-00",
-                                    "obrigadojackson")));
+                                    "obrigadojackson"));
         }
 
         return sistema;

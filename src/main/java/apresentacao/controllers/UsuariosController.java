@@ -1,12 +1,17 @@
 package apresentacao.controllers;
 
-import apresentacao.base.*;
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Consumer;
+
+import apresentacao.base.BaseControllers;
 import apresentacao.util.Formatador;
 import apresentacao.util.Validador;
 import entidades.Administrador;
 import entidades.Cliente;
 import entidades.Funcionario;
 import entidades.Usuario;
+import entidades.factory.FactoryUsuario;
 import facade.SistemaFacade;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -16,10 +21,6 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TextField;
-
-import java.util.List;
-import java.util.Objects;
-import java.util.function.Consumer;
 
 public class UsuariosController extends BaseControllers<Usuario> {
 
@@ -143,16 +144,7 @@ public class UsuariosController extends BaseControllers<Usuario> {
             throw new IllegalArgumentException("Já existe um usuário cadastrado com este e-mail.");
         }
 
-        Usuario.Infos infos = new Usuario.Infos(nome, email, cpf, senha);
-
-        Usuario novoUsuario;
-        if (tipo.equals(ADMIN)) {
-            novoUsuario = new Administrador(infos);
-        } else if (tipo.equals(FUNCIONARIO)) {
-            novoUsuario = new Funcionario(infos);
-        } else {
-            novoUsuario = new Cliente(infos);
-        }
+        Usuario novoUsuario = FactoryUsuario.doTipo(tipo).novoUsuario(nome, email, cpf, senha);
 
         return sistema.cadastrarUsuario(novoUsuario);
     }
