@@ -89,8 +89,8 @@
                               <TextFlow textAlignment="CENTER">
                                  <children>
                                     <Text text="Não possui uma conta? " />
-                                    <Text fill="#0363fc" style="-fx-font-weight: bold; -fx-fill: #0363FC;" text="Entre em contato&#10;" />
-                                    <Text fill="#0363fc" style="-fx-font-weight: bold; -fx-fill: #0363FC;" text="com nossa loja " />
+                                    <Text fill="#0363fc" style="-fx-font-weight: bold; -fx-fill: #0363FC;" onMouseClicked="#abrirContato" text="Entre em contato&#10;" />
+                                    <Text fill="#0363fc" style="-fx-font-weight: bold; -fx-fill: #0363FC;" onMouseClicked="#abrirContato" text="com nossa loja " />
                                     <Text text="para realizar o cadastro." />
                                  </children>
                                  <VBox.margin>
